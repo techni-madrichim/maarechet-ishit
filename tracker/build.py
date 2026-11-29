@@ -469,8 +469,14 @@ def build_duty(raw, now, people, team_defs):
                         cands = [m for m in members if m not in away]  # the whole team is out of class during the break
                     else:
                         cands = [m for m in members if (date, h) not in busy.get(m, set()) and m not in away]
-                    keep = [x for x in old.get((h, role), []) if x in cands and x not in taken]
-                    chosen = keep[:1] or [x for x in [pick(cands, date, f"{grade}{h}{role}", taken, h)] if x]
+                    # Taking the grade to the dining hall and back is two instructors when two are free.
+                    want = 2 if role == LUNCH_ROLES[0] else 1
+                    chosen = [x for x in old.get((h, role), []) if x in cands and x not in taken][:want]
+                    while len(chosen) < want:
+                        x = pick(cands, date, f"{grade}{h}{role}{len(chosen)}", taken | set(chosen), h)
+                        if not x:
+                            break
+                        chosen.append(x)
                     for c in chosen:
                         taken.add(c)
                         duty_at.setdefault(c, set()).add(h)
