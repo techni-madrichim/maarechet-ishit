@@ -431,6 +431,8 @@ def build_duty(raw, now, people, team_defs):
         day_out, taken_at = {}, {}
         duty_at.clear()
         for (grade, h, role), e in edits.items():  # hand-made choices come first
+            if str(role).startswith(RELEASE_ROLE):
+                continue  # a class release changed by hand: handled with the releases
             for c in e["people"]:
                 taken_at.setdefault(h, set()).add(c)
                 duty_at.setdefault(c, set()).add(h)
@@ -478,8 +480,9 @@ def build_duty(raw, now, people, team_defs):
                     if role:
                         slot["role"] = role
                     slots.append(slot)
+                rel_edits = {role[len(RELEASE_ROLE):]: e for (g2, h, role), e in edits.items() if g2 == grade and str(role).startswith(RELEASE_ROLE)}
                 releases = class_releases(raw, date, grade, team, members, busy, teaching, away, people,
-                                          prev.get(date, {}).get(grade, {}).get("releases", []), rel_count, rel_last)
+                                          prev.get(date, {}).get(grade, {}).get("releases", []), rel_count, rel_last, rel_edits)
                 day_out[grade] = {"team": team, "slots": sorted(slots, key=lambda x: x["hour"]), "releases": releases,
                                   "hours": sum(1 for h, r in wanted if not r), "free": free_hours, "members": members,
                                   "free_at": {str(h): [m for m in members if (date, h) not in busy.get(m, set()) and m not in away] for h, r in wanted if not r},
@@ -508,7 +511,10 @@ def grade_label(group):
     return group if group == "מכללה" else f"שכבה {group}'"
 
 
-def class_releases(raw, date, grade, team, members, busy, teaching, away, people, old, rel_count, rel_last):
+RELEASE_ROLE = "שחרור:"  # a hand-made release is stored with the yard duty edits, role "שחרור:<class>"
+
+
+def class_releases(raw, date, grade, team, members, busy, teaching, away, people, old, rel_count, rel_last, edits=None):
     """Who releases each class of the grade at the end of its day: the homeroom instructor when free
     (or teaching that very class then); otherwise a free member of the grade's own team, the one
     with the fewest releases this month, who isn't releasing another class at the same time.
@@ -569,9 +575,18 @@ def class_releases(raw, date, grade, team, members, busy, teaching, away, people
         if m in away:
             return False
         return (date, r["hour"]) not in busy.get(m, set()) or class_key(r["class"]) in teaching.get(m, {}).get((date, r["hour"]), set())
-    # First every homeroom instructor who can release their own class...
+    # Hand-made choices first, as they were saved...
     for r in rows:
-        if r["homeroom"] and free(r["homeroom"], r):
+        e = (edits or {}).get(r["class"])
+        if e:
+            r.update(people=list(e["people"])[:1], why="ידני", manual=True, note=e.get("note", ""), by=e.get("by", ""))
+            for c in r["people"]:
+                taken.setdefault(r["hour"], set()).add(c)
+    # ...then every homeroom instructor who can release their own class...
+    for r in rows:
+        if "people" in r:
+            continue
+        if r["homeroom"] and free(r["homeroom"], r) and r["homeroom"] not in taken.get(r["hour"], set()):
             r.update(people=[r["homeroom"]], why="מחנך")
             taken.setdefault(r["hour"], set()).add(r["homeroom"])
     # ...then a free team member for the rest.
@@ -591,6 +606,7 @@ def class_releases(raw, date, grade, team, members, busy, teaching, away, people
                 rel_last[pick] = date
         r.update(people=[pick] if pick else [], why="פנוי",
                  note=("קבוצה מכל השכבה, מדריך אחד משחרר את כולם" if r.get("group") else "מדריך/ת הכיתה נעדר/ת היום" if r["homeroom"] in away
+                       else "מדריך/ת הכיתה משחרר/ת כיתה אחרת" if r["homeroom"] and r["homeroom"] in taken.get(r["hour"], set())
                        else "מדריך/ת הכיתה בשיעור" if r["homeroom"] else "אין מדריך/ת כיתה רשום/ה"))
         if pick:
             taken.setdefault(r["hour"], set()).add(pick)
