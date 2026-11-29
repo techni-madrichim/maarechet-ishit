@@ -1,6 +1,6 @@
 {
  "class": "ט' - 4",
- "updated": "2026-11-29T11:21+02:00",
+ "updated": "2026-11-29T11:24+02:00",
  "days": [
   {
    "date": "2026-11-29",
@@ -268,40 +268,30 @@
    "hour": 5,
    "start": "11:30",
    "end": "12:15",
-   "lessons": [],
-   "changes": [
-    {
-     "type": "אירוע",
-     "text": "הרצאה פצועי צהל- שכבת ט+י"
-    }
-   ],
-   "removed": [
+   "lessons": [
     {
      "subject": "ערבית",
      "room": "78 ט-4",
      "teacher": "עיסמי אייל"
     }
-   ]
+   ],
+   "changes": [],
+   "removed": []
   },
   {
    "date": "2026-11-29",
    "hour": 6,
    "start": "12:15",
    "end": "13:00",
-   "lessons": [],
-   "changes": [
-    {
-     "type": "אירוע",
-     "text": "הרצאה פצועי צהל- שכבת ט+י"
-    }
-   ],
-   "removed": [
+   "lessons": [
     {
      "subject": "אנגלית",
      "room": "78 ט-4",
      "teacher": "גפן יעל"
     }
-   ]
+   ],
+   "changes": [],
+   "removed": []
   },
   {
    "date": "2026-11-29",
