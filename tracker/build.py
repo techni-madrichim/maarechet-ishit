@@ -501,6 +501,13 @@ PERIOD_END = {0: "08:10", 1: "08:55", 2: "09:40", 3: "10:40", 4: "11:25", 5: "12
               7: "14:25", 8: "15:10", 9: "16:00", 10: "16:45"}
 
 
+SMALL_GROUP = "לשון עולים"
+
+
+def grade_label(group):
+    return group if group == "מכללה" else f"שכבה {group}'"
+
+
 def class_releases(raw, date, grade, team, members, busy, teaching, away, people, old, rel_count, rel_last):
     """Who releases each class of the grade at the end of its day: the homeroom instructor when free
     (or teaching that very class then); otherwise a free member of the grade's own team, the one
@@ -515,9 +522,36 @@ def class_releases(raw, date, grade, team, members, busy, teaching, away, people
     kept = {r["class"]: r for r in old}
     rows, taken = [], {}
     classes = [c["name"] for c in raw["classes"] if duty_group(grade_of(c["name"])) == grade]
+    # Small groups that stay for the last periods (לשון עולים): the class is released before them, and
+    # one instructor releases the whole group of the grade at their end.
+    subjects = {}
+    for (d, hour), entries in raw["slots"].items():
+        if d == date and hour is not None:
+            for name, cell in entries:
+                subs = {l["subject"] for l in cell.get("lessons", [])}
+                if subs:
+                    subjects.setdefault(name, {})[hour] = subs
+    def small_group(subs):
+        return all(SMALL_GROUP in x for x in subs)
+    group_end, group_classes = None, []
     for cls in sorted(classes, key=lambda c: (len(grade_of(c)), c)):
         info = homeroom_info(raw, cls)["days"].get(date) or {}
         end = info.get("end") or info.get("last_lesson")
+        hours = subjects.get(cls, {})
+        tail = []
+        for h in sorted(hours, reverse=True):
+            if small_group(hours[h]):
+                tail.append(h)
+            else:
+                break
+        if end and tail and len(tail) < len(hours) and end["hour"] in tail:
+            before = max(h for h in hours if h not in tail)
+            if group_end is None or end["hour"] > group_end["hour"]:
+                group_end = {"hour": end["hour"], "end": end["end"]}
+            group_classes.append(cls)
+            rows.append({"class": cls, "hour": before, "end": PERIOD_END.get(before, ""), "homeroom": homeroom.get(class_key(cls), ""),
+                         "regular": "", "early": [], "stays": SMALL_GROUP})
+            continue
         if end:
             # A level group (one teacher out of several) dropped in the last period with no stand-in:
             # that group leaves a period earlier than the rest of the class.
@@ -526,6 +560,10 @@ def class_releases(raw, date, grade, team, members, busy, teaching, away, people
                      for r in info.get("removed", []) if r["hour"] == end["hour"] and r["teacher"] and r["teacher"] not in subbed]
             rows.append({"class": cls, "hour": end["hour"], "end": end["end"], "homeroom": homeroom.get(class_key(cls), ""),
                          "regular": (info.get("regular_end") or {}).get("end", ""), "early": early})
+
+    if group_end:
+        rows.append({"class": f"{SMALL_GROUP} · {grade_label(grade)}", "hour": group_end["hour"], "end": group_end["end"], "homeroom": "",
+                     "regular": "", "early": [], "group": group_classes})
 
     def free(m, r):
         if m in away:
@@ -552,7 +590,8 @@ def class_releases(raw, date, grade, team, members, busy, teaching, away, people
                 rel_count[pick] = rel_count.get(pick, 0) + 1
                 rel_last[pick] = date
         r.update(people=[pick] if pick else [], why="פנוי",
-                 note=("מדריך/ת הכיתה נעדר/ת היום" if r["homeroom"] in away else "מדריך/ת הכיתה בשיעור" if r["homeroom"] else "אין מדריך/ת כיתה רשום/ה"))
+                 note=("קבוצה מכל השכבה, מדריך אחד משחרר את כולם" if r.get("group") else "מדריך/ת הכיתה נעדר/ת היום" if r["homeroom"] in away
+                       else "מדריך/ת הכיתה בשיעור" if r["homeroom"] else "אין מדריך/ת כיתה רשום/ה"))
         if pick:
             taken.setdefault(r["hour"], set()).add(pick)
     out = rows
