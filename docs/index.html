@@ -1499,17 +1499,21 @@ function startApp(DATA, TEAM) {
     var who = function (x) { return (x.people || []).length ? x.people.map(nick).join(" ו") + (x.manual && x.note ? " (" + x.note + ")" : "") : "—"; };
     var lines = ["*" + dLabel(g) + " · " + date + "*"];
     var hours = v.slots.filter(function (sl) { return !sl.role; });
-    if (hours.length) lines.push("🛡️ תורני חצר: " + hours.map(function (sl) { return sl.hour + " " + who(sl); }).join(" · "));
+    if (hours.length) {
+      lines.push("", "🛡️ *תורני חצר*");
+      hours.forEach(function (sl) { lines.push(sl.hour + " · " + who(sl)); });
+    }
     var lunch = v.slots.filter(function (sl) { return sl.role; });
-    if (lunch.length) lines.push("🍽️ הפסקה: " + lunch.map(function (sl) { return sl.role.replace("לוקח ל", "") + " " + who(sl); }).join(" · "));
-    var byEnd = {}, order = [], small = null;
-    (v.releases || []).forEach(function (r) {
-      if (r.group) { small = r; return; }
-      if (!byEnd[r.end]) { byEnd[r.end] = []; order.push(r.end); }
-      byEnd[r.end].push(r["class"].replace(/[\s'\-]+/g, "") + " " + who(r));
-    });
-    order.sort().forEach(function (t) { lines.push("🏫 שחרור " + t + ": " + byEnd[t].join(" · ")); });
-    if (small) lines.push("🗣️ " + small["class"].split(" · ")[0] + " " + small.end + ": " + who(small));
+    if (lunch.length) {
+      lines.push("", "🍽️ *הפסקה גדולה*");
+      lunch.forEach(function (sl) { lines.push(sl.role.replace("לוקח ל", "") + ": " + who(sl)); });
+    }
+    var rel = (v.releases || []).filter(function (r) { return !r.group; }), small = (v.releases || []).filter(function (r) { return r.group; })[0];
+    if (rel.length) {
+      lines.push("", "🏫 *שחרורי כיתות*");
+      rel.forEach(function (r) { lines.push(r["class"].replace(/[\s'\-]+/g, "") + " · " + r.end + " · " + who(r)); });
+    }
+    if (small) lines.push("", "📝 *הערות להיום*", small["class"].split(" · ")[0] + " נשארים עד " + small.end + ", משחרר/ת: " + who(small));
     return lines.join("\n");
   }
   function copyDay(btn, g) {
