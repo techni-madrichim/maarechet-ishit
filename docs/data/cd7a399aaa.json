@@ -11,41 +11,11 @@
    "class": "ט׳ - 5",
    "days": {}
   },
-  "scraped_at": "2026-12-04T07:56+02:00",
+  "scraped_at": "2026-12-04T20:30+02:00",
   "class_end": {},
   "site_update": "מעודכן ל: 03.12.2026, שעה: 15:07",
   "class_count": 30,
   "days": [
-   {
-    "date": "2026-11-29",
-    "weekday": "יום ראשון",
-    "holidays": []
-   },
-   {
-    "date": "2026-11-30",
-    "weekday": "יום שני",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-01",
-    "weekday": "יום שלישי",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-02",
-    "weekday": "יום רביעי",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-03",
-    "weekday": "יום חמישי",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-04",
-    "weekday": "יום שישי",
-    "holidays": []
-   },
    {
     "date": "2026-12-06",
     "weekday": "יום ראשון",
@@ -87,711 +57,39 @@
     "holidays": [
      "חנוכה"
     ]
+   },
+   {
+    "date": "2026-12-13",
+    "weekday": "יום ראשון",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-14",
+    "weekday": "יום שני",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-15",
+    "weekday": "יום שלישי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-16",
+    "weekday": "יום רביעי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-17",
+    "weekday": "יום חמישי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-18",
+    "weekday": "יום שישי",
+    "holidays": []
    }
   ],
   "lessons": [
-   {
-    "date": "2026-11-29",
-    "hour": 1,
-    "start": "08:10",
-    "end": "08:55",
-    "subject": "חשמל+אלק'",
-    "status": "cancelled",
-    "classes": [
-     "ט' - 5"
-    ],
-    "rooms": [
-     "83 ט 5"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 5",
-      "type": "אירוע",
-      "text": "מצגת על פצועי צהל בהובלת מועצת תלמידים",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-11-29",
-    "hour": 2,
-    "start": "08:55",
-    "end": "09:40",
-    "subject": "חשמל+אלק'",
-    "status": "regular",
-    "classes": [
-     "ט' - 5"
-    ],
-    "rooms": [
-     "83 ט 5"
-    ],
-    "co_teachers": [
-     {
-      "name": "שיראזי עידו",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 5",
-      "type": "מילוי מקום",
-      "text": "אוחיון איתי <- יעקובי עוזיאל 83 ט 5",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-11-29",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "אוריינות מחשב ומידע",
-    "status": "regular",
-    "classes": [
-     "ט' - 5"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון אריאל ברוך",
-      "room": ""
-     },
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     },
-     {
-      "name": "בריילובסקי יקטרינה יהל",
-      "room": "90 מולטימדיה מכללה"
-     },
-     {
-      "name": "פנחס שחר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-11-29",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "אוריינות מחשב ומידע",
-    "status": "regular",
-    "classes": [
-     "ט' - 1"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון אריאל ברוך",
-      "room": ""
-     },
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     },
-     {
-      "name": "בריילובסקי יקטרינה יהל",
-      "room": ""
-     },
-     {
-      "name": "פנחס שחר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-11-29",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "אוריינות מחשב ומידע",
-    "status": "regular",
-    "classes": [
-     "ט' - 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "בריילובסקי יקטרינה יהל",
-      "room": "22 מע' מחשבים"
-     },
-     {
-      "name": "פנחס שחר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 3",
-      "type": "מילוי מקום",
-      "text": "אוחיון אריאל ברוך <- בריילובסקי יקטרינה יהל 22 מע' מחשבים",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-11-29",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "חיל האוויר-שעת מק\"ס",
-    "status": "regular",
-    "classes": [
-     "ט' - 5"
-    ],
-    "rooms": [
-     "83 ט 5"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-11-29",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "שיחת צוות ט'",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-11-30",
-    "hour": 1,
-    "start": "08:10",
-    "end": "08:55",
-    "subject": "חשמל+אלק'",
-    "status": "regular",
-    "classes": [
-     "ט' - 3"
-    ],
-    "rooms": [
-     "77 ט-3"
-    ],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "שיראזי עידו",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-11-30",
-    "hour": 2,
-    "start": "08:55",
-    "end": "09:40",
-    "subject": "חשמל+אלק'",
-    "status": "regular",
-    "classes": [
-     "ט' - 3"
-    ],
-    "rooms": [
-     "77 ט-3"
-    ],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "שיראזי עידו",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-11-30",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "חשמל+אלק'",
-    "status": "regular",
-    "classes": [
-     "ט' - 1"
-    ],
-    "rooms": [
-     "79 ט-1"
-    ],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "שיראזי עידו",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-11-30",
-    "hour": 4,
-    "start": "10:40",
-    "end": "11:25",
-    "subject": "חשמל+אלק'",
-    "status": "regular",
-    "classes": [
-     "ט' - 1"
-    ],
-    "rooms": [
-     "79 ט-1"
-    ],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "שיראזי עידו",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-11-30",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "חשמל+אלק'",
-    "status": "regular",
-    "classes": [
-     "ט' - 2"
-    ],
-    "rooms": [
-     "76 ט-2"
-    ],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 2",
-      "type": "מילוי מקום",
-      "text": "תגבור שכוביצקי זיו, עמ\"י",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-11-30",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "חשמל+אלק'",
-    "status": "regular",
-    "classes": [
-     "ט' - 2"
-    ],
-    "rooms": [
-     "76 ט-2"
-    ],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-01",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "שיחת צוות אלקטרוניקה",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-02",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "מעבדה במבוא להנדסת אלקטרוניקה",
-    "status": "regular",
-    "classes": [
-     "י' - 4"
-    ],
-    "rooms": [
-     "22 מע' מחשבים"
-    ],
-    "co_teachers": [
-     {
-      "name": "איבלייב דניאל",
-      "room": ""
-     },
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-02",
-    "hour": 4,
-    "start": "10:40",
-    "end": "11:25",
-    "subject": "אוריינות מחשב ומידע",
-    "status": "regular",
-    "classes": [
-     "ט' - 4"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון אריאל ברוך",
-      "room": ""
-     },
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     },
-     {
-      "name": "בריילובסקי יקטרינה יהל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 4",
-      "type": "מילוי מקום",
-      "text": "פנחס שחר <- בהנסי עדי",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-02",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "אוריינות מחשב ומידע",
-    "status": "regular",
-    "classes": [
-     "ט' - 1"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון אריאל ברוך",
-      "room": ""
-     },
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     },
-     {
-      "name": "בריילובסקי יקטרינה יהל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 1",
-      "type": "מילוי מקום",
-      "text": "פנחס שחר <- בהנסי עדי",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-02",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "אוריינות מחשב ומידע",
-    "status": "regular",
-    "classes": [
-     "ט' - 5"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון אריאל ברוך",
-      "room": ""
-     },
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     },
-     {
-      "name": "בריילובסקי יקטרינה יהל",
-      "room": "90 מולטימדיה מכללה"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 5",
-      "type": "מילוי מקום",
-      "text": "פנחס שחר <- בריילובסקי יקטרינה יהל 90 מולטימדיה מכללה",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-02",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "אוריינות מחשב ומידע",
-    "status": "regular",
-    "classes": [
-     "ט' - 2"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון אריאל ברוך",
-      "room": ""
-     },
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     },
-     {
-      "name": "בריילובסקי יקטרינה יהל",
-      "room": "19 מע' מחשבים"
-     },
-     {
-      "name": "פנחס שחר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-02",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "אוריינות מחשב ומידע",
-    "status": "regular",
-    "classes": [
-     "ט' - 2"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון אריאל ברוך",
-      "room": ""
-     },
-     {
-      "name": "בריילובסקי יקטרינה יהל",
-      "room": "19 מע' מחשבים"
-     },
-     {
-      "name": "פנחס שחר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-03",
-    "hour": 4,
-    "start": "10:40",
-    "end": "11:25",
-    "subject": "גפן יעל <- יעקובי עוזיאל",
-    "status": "regular",
-    "classes": [
-     "ט' - 4"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 4",
-      "type": "מילוי מקום",
-      "text": "גפן יעל <- יעקובי עוזיאל",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "חשמל+אלק'",
-    "status": "regular",
-    "classes": [
-     "ט' - 4"
-    ],
-    "rooms": [
-     "78 ט-4"
-    ],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 4",
-      "type": "מילוי מקום",
-      "text": "שיראזי עידו <- יעקובי עוזיאל 78 ט-4",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "ביטול חשמל+אלק', יעקובי עוזיאל",
-    "status": "regular",
-    "classes": [
-     "ט' - 4"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול חשמל+אלק', שיראזי עידו",
-      "mentions_me": false
-     },
-     {
-      "class": "ט' - 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול חשמל+אלק', אוחיון איתי",
-      "mentions_me": false
-     },
-     {
-      "class": "ט' - 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול חשמל+אלק', יעקובי עוזיאל",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "חשמל+אלק'",
-    "status": "cancelled",
-    "classes": [
-     "ט' - 4"
-    ],
-    "rooms": [
-     "78 ט-4"
-    ],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "שיראזי עידו",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול חשמל+אלק', שיראזי עידו",
-      "mentions_me": false
-     },
-     {
-      "class": "ט' - 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול חשמל+אלק', אוחיון איתי",
-      "mentions_me": false
-     },
-     {
-      "class": "ט' - 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול חשמל+אלק', יעקובי עוזיאל",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "מעבדה במבוא להנדסת אלקטרוניקה",
-    "status": "regular",
-    "classes": [
-     "י' - 3"
-    ],
-    "rooms": [
-     "19 מע' מחשבים"
-    ],
-    "co_teachers": [
-     {
-      "name": "איבלייב דניאל",
-      "room": ""
-     },
-     {
-      "name": "לכטמן ולריה",
-      "room": "21 מע' אלקט'"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "י' - 3",
-      "type": "מילוי מקום",
-      "text": "בהנסי עדי <- יעקובי עוזיאל 19 מע' מחשבים",
-      "mentions_me": true
-     }
-    ]
-   },
    {
     "date": "2026-12-06",
     "hour": 1,
@@ -1356,6 +654,969 @@
    },
    {
     "date": "2026-12-10",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "מעבדה במבוא להנדסת אלקטרוניקה",
+    "status": "regular",
+    "classes": [
+     "י' - 3"
+    ],
+    "rooms": [
+     "19 מע' מחשבים"
+    ],
+    "co_teachers": [
+     {
+      "name": "איבלייב דניאל",
+      "room": ""
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "לכטמן ולריה",
+      "room": "21 מע' אלקט'"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 1,
+    "start": "08:10",
+    "end": "08:55",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 5"
+    ],
+    "rooms": [
+     "83 ט 5"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 2,
+    "start": "08:55",
+    "end": "09:40",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 5"
+    ],
+    "rooms": [
+     "83 ט 5"
+    ],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "שיראזי עידו",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מבחן בחשמל ואלק' שכבה ט' , 76 ט-2 · לקבוצה של יעקובי עוזיאל",
+    "status": "regular",
+    "classes": [
+     "ט' - 2"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [
+     {
+      "class": "ט' - 2",
+      "subject": "מכונות רובוטיקה",
+      "room": "05 מע' פנאו' ואטומציה",
+      "teacher": "שרייפר מקסים"
+     },
+     {
+      "class": "ט' - 2",
+      "subject": "מכונות רובוטיקה",
+      "room": "",
+      "teacher": "ניימן אסתל"
+     },
+     {
+      "class": "ט' - 2",
+      "subject": "מכונות רובוטיקה",
+      "room": "",
+      "teacher": "פרץ מורן"
+     }
+    ],
+    "changes": [
+     {
+      "class": "ט' - 2",
+      "type": "מבחן",
+      "text": "מבחן בחשמל ואלק' שכבה ט' , 76 ט-2 · לקבוצה של יעקובי עוזיאל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מבחן בחשמל ואלק' שכבה ט' , 77 ט-3 · לקבוצה של יעקובי עוזיאל",
+    "status": "regular",
+    "classes": [
+     "ט' - 3"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [
+     {
+      "class": "ט' - 3",
+      "subject": "היסטוריה",
+      "room": "77 ט-3",
+      "teacher": "וולך יואב"
+     }
+    ],
+    "changes": [
+     {
+      "class": "ט' - 3",
+      "type": "מבחן",
+      "text": "מבחן בחשמל ואלק' שכבה ט' , 77 ט-3 · לקבוצה של יעקובי עוזיאל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מבחן בחשמל ואלק' שכבה ט' , 78 ט-4 · לקבוצה של יעקובי עוזיאל",
+    "status": "regular",
+    "classes": [
+     "ט' - 4"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [
+     {
+      "class": "ט' - 4",
+      "subject": "חינוך תעבורתי",
+      "room": "78 ט-4",
+      "teacher": "עיסמי אייל"
+     }
+    ],
+    "changes": [
+     {
+      "class": "ט' - 4",
+      "type": "מבחן",
+      "text": "מבחן בחשמל ואלק' שכבה ט' , 78 ט-4 · לקבוצה של יעקובי עוזיאל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מבחן בחשמל ואלק' שכבה ט' , 79 ט-1 · לקבוצה של יעקובי עוזיאל",
+    "status": "regular",
+    "classes": [
+     "ט' - 1"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [
+     {
+      "class": "ט' - 1",
+      "subject": "לשון",
+      "room": "84 הקבצה ט1",
+      "teacher": "חתן בכר הילה"
+     },
+     {
+      "class": "ט' - 1",
+      "subject": "לשון",
+      "room": "79 ט-1",
+      "teacher": "מורד סימה"
+     }
+    ],
+    "changes": [
+     {
+      "class": "ט' - 1",
+      "type": "מבחן",
+      "text": "מבחן בחשמל ואלק' שכבה ט' , 79 ט-1 · לקבוצה של יעקובי עוזיאל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מבחן בחשמל ואלק' שכבה ט' , 83 ט 5 · לקבוצה של יעקובי עוזיאל",
+    "status": "regular",
+    "classes": [
+     "ט' - 5"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [
+     {
+      "class": "ט' - 5",
+      "subject": "אנגלית",
+      "room": "83 ט 5",
+      "teacher": "ניסנוב לאה"
+     }
+    ],
+    "changes": [
+     {
+      "class": "ט' - 5",
+      "type": "מבחן",
+      "text": "מבחן בחשמל ואלק' שכבה ט' , 83 ט 5 · לקבוצה של יעקובי עוזיאל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "מבחן בחשמל ואלק' שכבה ט' , 76 ט-2 · לקבוצה של יעקובי עוזיאל",
+    "status": "regular",
+    "classes": [
+     "ט' - 2"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [
+     {
+      "class": "ט' - 2",
+      "subject": "מתמטיקה",
+      "room": "76 ט-2",
+      "teacher": "רוזנברג אריקה"
+     }
+    ],
+    "changes": [
+     {
+      "class": "ט' - 2",
+      "type": "מבחן",
+      "text": "מבחן בחשמל ואלק' שכבה ט' , 76 ט-2 · לקבוצה של יעקובי עוזיאל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "מבחן בחשמל ואלק' שכבה ט' , 77 ט-3 · לקבוצה של יעקובי עוזיאל",
+    "status": "regular",
+    "classes": [
+     "ט' - 3"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [
+     {
+      "class": "ט' - 3",
+      "subject": "מתמטיקה",
+      "room": "83 ט 5",
+      "teacher": "עמאר לורין"
+     },
+     {
+      "class": "ט' - 3",
+      "subject": "מתמטיקה",
+      "room": "77 ט-3",
+      "teacher": "סינואני אסתר"
+     },
+     {
+      "class": "ט' - 3",
+      "subject": "מתמטיקה",
+      "room": "78 ט-4",
+      "teacher": "צרפתי סיגל"
+     }
+    ],
+    "changes": [
+     {
+      "class": "ט' - 3",
+      "type": "מבחן",
+      "text": "מבחן בחשמל ואלק' שכבה ט' , 77 ט-3 · לקבוצה של יעקובי עוזיאל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "מבחן בחשמל ואלק' שכבה ט' , 78 ט-4 · לקבוצה של יעקובי עוזיאל",
+    "status": "regular",
+    "classes": [
+     "ט' - 4"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [
+     {
+      "class": "ט' - 4",
+      "subject": "מתמטיקה",
+      "room": "83 ט 5",
+      "teacher": "עמאר לורין"
+     },
+     {
+      "class": "ט' - 4",
+      "subject": "מתמטיקה",
+      "room": "77 ט-3",
+      "teacher": "סינואני אסתר"
+     },
+     {
+      "class": "ט' - 4",
+      "subject": "מתמטיקה",
+      "room": "78 ט-4",
+      "teacher": "צרפתי סיגל"
+     }
+    ],
+    "changes": [
+     {
+      "class": "ט' - 4",
+      "type": "מבחן",
+      "text": "מבחן בחשמל ואלק' שכבה ט' , 78 ט-4 · לקבוצה של יעקובי עוזיאל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "מבחן בחשמל ואלק' שכבה ט' , 79 ט-1 · לקבוצה של יעקובי עוזיאל",
+    "status": "regular",
+    "classes": [
+     "ט' - 1"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [
+     {
+      "class": "ט' - 1",
+      "subject": "ספרות",
+      "room": "84 הקבצה ט1",
+      "teacher": "שויד הודיה"
+     },
+     {
+      "class": "ט' - 1",
+      "subject": "ספרות",
+      "room": "79 ט-1",
+      "teacher": "שריקי יונית"
+     }
+    ],
+    "changes": [
+     {
+      "class": "ט' - 1",
+      "type": "מבחן",
+      "text": "מבחן בחשמל ואלק' שכבה ט' , 79 ט-1 · לקבוצה של יעקובי עוזיאל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "מבחן בחשמל ואלק' שכבה ט' , 83 ט 5 · לקבוצה של יעקובי עוזיאל",
+    "status": "regular",
+    "classes": [
+     "ט' - 5"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [
+     {
+      "class": "ט' - 5",
+      "subject": "מתמטיקה",
+      "room": "83 ט 5",
+      "teacher": "עמאר לורין"
+     },
+     {
+      "class": "ט' - 5",
+      "subject": "מתמטיקה",
+      "room": "77 ט-3",
+      "teacher": "סינואני אסתר"
+     },
+     {
+      "class": "ט' - 5",
+      "subject": "מתמטיקה",
+      "room": "78 ט-4",
+      "teacher": "צרפתי סיגל"
+     }
+    ],
+    "changes": [
+     {
+      "class": "ט' - 5",
+      "type": "מבחן",
+      "text": "מבחן בחשמל ואלק' שכבה ט' , 83 ט 5 · לקבוצה של יעקובי עוזיאל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "אוריינות מחשב ומידע",
+    "status": "regular",
+    "classes": [
+     "ט' - 5"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון אריאל ברוך",
+      "room": ""
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "בריילובסקי יקטרינה יהל",
+      "room": "90 מולטימדיה מכללה"
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "אוריינות מחשב ומידע",
+    "status": "regular",
+    "classes": [
+     "ט' - 1"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון אריאל ברוך",
+      "room": ""
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "בריילובסקי יקטרינה יהל",
+      "room": ""
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "אוריינות מחשב ומידע",
+    "status": "regular",
+    "classes": [
+     "ט' - 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון אריאל ברוך",
+      "room": ""
+     },
+     {
+      "name": "בריילובסקי יקטרינה יהל",
+      "room": "22 מע' מחשבים"
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 8,
+    "start": "14:25",
+    "end": "15:10",
+    "subject": "חיל האוויר-שעת מק\"ס",
+    "status": "regular",
+    "classes": [
+     "ט' - 5"
+    ],
+    "rooms": [
+     "83 ט 5"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-13",
+    "hour": 9,
+    "start": "15:15",
+    "end": "16:00",
+    "subject": "שיחת צוות ט'",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-14",
+    "hour": 1,
+    "start": "08:10",
+    "end": "08:55",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 3"
+    ],
+    "rooms": [
+     "77 ט-3"
+    ],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "שיראזי עידו",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-14",
+    "hour": 2,
+    "start": "08:55",
+    "end": "09:40",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 3"
+    ],
+    "rooms": [
+     "77 ט-3"
+    ],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "שיראזי עידו",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-14",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 1"
+    ],
+    "rooms": [
+     "79 ט-1"
+    ],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "שיראזי עידו",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-14",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 1"
+    ],
+    "rooms": [
+     "79 ט-1"
+    ],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "שיראזי עידו",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-14",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 2"
+    ],
+    "rooms": [
+     "76 ט-2"
+    ],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-14",
+    "hour": 8,
+    "start": "14:25",
+    "end": "15:10",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 2"
+    ],
+    "rooms": [
+     "76 ט-2"
+    ],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-15",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "שיחת צוות אלקטרוניקה",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-16",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מעבדה במבוא להנדסת אלקטרוניקה",
+    "status": "cancelled",
+    "classes": [
+     "י' - 4"
+    ],
+    "rooms": [
+     "22 מע' מחשבים"
+    ],
+    "co_teachers": [
+     {
+      "name": "איבלייב דניאל",
+      "room": ""
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": [
+     {
+      "class": "י' - 4",
+      "type": "אירוע",
+      "text": "הצגה- שכבת ט+י",
+      "mentions_me": false
+     }
+    ]
+   },
+   {
+    "date": "2026-12-16",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "אוריינות מחשב ומידע",
+    "status": "cancelled",
+    "classes": [
+     "ט' - 4"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון אריאל ברוך",
+      "room": ""
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "בריילובסקי יקטרינה יהל",
+      "room": ""
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": [
+     {
+      "class": "ט' - 4",
+      "type": "אירוע",
+      "text": "הצגה- שכבת ט+י",
+      "mentions_me": false
+     }
+    ]
+   },
+   {
+    "date": "2026-12-16",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "אוריינות מחשב ומידע",
+    "status": "cancelled",
+    "classes": [
+     "ט' - 1"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון אריאל ברוך",
+      "room": ""
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "בריילובסקי יקטרינה יהל",
+      "room": ""
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": [
+     {
+      "class": "ט' - 1",
+      "type": "אירוע",
+      "text": "מערך שיעור- שכבת ט+י",
+      "mentions_me": false
+     }
+    ]
+   },
+   {
+    "date": "2026-12-16",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "אוריינות מחשב ומידע",
+    "status": "regular",
+    "classes": [
+     "ט' - 5"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון אריאל ברוך",
+      "room": ""
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "בריילובסקי יקטרינה יהל",
+      "room": "90 מולטימדיה מכללה"
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-16",
+    "hour": 8,
+    "start": "14:25",
+    "end": "15:10",
+    "subject": "אוריינות מחשב ומידע",
+    "status": "regular",
+    "classes": [
+     "ט' - 2"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון אריאל ברוך",
+      "room": ""
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "בריילובסקי יקטרינה יהל",
+      "room": "19 מע' מחשבים"
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-16",
+    "hour": 9,
+    "start": "15:15",
+    "end": "16:00",
+    "subject": "אוריינות מחשב ומידע",
+    "status": "regular",
+    "classes": [
+     "ט' - 2"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון אריאל ברוך",
+      "room": ""
+     },
+     {
+      "name": "בריילובסקי יקטרינה יהל",
+      "room": "19 מע' מחשבים"
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-17",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 4"
+    ],
+    "rooms": [
+     "78 ט-4"
+    ],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "שיראזי עידו",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-17",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 4"
+    ],
+    "rooms": [
+     "78 ט-4"
+    ],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "שיראזי עידו",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-17",
     "hour": 7,
     "start": "13:40",
     "end": "14:25",
@@ -1418,7 +1679,10 @@
      "ט' - 4",
      "ט' - 5"
     ],
-    "my_lessons": []
+    "my_lessons": [
+     3,
+     4
+    ]
    },
    {
     "kind": "מבחן",
@@ -1456,7 +1720,10 @@
      "י' - 3",
      "י' - 4"
     ],
-    "my_lessons": []
+    "my_lessons": [
+     3,
+     4
+    ]
    },
    {
     "kind": "אירוע",
@@ -1476,7 +1743,9 @@
      "י' - 3",
      "י' - 4"
     ],
-    "my_lessons": []
+    "my_lessons": [
+     5
+    ]
    },
    {
     "kind": "מבחן",
@@ -4956,7 +5225,7 @@
    "holidays": [
     "חנוכה"
    ],
-   "recorded_at": "2026-12-04T07:56+02:00",
+   "recorded_at": "2026-12-04T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-06",
@@ -5132,7 +5401,7 @@
    "holidays": [
     "חנוכה"
    ],
-   "recorded_at": "2026-12-04T07:56+02:00",
+   "recorded_at": "2026-12-04T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-07",
@@ -5290,7 +5559,7 @@
    "holidays": [
     "חנוכה"
    ],
-   "recorded_at": "2026-12-04T07:56+02:00",
+   "recorded_at": "2026-12-04T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-08",
@@ -5314,7 +5583,7 @@
    "holidays": [
     "חנוכה"
    ],
-   "recorded_at": "2026-12-04T07:56+02:00",
+   "recorded_at": "2026-12-04T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-09",
@@ -5506,7 +5775,7 @@
    "holidays": [
     "חנוכה"
    ],
-   "recorded_at": "2026-12-04T07:56+02:00",
+   "recorded_at": "2026-12-04T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-10",
@@ -5598,7 +5867,1017 @@
    "holidays": [
     "חנוכה"
    ],
-   "recorded_at": "2026-12-04T07:56+02:00",
+   "recorded_at": "2026-12-04T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2026-12-13",
+   "weekday": "יום ראשון",
+   "holidays": [],
+   "recorded_at": "2026-12-04T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-13",
+     "hour": 1,
+     "start": "08:10",
+     "end": "08:55",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 5"
+     ],
+     "rooms": [
+      "83 ט 5"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 2,
+     "start": "08:55",
+     "end": "09:40",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 5"
+     ],
+     "rooms": [
+      "83 ט 5"
+     ],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "שיראזי עידו",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מבחן בחשמל ואלק' שכבה ט' , 76 ט-2 · לקבוצה של יעקובי עוזיאל",
+     "status": "regular",
+     "classes": [
+      "ט' - 2"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [
+      {
+       "class": "ט' - 2",
+       "subject": "מכונות רובוטיקה",
+       "room": "05 מע' פנאו' ואטומציה",
+       "teacher": "שרייפר מקסים"
+      },
+      {
+       "class": "ט' - 2",
+       "subject": "מכונות רובוטיקה",
+       "room": "",
+       "teacher": "ניימן אסתל"
+      },
+      {
+       "class": "ט' - 2",
+       "subject": "מכונות רובוטיקה",
+       "room": "",
+       "teacher": "פרץ מורן"
+      }
+     ],
+     "changes": [
+      {
+       "class": "ט' - 2",
+       "type": "מבחן",
+       "text": "מבחן בחשמל ואלק' שכבה ט' , 76 ט-2 · לקבוצה של יעקובי עוזיאל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מבחן בחשמל ואלק' שכבה ט' , 77 ט-3 · לקבוצה של יעקובי עוזיאל",
+     "status": "regular",
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [
+      {
+       "class": "ט' - 3",
+       "subject": "היסטוריה",
+       "room": "77 ט-3",
+       "teacher": "וולך יואב"
+      }
+     ],
+     "changes": [
+      {
+       "class": "ט' - 3",
+       "type": "מבחן",
+       "text": "מבחן בחשמל ואלק' שכבה ט' , 77 ט-3 · לקבוצה של יעקובי עוזיאל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מבחן בחשמל ואלק' שכבה ט' , 78 ט-4 · לקבוצה של יעקובי עוזיאל",
+     "status": "regular",
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [
+      {
+       "class": "ט' - 4",
+       "subject": "חינוך תעבורתי",
+       "room": "78 ט-4",
+       "teacher": "עיסמי אייל"
+      }
+     ],
+     "changes": [
+      {
+       "class": "ט' - 4",
+       "type": "מבחן",
+       "text": "מבחן בחשמל ואלק' שכבה ט' , 78 ט-4 · לקבוצה של יעקובי עוזיאל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מבחן בחשמל ואלק' שכבה ט' , 79 ט-1 · לקבוצה של יעקובי עוזיאל",
+     "status": "regular",
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [
+      {
+       "class": "ט' - 1",
+       "subject": "לשון",
+       "room": "84 הקבצה ט1",
+       "teacher": "חתן בכר הילה"
+      },
+      {
+       "class": "ט' - 1",
+       "subject": "לשון",
+       "room": "79 ט-1",
+       "teacher": "מורד סימה"
+      }
+     ],
+     "changes": [
+      {
+       "class": "ט' - 1",
+       "type": "מבחן",
+       "text": "מבחן בחשמל ואלק' שכבה ט' , 79 ט-1 · לקבוצה של יעקובי עוזיאל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מבחן בחשמל ואלק' שכבה ט' , 83 ט 5 · לקבוצה של יעקובי עוזיאל",
+     "status": "regular",
+     "classes": [
+      "ט' - 5"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [
+      {
+       "class": "ט' - 5",
+       "subject": "אנגלית",
+       "room": "83 ט 5",
+       "teacher": "ניסנוב לאה"
+      }
+     ],
+     "changes": [
+      {
+       "class": "ט' - 5",
+       "type": "מבחן",
+       "text": "מבחן בחשמל ואלק' שכבה ט' , 83 ט 5 · לקבוצה של יעקובי עוזיאל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "מבחן בחשמל ואלק' שכבה ט' , 76 ט-2 · לקבוצה של יעקובי עוזיאל",
+     "status": "regular",
+     "classes": [
+      "ט' - 2"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [
+      {
+       "class": "ט' - 2",
+       "subject": "מתמטיקה",
+       "room": "76 ט-2",
+       "teacher": "רוזנברג אריקה"
+      }
+     ],
+     "changes": [
+      {
+       "class": "ט' - 2",
+       "type": "מבחן",
+       "text": "מבחן בחשמל ואלק' שכבה ט' , 76 ט-2 · לקבוצה של יעקובי עוזיאל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "מבחן בחשמל ואלק' שכבה ט' , 77 ט-3 · לקבוצה של יעקובי עוזיאל",
+     "status": "regular",
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [
+      {
+       "class": "ט' - 3",
+       "subject": "מתמטיקה",
+       "room": "83 ט 5",
+       "teacher": "עמאר לורין"
+      },
+      {
+       "class": "ט' - 3",
+       "subject": "מתמטיקה",
+       "room": "77 ט-3",
+       "teacher": "סינואני אסתר"
+      },
+      {
+       "class": "ט' - 3",
+       "subject": "מתמטיקה",
+       "room": "78 ט-4",
+       "teacher": "צרפתי סיגל"
+      }
+     ],
+     "changes": [
+      {
+       "class": "ט' - 3",
+       "type": "מבחן",
+       "text": "מבחן בחשמל ואלק' שכבה ט' , 77 ט-3 · לקבוצה של יעקובי עוזיאל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "מבחן בחשמל ואלק' שכבה ט' , 78 ט-4 · לקבוצה של יעקובי עוזיאל",
+     "status": "regular",
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [
+      {
+       "class": "ט' - 4",
+       "subject": "מתמטיקה",
+       "room": "83 ט 5",
+       "teacher": "עמאר לורין"
+      },
+      {
+       "class": "ט' - 4",
+       "subject": "מתמטיקה",
+       "room": "77 ט-3",
+       "teacher": "סינואני אסתר"
+      },
+      {
+       "class": "ט' - 4",
+       "subject": "מתמטיקה",
+       "room": "78 ט-4",
+       "teacher": "צרפתי סיגל"
+      }
+     ],
+     "changes": [
+      {
+       "class": "ט' - 4",
+       "type": "מבחן",
+       "text": "מבחן בחשמל ואלק' שכבה ט' , 78 ט-4 · לקבוצה של יעקובי עוזיאל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "מבחן בחשמל ואלק' שכבה ט' , 79 ט-1 · לקבוצה של יעקובי עוזיאל",
+     "status": "regular",
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [
+      {
+       "class": "ט' - 1",
+       "subject": "ספרות",
+       "room": "84 הקבצה ט1",
+       "teacher": "שויד הודיה"
+      },
+      {
+       "class": "ט' - 1",
+       "subject": "ספרות",
+       "room": "79 ט-1",
+       "teacher": "שריקי יונית"
+      }
+     ],
+     "changes": [
+      {
+       "class": "ט' - 1",
+       "type": "מבחן",
+       "text": "מבחן בחשמל ואלק' שכבה ט' , 79 ט-1 · לקבוצה של יעקובי עוזיאל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "מבחן בחשמל ואלק' שכבה ט' , 83 ט 5 · לקבוצה של יעקובי עוזיאל",
+     "status": "regular",
+     "classes": [
+      "ט' - 5"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [
+      {
+       "class": "ט' - 5",
+       "subject": "מתמטיקה",
+       "room": "83 ט 5",
+       "teacher": "עמאר לורין"
+      },
+      {
+       "class": "ט' - 5",
+       "subject": "מתמטיקה",
+       "room": "77 ט-3",
+       "teacher": "סינואני אסתר"
+      },
+      {
+       "class": "ט' - 5",
+       "subject": "מתמטיקה",
+       "room": "78 ט-4",
+       "teacher": "צרפתי סיגל"
+      }
+     ],
+     "changes": [
+      {
+       "class": "ט' - 5",
+       "type": "מבחן",
+       "text": "מבחן בחשמל ואלק' שכבה ט' , 83 ט 5 · לקבוצה של יעקובי עוזיאל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "אוריינות מחשב ומידע",
+     "status": "regular",
+     "classes": [
+      "ט' - 5"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון אריאל ברוך",
+       "room": ""
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "בריילובסקי יקטרינה יהל",
+       "room": "90 מולטימדיה מכללה"
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "אוריינות מחשב ומידע",
+     "status": "regular",
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון אריאל ברוך",
+       "room": ""
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "בריילובסקי יקטרינה יהל",
+       "room": ""
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "אוריינות מחשב ומידע",
+     "status": "regular",
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון אריאל ברוך",
+       "room": ""
+      },
+      {
+       "name": "בריילובסקי יקטרינה יהל",
+       "room": "22 מע' מחשבים"
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "חיל האוויר-שעת מק\"ס",
+     "status": "regular",
+     "classes": [
+      "ט' - 5"
+     ],
+     "rooms": [
+      "83 ט 5"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-13",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "שיחת צוות ט'",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "weekday": "יום שני",
+   "holidays": [],
+   "recorded_at": "2026-12-04T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-14",
+     "hour": 1,
+     "start": "08:10",
+     "end": "08:55",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [
+      "77 ט-3"
+     ],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "שיראזי עידו",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-14",
+     "hour": 2,
+     "start": "08:55",
+     "end": "09:40",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [
+      "77 ט-3"
+     ],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "שיראזי עידו",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-14",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [
+      "79 ט-1"
+     ],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "שיראזי עידו",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-14",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [
+      "79 ט-1"
+     ],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "שיראזי עידו",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-14",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 2"
+     ],
+     "rooms": [
+      "76 ט-2"
+     ],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-14",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 2"
+     ],
+     "rooms": [
+      "76 ט-2"
+     ],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "weekday": "יום שלישי",
+   "holidays": [],
+   "recorded_at": "2026-12-04T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-15",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "שיחת צוות אלקטרוניקה",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "weekday": "יום רביעי",
+   "holidays": [],
+   "recorded_at": "2026-12-04T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-16",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מעבדה במבוא להנדסת אלקטרוניקה",
+     "status": "cancelled",
+     "classes": [
+      "י' - 4"
+     ],
+     "rooms": [
+      "22 מע' מחשבים"
+     ],
+     "co_teachers": [
+      {
+       "name": "איבלייב דניאל",
+       "room": ""
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": [
+      {
+       "class": "י' - 4",
+       "type": "אירוע",
+       "text": "הצגה- שכבת ט+י",
+       "mentions_me": false
+      }
+     ]
+    },
+    {
+     "date": "2026-12-16",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "אוריינות מחשב ומידע",
+     "status": "cancelled",
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון אריאל ברוך",
+       "room": ""
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "בריילובסקי יקטרינה יהל",
+       "room": ""
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": [
+      {
+       "class": "ט' - 4",
+       "type": "אירוע",
+       "text": "הצגה- שכבת ט+י",
+       "mentions_me": false
+      }
+     ]
+    },
+    {
+     "date": "2026-12-16",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "אוריינות מחשב ומידע",
+     "status": "cancelled",
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון אריאל ברוך",
+       "room": ""
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "בריילובסקי יקטרינה יהל",
+       "room": ""
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": [
+      {
+       "class": "ט' - 1",
+       "type": "אירוע",
+       "text": "מערך שיעור- שכבת ט+י",
+       "mentions_me": false
+      }
+     ]
+    },
+    {
+     "date": "2026-12-16",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "אוריינות מחשב ומידע",
+     "status": "regular",
+     "classes": [
+      "ט' - 5"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון אריאל ברוך",
+       "room": ""
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "בריילובסקי יקטרינה יהל",
+       "room": "90 מולטימדיה מכללה"
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-16",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "אוריינות מחשב ומידע",
+     "status": "regular",
+     "classes": [
+      "ט' - 2"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון אריאל ברוך",
+       "room": ""
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "בריילובסקי יקטרינה יהל",
+       "room": "19 מע' מחשבים"
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-16",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "אוריינות מחשב ומידע",
+     "status": "regular",
+     "classes": [
+      "ט' - 2"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון אריאל ברוך",
+       "room": ""
+      },
+      {
+       "name": "בריילובסקי יקטרינה יהל",
+       "room": "19 מע' מחשבים"
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "weekday": "יום חמישי",
+   "holidays": [],
+   "recorded_at": "2026-12-04T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-17",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [
+      "78 ט-4"
+     ],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "שיראזי עידו",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-17",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [
+      "78 ט-4"
+     ],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "שיראזי עידו",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-17",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "מעבדה במבוא להנדסת אלקטרוניקה",
+     "status": "regular",
+     "classes": [
+      "י' - 3"
+     ],
+     "rooms": [
+      "19 מע' מחשבים"
+     ],
+     "co_teachers": [
+      {
+       "name": "איבלייב דניאל",
+       "room": ""
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "לכטמן ולריה",
+       "room": "21 מע' אלקט'"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "weekday": "יום שישי",
+   "holidays": [],
+   "recorded_at": "2026-12-04T20:30+02:00",
    "lessons": []
   }
  ]
