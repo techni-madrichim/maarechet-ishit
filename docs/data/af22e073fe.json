@@ -10,53 +10,11 @@
  "summary_sent": "",
  "latest": {
   "homeroom": null,
-  "scraped_at": "2026-12-11T05:19+02:00",
+  "scraped_at": "2026-12-11T20:30+02:00",
   "class_end": {},
   "site_update": "מעודכן ל: 03.12.2026, שעה: 15:07",
   "class_count": 30,
   "days": [
-   {
-    "date": "2026-12-06",
-    "weekday": "יום ראשון",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-07",
-    "weekday": "יום שני",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-08",
-    "weekday": "יום שלישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-09",
-    "weekday": "יום רביעי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-10",
-    "weekday": "יום חמישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "יום שישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
    {
     "date": "2026-12-13",
     "weekday": "יום ראשון",
@@ -86,153 +44,43 @@
     "date": "2026-12-18",
     "weekday": "יום שישי",
     "holidays": []
+   },
+   {
+    "date": "2026-12-20",
+    "weekday": "יום ראשון",
+    "holidays": [
+     "עשרה בטבת"
+    ]
+   },
+   {
+    "date": "2026-12-21",
+    "weekday": "יום שני",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-22",
+    "weekday": "יום שלישי",
+    "holidays": [
+     "ציון יום זאב ז'בוטינסקי"
+    ]
+   },
+   {
+    "date": "2026-12-23",
+    "weekday": "יום רביעי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-24",
+    "weekday": "יום חמישי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-25",
+    "weekday": "יום שישי",
+    "holidays": []
    }
   ],
   "lessons": [
-   {
-    "date": "2026-12-07",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "אוירו' וחלל",
-    "status": "regular",
-    "classes": [
-     "י' - 2"
-    ],
-    "rooms": [
-     "67 י-2"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 2,
-    "start": "08:55",
-    "end": "09:40",
-    "subject": "קפ\"ק מורחב",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "קפ\"ק מורחב",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "מכלולים ומערכות מטוס",
-    "status": "regular",
-    "classes": [
-     "יא'- 2"
-    ],
-    "rooms": [
-     "51 יא-2"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "מכלולים ומערכות מטוס",
-    "status": "regular",
-    "classes": [
-     "יא'- 2"
-    ],
-    "rooms": [
-     "51 יא-2"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "צוות רכזים פדגוגי",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "אוירו' וחלל",
-    "status": "regular",
-    "classes": [
-     "י' - 1"
-    ],
-    "rooms": [
-     "68 י-1"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "מכלולים ומערכות מטוס",
-    "status": "regular",
-    "classes": [
-     "יא'- 1"
-    ],
-    "rooms": [
-     "49 יא-1"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "מכלולים ומערכות מטוס",
-    "status": "regular",
-    "classes": [
-     "יא'- 1"
-    ],
-    "rooms": [
-     "49 יא-1"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
    {
     "date": "2026-12-14",
     "hour": 9,
@@ -362,6 +210,157 @@
    },
    {
     "date": "2026-12-17",
+    "hour": 8,
+    "start": "14:25",
+    "end": "15:10",
+    "subject": "מכלולים ומערכות מטוס",
+    "status": "regular",
+    "classes": [
+     "יא'- 1"
+    ],
+    "rooms": [
+     "49 יא-1"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-21",
+    "hour": 9,
+    "start": "15:15",
+    "end": "16:00",
+    "subject": "אוירו' וחלל",
+    "status": "regular",
+    "classes": [
+     "י' - 2"
+    ],
+    "rooms": [
+     "67 י-2"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 2,
+    "start": "08:55",
+    "end": "09:40",
+    "subject": "קפ\"ק מורחב",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "קפ\"ק מורחב",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 8,
+    "start": "14:25",
+    "end": "15:10",
+    "subject": "מכלולים ומערכות מטוס",
+    "status": "cancelled",
+    "classes": [
+     "יא'- 2"
+    ],
+    "rooms": [
+     "51 יא-2"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": [
+     {
+      "class": "יא'- 2",
+      "type": "אירוע",
+      "text": "סמינר שכבת יא",
+      "mentions_me": false
+     }
+    ]
+   },
+   {
+    "date": "2026-12-24",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מכלולים ומערכות מטוס",
+    "status": "regular",
+    "classes": [
+     "יא'- 2"
+    ],
+    "rooms": [
+     "51 יא-2"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-24",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "צוות רכזים פדגוגי",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-24",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "אוירו' וחלל",
+    "status": "regular",
+    "classes": [
+     "י' - 1"
+    ],
+    "rooms": [
+     "68 י-1"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-24",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "מכלולים ומערכות מטוס",
+    "status": "regular",
+    "classes": [
+     "יא'- 1"
+    ],
+    "rooms": [
+     "49 יא-1"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-24",
     "hour": 8,
     "start": "14:25",
     "end": "15:10",
@@ -614,7 +613,9 @@
      "יא'- 1",
      "יא'- 2"
     ],
-    "my_lessons": []
+    "my_lessons": [
+     8
+    ]
    },
    {
     "kind": "מבחן",
@@ -1471,14 +1472,14 @@
    "date": "2026-12-13",
    "weekday": "יום ראשון",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": []
   },
   {
    "date": "2026-12-14",
    "weekday": "יום שני",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-14",
@@ -1503,7 +1504,7 @@
    "date": "2026-12-15",
    "weekday": "יום שלישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-15",
@@ -1556,14 +1557,14 @@
    "date": "2026-12-16",
    "weekday": "יום רביעי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": []
   },
   {
    "date": "2026-12-17",
    "weekday": "יום חמישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-17",
@@ -1653,7 +1654,207 @@
    "date": "2026-12-18",
    "weekday": "יום שישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2026-12-20",
+   "weekday": "יום ראשון",
+   "holidays": [
+    "עשרה בטבת"
+   ],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2026-12-21",
+   "weekday": "יום שני",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-21",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "אוירו' וחלל",
+     "status": "regular",
+     "classes": [
+      "י' - 2"
+     ],
+     "rooms": [
+      "67 י-2"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "weekday": "יום שלישי",
+   "holidays": [
+    "ציון יום זאב ז'בוטינסקי"
+   ],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-22",
+     "hour": 2,
+     "start": "08:55",
+     "end": "09:40",
+     "subject": "קפ\"ק מורחב",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "קפ\"ק מורחב",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "מכלולים ומערכות מטוס",
+     "status": "cancelled",
+     "classes": [
+      "יא'- 2"
+     ],
+     "rooms": [
+      "51 יא-2"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": [
+      {
+       "class": "יא'- 2",
+       "type": "אירוע",
+       "text": "סמינר שכבת יא",
+       "mentions_me": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "weekday": "יום רביעי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2026-12-24",
+   "weekday": "יום חמישי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-24",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מכלולים ומערכות מטוס",
+     "status": "regular",
+     "classes": [
+      "יא'- 2"
+     ],
+     "rooms": [
+      "51 יא-2"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-24",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "צוות רכזים פדגוגי",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-24",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "אוירו' וחלל",
+     "status": "regular",
+     "classes": [
+      "י' - 1"
+     ],
+     "rooms": [
+      "68 י-1"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-24",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "מכלולים ומערכות מטוס",
+     "status": "regular",
+     "classes": [
+      "יא'- 1"
+     ],
+     "rooms": [
+      "49 יא-1"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-24",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "מכלולים ומערכות מטוס",
+     "status": "regular",
+     "classes": [
+      "יא'- 1"
+     ],
+     "rooms": [
+      "49 יא-1"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "weekday": "יום שישי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": []
   }
  ],

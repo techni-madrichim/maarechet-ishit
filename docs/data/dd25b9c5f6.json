@@ -10,86 +10,6 @@
   "homeroom": {
    "class": "ט' - 4",
    "days": {
-    "2026-12-06": {
-     "end": {
-      "hour": 10,
-      "end": "16:45"
-     },
-     "regular_end": {
-      "hour": 10,
-      "end": "16:45"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 10,
-      "end": "16:45"
-     }
-    },
-    "2026-12-07": {
-     "end": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular_end": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    },
-    "2026-12-08": {
-     "end": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular_end": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    "2026-12-09": {
-     "end": {
-      "hour": 7,
-      "end": "14:25"
-     },
-     "regular_end": {
-      "hour": 7,
-      "end": "14:25"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 7,
-      "end": "14:25"
-     }
-    },
-    "2026-12-10": {
-     "end": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "regular_end": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 6,
-      "end": "13:00"
-     }
-    },
     "2026-12-13": {
      "end": {
       "hour": 10,
@@ -306,76 +226,145 @@
       "hour": 6,
       "end": "13:00"
      }
+    },
+    "2026-12-20": {
+     "end": {
+      "hour": 10,
+      "end": "16:45"
+     },
+     "regular_end": {
+      "hour": 10,
+      "end": "16:45"
+     },
+     "removed": [
+      {
+       "hour": 3,
+       "subject": "חינוך תעבורתי",
+       "teacher": "עיסמי אייל"
+      },
+      {
+       "hour": 4,
+       "subject": "מתמטיקה",
+       "teacher": "עמאר לורין"
+      },
+      {
+       "hour": 4,
+       "subject": "מתמטיקה",
+       "teacher": "סינואני אסתר"
+      },
+      {
+       "hour": 4,
+       "subject": "מתמטיקה",
+       "teacher": "צרפתי סיגל"
+      }
+     ],
+     "changes": [
+      {
+       "hour": 3,
+       "type": "מבחן",
+       "text": "מבחן בלשון שכבה ט', 78 ט-4 · לקבוצה של ביבי-בלגזל יפעת"
+      },
+      {
+       "hour": 4,
+       "type": "מבחן",
+       "text": "מבחן בלשון שכבה ט', 78 ט-4 · לקבוצה של ביבי-בלגזל יפעת"
+      }
+     ],
+     "last_lesson": {
+      "hour": 10,
+      "end": "16:45"
+     }
+    },
+    "2026-12-21": {
+     "end": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular_end": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    },
+    "2026-12-22": {
+     "end": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular_end": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    "2026-12-23": {
+     "end": {
+      "hour": 7,
+      "end": "14:25"
+     },
+     "regular_end": {
+      "hour": 7,
+      "end": "14:25"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 7,
+      "end": "14:25"
+     }
+    },
+    "2026-12-24": {
+     "end": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "regular_end": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "removed": [
+      {
+       "hour": 1,
+       "subject": "פיסיקה",
+       "teacher": "גרופמכר מיכל"
+      },
+      {
+       "hour": 2,
+       "subject": "לשון",
+       "teacher": "ביבי-בלגזל יפעת"
+      }
+     ],
+     "changes": [
+      {
+       "hour": 1,
+       "type": "מבחן",
+       "text": "מבחן בהסטוריה שכבה ט' , 78 ט-4 · לקבוצה של וולך יואב"
+      },
+      {
+       "hour": 2,
+       "type": "מבחן",
+       "text": "מבחן בהסטוריה שכבה ט' , 78 ט-4 · לקבוצה של וולך יואב"
+      }
+     ],
+     "last_lesson": {
+      "hour": 6,
+      "end": "13:00"
+     }
     }
    }
   },
-  "scraped_at": "2026-12-11T05:19+02:00",
+  "scraped_at": "2026-12-11T20:30+02:00",
   "class_end": {
-   "2026-12-06": [
-    {
-     "class": "ט' - 4",
-     "now": {
-      "hour": 10,
-      "end": "16:45"
-     },
-     "regular": {
-      "hour": 10,
-      "end": "16:45"
-     }
-    }
-   ],
-   "2026-12-07": [
-    {
-     "class": "ט' - 4",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    }
-   ],
-   "2026-12-08": [
-    {
-     "class": "ט' - 4",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    }
-   ],
-   "2026-12-09": [
-    {
-     "class": "ט' - 4",
-     "now": {
-      "hour": 7,
-      "end": "14:25"
-     },
-     "regular": {
-      "hour": 7,
-      "end": "14:25"
-     }
-    }
-   ],
-   "2026-12-10": [
-    {
-     "class": "ט' - 4",
-     "now": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "regular": {
-      "hour": 6,
-      "end": "13:00"
-     }
-    }
-   ],
    "2026-12-13": [
     {
      "class": "ט' - 4",
@@ -440,53 +429,76 @@
       "end": "13:00"
      }
     }
+   ],
+   "2026-12-20": [
+    {
+     "class": "ט' - 4",
+     "now": {
+      "hour": 10,
+      "end": "16:45"
+     },
+     "regular": {
+      "hour": 10,
+      "end": "16:45"
+     }
+    }
+   ],
+   "2026-12-21": [
+    {
+     "class": "ט' - 4",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    }
+   ],
+   "2026-12-22": [
+    {
+     "class": "ט' - 4",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    }
+   ],
+   "2026-12-23": [
+    {
+     "class": "ט' - 4",
+     "now": {
+      "hour": 7,
+      "end": "14:25"
+     },
+     "regular": {
+      "hour": 7,
+      "end": "14:25"
+     }
+    }
+   ],
+   "2026-12-24": [
+    {
+     "class": "ט' - 4",
+     "now": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "regular": {
+      "hour": 6,
+      "end": "13:00"
+     }
+    }
    ]
   },
   "site_update": "מעודכן ל: 03.12.2026, שעה: 15:07",
   "class_count": 30,
   "days": [
-   {
-    "date": "2026-12-06",
-    "weekday": "יום ראשון",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-07",
-    "weekday": "יום שני",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-08",
-    "weekday": "יום שלישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-09",
-    "weekday": "יום רביעי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-10",
-    "weekday": "יום חמישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "יום שישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
    {
     "date": "2026-12-13",
     "weekday": "יום ראשון",
@@ -516,228 +528,43 @@
     "date": "2026-12-18",
     "weekday": "יום שישי",
     "holidays": []
+   },
+   {
+    "date": "2026-12-20",
+    "weekday": "יום ראשון",
+    "holidays": [
+     "עשרה בטבת"
+    ]
+   },
+   {
+    "date": "2026-12-21",
+    "weekday": "יום שני",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-22",
+    "weekday": "יום שלישי",
+    "holidays": [
+     "ציון יום זאב ז'בוטינסקי"
+    ]
+   },
+   {
+    "date": "2026-12-23",
+    "weekday": "יום רביעי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-24",
+    "weekday": "יום חמישי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-25",
+    "weekday": "יום שישי",
+    "holidays": []
    }
   ],
   "lessons": [
-   {
-    "date": "2026-12-06",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "מכונות רובוטיקה",
-    "status": "regular",
-    "classes": [
-     "ט' - 2"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "ניימן אסתל",
-      "room": ""
-     },
-     {
-      "name": "שרייפר מקסים",
-      "room": "05 מע' פנאו' ואטומציה"
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-06",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "שיחת צוות ט'",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-07",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "תיגבור",
-    "status": "regular",
-    "classes": [
-     "יג'- 1"
-    ],
-    "rooms": [
-     "94 יג- 1"
-    ],
-    "co_teachers": [
-     {
-      "name": "מלכה נאור שלמה",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-07",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "מכונות רובוטיקה",
-    "status": "regular",
-    "classes": [
-     "ט' - 1"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "ניימן אסתל",
-      "room": ""
-     },
-     {
-      "name": "שרייפר מקסים",
-      "room": "06 מע' רובוטיקה"
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "מעבדה במנועי סילון",
-    "status": "regular",
-    "classes": [
-     "יג'- 1"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "בידרמן סמי",
-      "room": "03 מע' מנועים"
-     },
-     {
-      "name": "מלכה נאור שלמה",
-      "room": ""
-     },
-     {
-      "name": "ניימן אסתל",
-      "room": ""
-     },
-     {
-      "name": "שפילר אדם",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "חיל האוויר-שעת מק\"ס",
-    "status": "regular",
-    "classes": [
-     "ט' - 4"
-    ],
-    "rooms": [
-     "78 ט-4"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-09",
-    "hour": 1,
-    "start": "08:10",
-    "end": "08:55",
-    "subject": "שיחת צוות מכונות",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-09",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "מכונות רובוטיקה",
-    "status": "regular",
-    "classes": [
-     "ט' - 4"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "ניימן אסתל",
-      "room": ""
-     },
-     {
-      "name": "שרייפר מקסים",
-      "room": "06 מע' רובוטיקה"
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "מכונות רובוטיקה",
-    "status": "regular",
-    "classes": [
-     "ט' - 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "ניימן אסתל",
-      "room": ""
-     },
-     {
-      "name": "שרייפר מקסים",
-      "room": "20 מע' מחשבים"
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "מכונות רובוטיקה",
-    "status": "regular",
-    "classes": [
-     "ט' - 5"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "ניימן אסתל",
-      "room": ""
-     },
-     {
-      "name": "שרייפר מקסים",
-      "room": "06 מע' רובוטיקה"
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
    {
     "date": "2026-12-13",
     "hour": 3,
@@ -963,6 +790,232 @@
     ],
     "other_lessons": [],
     "changes": []
+   },
+   {
+    "date": "2026-12-20",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מכונות רובוטיקה",
+    "status": "cancelled",
+    "classes": [
+     "ט' - 2"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "ניימן אסתל",
+      "room": ""
+     },
+     {
+      "name": "שרייפר מקסים",
+      "room": "05 מע' פנאו' ואטומציה"
+     }
+    ],
+    "other_lessons": [],
+    "changes": [
+     {
+      "class": "ט' - 2",
+      "type": "מבחן",
+      "text": "מבחן בלשון שכבה ט', 76 ט-2 · לקבוצה של שאבו ענבל",
+      "mentions_me": false
+     }
+    ]
+   },
+   {
+    "date": "2026-12-20",
+    "hour": 9,
+    "start": "15:15",
+    "end": "16:00",
+    "subject": "שיחת צוות ט'",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-21",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "תיגבור",
+    "status": "regular",
+    "classes": [
+     "יג'- 1"
+    ],
+    "rooms": [
+     "94 יג- 1"
+    ],
+    "co_teachers": [
+     {
+      "name": "מלכה נאור שלמה",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-21",
+    "hour": 8,
+    "start": "14:25",
+    "end": "15:10",
+    "subject": "מכונות רובוטיקה",
+    "status": "regular",
+    "classes": [
+     "ט' - 1"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "ניימן אסתל",
+      "room": ""
+     },
+     {
+      "name": "שרייפר מקסים",
+      "room": "06 מע' רובוטיקה"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "מעבדה במנועי סילון",
+    "status": "regular",
+    "classes": [
+     "יג'- 1"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "בידרמן סמי",
+      "room": "03 מע' מנועים"
+     },
+     {
+      "name": "מלכה נאור שלמה",
+      "room": ""
+     },
+     {
+      "name": "ניימן אסתל",
+      "room": ""
+     },
+     {
+      "name": "שפילר אדם",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "חיל האוויר-שעת מק\"ס",
+    "status": "regular",
+    "classes": [
+     "ט' - 4"
+    ],
+    "rooms": [
+     "78 ט-4"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-23",
+    "hour": 1,
+    "start": "08:10",
+    "end": "08:55",
+    "subject": "שיחת צוות מכונות",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-23",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "מכונות רובוטיקה",
+    "status": "regular",
+    "classes": [
+     "ט' - 4"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "ניימן אסתל",
+      "room": ""
+     },
+     {
+      "name": "שרייפר מקסים",
+      "room": "06 מע' רובוטיקה"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-24",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "מכונות רובוטיקה",
+    "status": "regular",
+    "classes": [
+     "ט' - 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "ניימן אסתל",
+      "room": ""
+     },
+     {
+      "name": "שרייפר מקסים",
+      "room": "20 מע' מחשבים"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-24",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "מכונות רובוטיקה",
+    "status": "regular",
+    "classes": [
+     "ט' - 5"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "ניימן אסתל",
+      "room": ""
+     },
+     {
+      "name": "שרייפר מקסים",
+      "room": "06 מע' רובוטיקה"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
    }
   ],
   "class_changes": [],
@@ -1103,7 +1156,9 @@
      "ט' - 4",
      "ט' - 5"
     ],
-    "my_lessons": []
+    "my_lessons": [
+     3
+    ]
    },
    {
     "kind": "מבחן",
@@ -1410,86 +1465,6 @@
    {
     "class": "ט' - 4",
     "days": {
-     "2026-12-06": {
-      "end": {
-       "hour": 10,
-       "end": "16:45"
-      },
-      "regular_end": {
-       "hour": 10,
-       "end": "16:45"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 10,
-       "end": "16:45"
-      }
-     },
-     "2026-12-07": {
-      "end": {
-       "hour": 9,
-       "end": "16:00"
-      },
-      "regular_end": {
-       "hour": 9,
-       "end": "16:00"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 9,
-       "end": "16:00"
-      }
-     },
-     "2026-12-08": {
-      "end": {
-       "hour": 8,
-       "end": "15:10"
-      },
-      "regular_end": {
-       "hour": 8,
-       "end": "15:10"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 8,
-       "end": "15:10"
-      }
-     },
-     "2026-12-09": {
-      "end": {
-       "hour": 7,
-       "end": "14:25"
-      },
-      "regular_end": {
-       "hour": 7,
-       "end": "14:25"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 7,
-       "end": "14:25"
-      }
-     },
-     "2026-12-10": {
-      "end": {
-       "hour": 6,
-       "end": "13:00"
-      },
-      "regular_end": {
-       "hour": 6,
-       "end": "13:00"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 6,
-       "end": "13:00"
-      }
-     },
      "2026-12-13": {
       "end": {
        "hour": 10,
@@ -1700,6 +1675,140 @@
         "hour": 2,
         "type": "מבחן",
         "text": "מבחן באזרחות שכבה ט, 78 ט-4 · לקבוצה של זינמן ירון"
+       }
+      ],
+      "last_lesson": {
+       "hour": 6,
+       "end": "13:00"
+      }
+     },
+     "2026-12-20": {
+      "end": {
+       "hour": 10,
+       "end": "16:45"
+      },
+      "regular_end": {
+       "hour": 10,
+       "end": "16:45"
+      },
+      "removed": [
+       {
+        "hour": 3,
+        "subject": "חינוך תעבורתי",
+        "teacher": "עיסמי אייל"
+       },
+       {
+        "hour": 4,
+        "subject": "מתמטיקה",
+        "teacher": "עמאר לורין"
+       },
+       {
+        "hour": 4,
+        "subject": "מתמטיקה",
+        "teacher": "סינואני אסתר"
+       },
+       {
+        "hour": 4,
+        "subject": "מתמטיקה",
+        "teacher": "צרפתי סיגל"
+       }
+      ],
+      "changes": [
+       {
+        "hour": 3,
+        "type": "מבחן",
+        "text": "מבחן בלשון שכבה ט', 78 ט-4 · לקבוצה של ביבי-בלגזל יפעת"
+       },
+       {
+        "hour": 4,
+        "type": "מבחן",
+        "text": "מבחן בלשון שכבה ט', 78 ט-4 · לקבוצה של ביבי-בלגזל יפעת"
+       }
+      ],
+      "last_lesson": {
+       "hour": 10,
+       "end": "16:45"
+      }
+     },
+     "2026-12-21": {
+      "end": {
+       "hour": 9,
+       "end": "16:00"
+      },
+      "regular_end": {
+       "hour": 9,
+       "end": "16:00"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 9,
+       "end": "16:00"
+      }
+     },
+     "2026-12-22": {
+      "end": {
+       "hour": 8,
+       "end": "15:10"
+      },
+      "regular_end": {
+       "hour": 8,
+       "end": "15:10"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 8,
+       "end": "15:10"
+      }
+     },
+     "2026-12-23": {
+      "end": {
+       "hour": 7,
+       "end": "14:25"
+      },
+      "regular_end": {
+       "hour": 7,
+       "end": "14:25"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 7,
+       "end": "14:25"
+      }
+     },
+     "2026-12-24": {
+      "end": {
+       "hour": 6,
+       "end": "13:00"
+      },
+      "regular_end": {
+       "hour": 6,
+       "end": "13:00"
+      },
+      "removed": [
+       {
+        "hour": 1,
+        "subject": "פיסיקה",
+        "teacher": "גרופמכר מיכל"
+       },
+       {
+        "hour": 2,
+        "subject": "לשון",
+        "teacher": "ביבי-בלגזל יפעת"
+       }
+      ],
+      "changes": [
+       {
+        "hour": 1,
+        "type": "מבחן",
+        "text": "מבחן בהסטוריה שכבה ט' , 78 ט-4 · לקבוצה של וולך יואב"
+       },
+       {
+        "hour": 2,
+        "type": "מבחן",
+        "text": "מבחן בהסטוריה שכבה ט' , 78 ט-4 · לקבוצה של וולך יואב"
        }
       ],
       "last_lesson": {
@@ -3712,7 +3821,7 @@
    "date": "2026-12-13",
    "weekday": "יום ראשון",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-13",
@@ -3765,7 +3874,7 @@
    "date": "2026-12-14",
    "weekday": "יום שני",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-14",
@@ -3819,7 +3928,7 @@
    "date": "2026-12-15",
    "weekday": "יום שלישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-15",
@@ -3876,7 +3985,7 @@
    "date": "2026-12-16",
    "weekday": "יום רביעי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-16",
@@ -3922,7 +4031,7 @@
    "date": "2026-12-17",
    "weekday": "יום חמישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-17",
@@ -3978,7 +4087,284 @@
    "date": "2026-12-18",
    "weekday": "יום שישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2026-12-20",
+   "weekday": "יום ראשון",
+   "holidays": [
+    "עשרה בטבת"
+   ],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-20",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מכונות רובוטיקה",
+     "status": "cancelled",
+     "classes": [
+      "ט' - 2"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "ניימן אסתל",
+       "room": ""
+      },
+      {
+       "name": "שרייפר מקסים",
+       "room": "05 מע' פנאו' ואטומציה"
+      }
+     ],
+     "other_lessons": [],
+     "changes": [
+      {
+       "class": "ט' - 2",
+       "type": "מבחן",
+       "text": "מבחן בלשון שכבה ט', 76 ט-2 · לקבוצה של שאבו ענבל",
+       "mentions_me": false
+      }
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "שיחת צוות ט'",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "weekday": "יום שני",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-21",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "תיגבור",
+     "status": "regular",
+     "classes": [
+      "יג'- 1"
+     ],
+     "rooms": [
+      "94 יג- 1"
+     ],
+     "co_teachers": [
+      {
+       "name": "מלכה נאור שלמה",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-21",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "מכונות רובוטיקה",
+     "status": "regular",
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "ניימן אסתל",
+       "room": ""
+      },
+      {
+       "name": "שרייפר מקסים",
+       "room": "06 מע' רובוטיקה"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "weekday": "יום שלישי",
+   "holidays": [
+    "ציון יום זאב ז'בוטינסקי"
+   ],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-22",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "מעבדה במנועי סילון",
+     "status": "regular",
+     "classes": [
+      "יג'- 1"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "בידרמן סמי",
+       "room": "03 מע' מנועים"
+      },
+      {
+       "name": "מלכה נאור שלמה",
+       "room": ""
+      },
+      {
+       "name": "ניימן אסתל",
+       "room": ""
+      },
+      {
+       "name": "שפילר אדם",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "חיל האוויר-שעת מק\"ס",
+     "status": "regular",
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [
+      "78 ט-4"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "weekday": "יום רביעי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-23",
+     "hour": 1,
+     "start": "08:10",
+     "end": "08:55",
+     "subject": "שיחת צוות מכונות",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-23",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "מכונות רובוטיקה",
+     "status": "regular",
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "ניימן אסתל",
+       "room": ""
+      },
+      {
+       "name": "שרייפר מקסים",
+       "room": "06 מע' רובוטיקה"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "weekday": "יום חמישי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-24",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "מכונות רובוטיקה",
+     "status": "regular",
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "ניימן אסתל",
+       "room": ""
+      },
+      {
+       "name": "שרייפר מקסים",
+       "room": "20 מע' מחשבים"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-24",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "מכונות רובוטיקה",
+     "status": "regular",
+     "classes": [
+      "ט' - 5"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "ניימן אסתל",
+       "room": ""
+      },
+      {
+       "name": "שרייפר מקסים",
+       "room": "06 מע' רובוטיקה"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "weekday": "יום שישי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": []
   }
  ]

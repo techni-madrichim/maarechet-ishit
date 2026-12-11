@@ -11,53 +11,11 @@
  "summary_sent": "",
  "latest": {
   "homeroom": null,
-  "scraped_at": "2026-12-11T05:19+02:00",
+  "scraped_at": "2026-12-11T20:30+02:00",
   "class_end": {},
   "site_update": "מעודכן ל: 03.12.2026, שעה: 15:07",
   "class_count": 30,
   "days": [
-   {
-    "date": "2026-12-06",
-    "weekday": "יום ראשון",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-07",
-    "weekday": "יום שני",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-08",
-    "weekday": "יום שלישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-09",
-    "weekday": "יום רביעי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-10",
-    "weekday": "יום חמישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "יום שישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
    {
     "date": "2026-12-13",
     "weekday": "יום ראשון",
@@ -87,11 +45,45 @@
     "date": "2026-12-18",
     "weekday": "יום שישי",
     "holidays": []
+   },
+   {
+    "date": "2026-12-20",
+    "weekday": "יום ראשון",
+    "holidays": [
+     "עשרה בטבת"
+    ]
+   },
+   {
+    "date": "2026-12-21",
+    "weekday": "יום שני",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-22",
+    "weekday": "יום שלישי",
+    "holidays": [
+     "ציון יום זאב ז'בוטינסקי"
+    ]
+   },
+   {
+    "date": "2026-12-23",
+    "weekday": "יום רביעי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-24",
+    "weekday": "יום חמישי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-25",
+    "weekday": "יום שישי",
+    "holidays": []
    }
   ],
   "lessons": [
    {
-    "date": "2026-12-06",
+    "date": "2026-12-13",
     "hour": 1,
     "start": "08:10",
     "end": "08:55",
@@ -107,7 +99,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-06",
+    "date": "2026-12-13",
     "hour": 3,
     "start": "09:55",
     "end": "10:40",
@@ -123,7 +115,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-06",
+    "date": "2026-12-13",
     "hour": 5,
     "start": "11:30",
     "end": "12:15",
@@ -139,7 +131,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-14",
     "hour": 3,
     "start": "09:55",
     "end": "10:40",
@@ -153,7 +145,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-14",
     "hour": 5,
     "start": "11:30",
     "end": "12:15",
@@ -169,7 +161,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-14",
     "hour": 7,
     "start": "13:40",
     "end": "14:25",
@@ -185,7 +177,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-14",
     "hour": 8,
     "start": "14:25",
     "end": "15:10",
@@ -201,7 +193,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "hour": 3,
     "start": "09:55",
     "end": "10:40",
@@ -217,7 +209,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "hour": 4,
     "start": "10:40",
     "end": "11:25",
@@ -233,7 +225,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "hour": 7,
     "start": "13:40",
     "end": "14:25",
@@ -249,7 +241,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-09",
+    "date": "2026-12-16",
     "hour": 5,
     "start": "11:30",
     "end": "12:15",
@@ -265,7 +257,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-09",
+    "date": "2026-12-16",
     "hour": 6,
     "start": "12:15",
     "end": "13:00",
@@ -281,7 +273,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-09",
+    "date": "2026-12-16",
     "hour": 9,
     "start": "15:15",
     "end": "16:00",
@@ -296,7 +288,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-10",
+    "date": "2026-12-17",
     "hour": 1,
     "start": "08:10",
     "end": "08:55",
@@ -310,7 +302,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-10",
+    "date": "2026-12-17",
     "hour": 3,
     "start": "09:55",
     "end": "10:40",
@@ -326,7 +318,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-10",
+    "date": "2026-12-17",
     "hour": 4,
     "start": "10:40",
     "end": "11:25",
@@ -340,7 +332,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-10",
+    "date": "2026-12-17",
     "hour": 7,
     "start": "13:40",
     "end": "14:25",
@@ -356,7 +348,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-13",
+    "date": "2026-12-20",
     "hour": 1,
     "start": "08:10",
     "end": "08:55",
@@ -372,7 +364,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-13",
+    "date": "2026-12-20",
     "hour": 3,
     "start": "09:55",
     "end": "10:40",
@@ -388,7 +380,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-13",
+    "date": "2026-12-20",
     "hour": 5,
     "start": "11:30",
     "end": "12:15",
@@ -404,7 +396,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-14",
+    "date": "2026-12-21",
     "hour": 3,
     "start": "09:55",
     "end": "10:40",
@@ -418,7 +410,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-14",
+    "date": "2026-12-21",
     "hour": 5,
     "start": "11:30",
     "end": "12:15",
@@ -434,7 +426,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-14",
+    "date": "2026-12-21",
     "hour": 7,
     "start": "13:40",
     "end": "14:25",
@@ -450,7 +442,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-14",
+    "date": "2026-12-21",
     "hour": 8,
     "start": "14:25",
     "end": "15:10",
@@ -466,7 +458,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-15",
+    "date": "2026-12-22",
     "hour": 3,
     "start": "09:55",
     "end": "10:40",
@@ -482,7 +474,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-15",
+    "date": "2026-12-22",
     "hour": 4,
     "start": "10:40",
     "end": "11:25",
@@ -498,7 +490,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-15",
+    "date": "2026-12-22",
     "hour": 7,
     "start": "13:40",
     "end": "14:25",
@@ -514,7 +506,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-16",
+    "date": "2026-12-23",
     "hour": 5,
     "start": "11:30",
     "end": "12:15",
@@ -530,7 +522,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-16",
+    "date": "2026-12-23",
     "hour": 6,
     "start": "12:15",
     "end": "13:00",
@@ -546,7 +538,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-16",
+    "date": "2026-12-23",
     "hour": 9,
     "start": "15:15",
     "end": "16:00",
@@ -561,7 +553,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-17",
+    "date": "2026-12-24",
     "hour": 1,
     "start": "08:10",
     "end": "08:55",
@@ -575,7 +567,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-17",
+    "date": "2026-12-24",
     "hour": 3,
     "start": "09:55",
     "end": "10:40",
@@ -591,7 +583,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-17",
+    "date": "2026-12-24",
     "hour": 4,
     "start": "10:40",
     "end": "11:25",
@@ -605,7 +597,7 @@
     "changes": []
    },
    {
-    "date": "2026-12-17",
+    "date": "2026-12-24",
     "hour": 7,
     "start": "13:40",
     "end": "14:25",
@@ -771,7 +763,9 @@
      "ט' - 3",
      "ט' - 4"
     ],
-    "my_lessons": []
+    "my_lessons": [
+     3
+    ]
    },
    {
     "kind": "מבחן",
@@ -3813,7 +3807,7 @@
    "date": "2026-12-13",
    "weekday": "יום ראשון",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-13",
@@ -3869,7 +3863,7 @@
    "date": "2026-12-14",
    "weekday": "יום שני",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-14",
@@ -3939,7 +3933,7 @@
    "date": "2026-12-15",
    "weekday": "יום שלישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-15",
@@ -3995,7 +3989,7 @@
    "date": "2026-12-16",
    "weekday": "יום רביעי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-16",
@@ -4050,7 +4044,7 @@
    "date": "2026-12-17",
    "weekday": "יום חמישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-17",
@@ -4118,7 +4112,323 @@
    "date": "2026-12-18",
    "weekday": "יום שישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2026-12-20",
+   "weekday": "יום ראשון",
+   "holidays": [
+    "עשרה בטבת"
+   ],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-20",
+     "hour": 1,
+     "start": "08:10",
+     "end": "08:55",
+     "subject": "חונכות · תנ\"ך - בן אל נפוסי, סנד עזמי",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "י' - 2"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-20",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "חונכות · לשון - ניקול, אריקה, איליי, דנה",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-20",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "חונכות · אנגלית - איליה, אריקה, מיכאל, הנו כנאן",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "weekday": "יום שני",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-21",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "ישיבה · שיחת צוות חונכות",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-21",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "חונכות · אנגלית - הראל ברונשטיין, ליאל מירחור",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "י' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-21",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "חונכות · לשון - דניאל",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "י - 6"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-21",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "חונכות · אנגלית - אלן בן, ליאם ווינר, נויה, דניאל פ",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "weekday": "יום שלישי",
+   "holidays": [
+    "ציון יום זאב ז'בוטינסקי"
+   ],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-22",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "חונכות · אנגלית - קטיה, שליו יצחקי",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "י' - 3"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "חונכות · אנגלית - אליאנה קופרי, מאיה",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "חונכות · אנגלית - קריסטיניה וליאנה",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "ט' - 2"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "weekday": "יום רביעי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-23",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "חונכות · מתמטיקה - עמית, מישל, דוד",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-23",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "חונכות · אנגלית - ירדן, דניאל פנפילוב",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-23",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "תיגבור במתמטיקה",
+     "status": "regular",
+     "classes": [
+      "יג'- 4"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "weekday": "יום חמישי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-24",
+     "hour": 1,
+     "start": "08:10",
+     "end": "08:55",
+     "subject": "שיחת צוות י׳",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-24",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "חונכות · מתמטיקה הקבצה ב' - איתי, ארתור, מילנה, הדר",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-24",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "ישיבה · שיחת צוות י'",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-24",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "חונכות · לשון - הראל ברונשטיין, ולדיסלב מקרוב, דיאנה נמוהאי",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "י' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "weekday": "יום שישי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": []
   }
  ]

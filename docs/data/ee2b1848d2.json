@@ -10,53 +10,11 @@
  "summary_sent": "",
  "latest": {
   "homeroom": null,
-  "scraped_at": "2026-12-11T05:19+02:00",
+  "scraped_at": "2026-12-11T20:30+02:00",
   "class_end": {},
   "site_update": "מעודכן ל: 03.12.2026, שעה: 15:07",
   "class_count": 30,
   "days": [
-   {
-    "date": "2026-12-06",
-    "weekday": "יום ראשון",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-07",
-    "weekday": "יום שני",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-08",
-    "weekday": "יום שלישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-09",
-    "weekday": "יום רביעי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-10",
-    "weekday": "יום חמישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "יום שישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
    {
     "date": "2026-12-13",
     "weekday": "יום ראשון",
@@ -86,246 +44,43 @@
     "date": "2026-12-18",
     "weekday": "יום שישי",
     "holidays": []
+   },
+   {
+    "date": "2026-12-20",
+    "weekday": "יום ראשון",
+    "holidays": [
+     "עשרה בטבת"
+    ]
+   },
+   {
+    "date": "2026-12-21",
+    "weekday": "יום שני",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-22",
+    "weekday": "יום שלישי",
+    "holidays": [
+     "ציון יום זאב ז'בוטינסקי"
+    ]
+   },
+   {
+    "date": "2026-12-23",
+    "weekday": "יום רביעי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-24",
+    "weekday": "יום חמישי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-25",
+    "weekday": "יום שישי",
+    "holidays": []
    }
   ],
   "lessons": [
-   {
-    "date": "2026-12-06",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "שיחת צוות חשמל",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-07",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "עמ\"י",
-    "status": "regular",
-    "classes": [
-     "ט' - 3"
-    ],
-    "rooms": [
-     "77 ט-3"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 2,
-    "start": "08:55",
-    "end": "09:40",
-    "subject": "קפ\"ק מורחב",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "קפ\"ק מורחב",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "מעבדה בהתמחות מערכות הספק",
-    "status": "regular",
-    "classes": [
-     "יד'- 2"
-    ],
-    "rooms": [
-     "28 מע' פיקוד"
-    ],
-    "co_teachers": [
-     {
-      "name": "בוטרימוב אלכסנדרה",
-      "room": ""
-     },
-     {
-      "name": "גניים תימור",
-      "room": "27 מע' הינע"
-     },
-     {
-      "name": "טימור עידו",
-      "room": "22 מע' מחשבים"
-     },
-     {
-      "name": "ירובוי לאה",
-      "room": ""
-     },
-     {
-      "name": "ספירין מישל",
-      "room": ""
-     },
-     {
-      "name": "קריין נועה",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "מעבדה בהתמחות מערכות הספק",
-    "status": "regular",
-    "classes": [
-     "יד'- 2"
-    ],
-    "rooms": [
-     "28 מע' פיקוד"
-    ],
-    "co_teachers": [
-     {
-      "name": "בוטרימוב אלכסנדרה",
-      "room": ""
-     },
-     {
-      "name": "גניים תימור",
-      "room": "27 מע' הינע"
-     },
-     {
-      "name": "טימור עידו",
-      "room": "22 מע' מחשבים"
-     },
-     {
-      "name": "ירובוי לאה",
-      "room": ""
-     },
-     {
-      "name": "ספירין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "מעבדה בהתמחות מערכות הספק",
-    "status": "regular",
-    "classes": [
-     "יד'- 2"
-    ],
-    "rooms": [
-     "28 מע' פיקוד"
-    ],
-    "co_teachers": [
-     {
-      "name": "בוטרימוב אלכסנדרה",
-      "room": ""
-     },
-     {
-      "name": "גניים תימור",
-      "room": "27 מע' הינע"
-     },
-     {
-      "name": "טימור עידו",
-      "room": "22 מע' מחשבים"
-     },
-     {
-      "name": "ירובוי לאה",
-      "room": ""
-     },
-     {
-      "name": "ספירין מישל",
-      "room": ""
-     },
-     {
-      "name": "קריין נועה",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "שיחת צוות הנדסאים",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-09",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "תגבור צוות חשמל",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "צוות רכזים פדגוגי",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "צוות אילוצי מערכת",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
    {
     "date": "2026-12-13",
     "hour": 6,
@@ -551,6 +306,243 @@
    },
    {
     "date": "2026-12-17",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "צוות אילוצי מערכת",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-20",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "שיחת צוות חשמל",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-21",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "עמ\"י",
+    "status": "regular",
+    "classes": [
+     "ט' - 3"
+    ],
+    "rooms": [
+     "77 ט-3"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 2,
+    "start": "08:55",
+    "end": "09:40",
+    "subject": "קפ\"ק מורחב",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "קפ\"ק מורחב",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "מעבדה בהתמחות מערכות הספק",
+    "status": "regular",
+    "classes": [
+     "יד'- 2"
+    ],
+    "rooms": [
+     "28 מע' פיקוד"
+    ],
+    "co_teachers": [
+     {
+      "name": "בוטרימוב אלכסנדרה",
+      "room": ""
+     },
+     {
+      "name": "גניים תימור",
+      "room": "27 מע' הינע"
+     },
+     {
+      "name": "טימור עידו",
+      "room": "22 מע' מחשבים"
+     },
+     {
+      "name": "ירובוי לאה",
+      "room": ""
+     },
+     {
+      "name": "ספירין מישל",
+      "room": ""
+     },
+     {
+      "name": "קריין נועה",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "מעבדה בהתמחות מערכות הספק",
+    "status": "regular",
+    "classes": [
+     "יד'- 2"
+    ],
+    "rooms": [
+     "28 מע' פיקוד"
+    ],
+    "co_teachers": [
+     {
+      "name": "בוטרימוב אלכסנדרה",
+      "room": ""
+     },
+     {
+      "name": "גניים תימור",
+      "room": "27 מע' הינע"
+     },
+     {
+      "name": "טימור עידו",
+      "room": "22 מע' מחשבים"
+     },
+     {
+      "name": "ירובוי לאה",
+      "room": ""
+     },
+     {
+      "name": "ספירין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 8,
+    "start": "14:25",
+    "end": "15:10",
+    "subject": "מעבדה בהתמחות מערכות הספק",
+    "status": "regular",
+    "classes": [
+     "יד'- 2"
+    ],
+    "rooms": [
+     "28 מע' פיקוד"
+    ],
+    "co_teachers": [
+     {
+      "name": "בוטרימוב אלכסנדרה",
+      "room": ""
+     },
+     {
+      "name": "גניים תימור",
+      "room": "27 מע' הינע"
+     },
+     {
+      "name": "טימור עידו",
+      "room": "22 מע' מחשבים"
+     },
+     {
+      "name": "ירובוי לאה",
+      "room": ""
+     },
+     {
+      "name": "ספירין מישל",
+      "room": ""
+     },
+     {
+      "name": "קריין נועה",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 9,
+    "start": "15:15",
+    "end": "16:00",
+    "subject": "שיחת צוות הנדסאים",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-23",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "תגבור צוות חשמל",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-24",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "צוות רכזים פדגוגי",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-24",
     "hour": 6,
     "start": "12:15",
     "end": "13:00",
@@ -2347,7 +2339,7 @@
    "date": "2026-12-13",
    "weekday": "יום ראשון",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-13",
@@ -2369,7 +2361,7 @@
    "date": "2026-12-14",
    "weekday": "יום שני",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-14",
@@ -2394,7 +2386,7 @@
    "date": "2026-12-15",
    "weekday": "יום שלישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-15",
@@ -2566,7 +2558,7 @@
    "date": "2026-12-16",
    "weekday": "יום רביעי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-16",
@@ -2588,7 +2580,7 @@
    "date": "2026-12-17",
    "weekday": "יום חמישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-17",
@@ -2624,7 +2616,295 @@
    "date": "2026-12-18",
    "weekday": "יום שישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2026-12-20",
+   "weekday": "יום ראשון",
+   "holidays": [
+    "עשרה בטבת"
+   ],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-20",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "שיחת צוות חשמל",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "weekday": "יום שני",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-21",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "עמ\"י",
+     "status": "regular",
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [
+      "77 ט-3"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "weekday": "יום שלישי",
+   "holidays": [
+    "ציון יום זאב ז'בוטינסקי"
+   ],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-22",
+     "hour": 2,
+     "start": "08:55",
+     "end": "09:40",
+     "subject": "קפ\"ק מורחב",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "קפ\"ק מורחב",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "מעבדה בהתמחות מערכות הספק",
+     "status": "regular",
+     "classes": [
+      "יד'- 2"
+     ],
+     "rooms": [
+      "28 מע' פיקוד"
+     ],
+     "co_teachers": [
+      {
+       "name": "בוטרימוב אלכסנדרה",
+       "room": ""
+      },
+      {
+       "name": "גניים תימור",
+       "room": "27 מע' הינע"
+      },
+      {
+       "name": "טימור עידו",
+       "room": "22 מע' מחשבים"
+      },
+      {
+       "name": "ירובוי לאה",
+       "room": ""
+      },
+      {
+       "name": "ספירין מישל",
+       "room": ""
+      },
+      {
+       "name": "קריין נועה",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "מעבדה בהתמחות מערכות הספק",
+     "status": "regular",
+     "classes": [
+      "יד'- 2"
+     ],
+     "rooms": [
+      "28 מע' פיקוד"
+     ],
+     "co_teachers": [
+      {
+       "name": "בוטרימוב אלכסנדרה",
+       "room": ""
+      },
+      {
+       "name": "גניים תימור",
+       "room": "27 מע' הינע"
+      },
+      {
+       "name": "טימור עידו",
+       "room": "22 מע' מחשבים"
+      },
+      {
+       "name": "ירובוי לאה",
+       "room": ""
+      },
+      {
+       "name": "ספירין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "מעבדה בהתמחות מערכות הספק",
+     "status": "regular",
+     "classes": [
+      "יד'- 2"
+     ],
+     "rooms": [
+      "28 מע' פיקוד"
+     ],
+     "co_teachers": [
+      {
+       "name": "בוטרימוב אלכסנדרה",
+       "room": ""
+      },
+      {
+       "name": "גניים תימור",
+       "room": "27 מע' הינע"
+      },
+      {
+       "name": "טימור עידו",
+       "room": "22 מע' מחשבים"
+      },
+      {
+       "name": "ירובוי לאה",
+       "room": ""
+      },
+      {
+       "name": "ספירין מישל",
+       "room": ""
+      },
+      {
+       "name": "קריין נועה",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "שיחת צוות הנדסאים",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "weekday": "יום רביעי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-23",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "תגבור צוות חשמל",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "weekday": "יום חמישי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-24",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "צוות רכזים פדגוגי",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-24",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "צוות אילוצי מערכת",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "weekday": "יום שישי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": []
   }
  ],

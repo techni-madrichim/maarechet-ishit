@@ -12,86 +12,6 @@
   "homeroom": {
    "class": "יב'- 1",
    "days": {
-    "2026-12-06": {
-     "end": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular_end": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    "2026-12-07": {
-     "end": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular_end": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    "2026-12-08": {
-     "end": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular_end": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    "2026-12-09": {
-     "end": {
-      "hour": 5,
-      "end": "12:15"
-     },
-     "regular_end": {
-      "hour": 5,
-      "end": "12:15"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 5,
-      "end": "12:15"
-     }
-    },
-    "2026-12-10": {
-     "end": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular_end": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
     "2026-12-13": {
      "end": {
       "hour": 8,
@@ -240,351 +160,128 @@
       "hour": 8,
       "end": "15:10"
      }
+    },
+    "2026-12-20": {
+     "end": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular_end": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    "2026-12-21": {
+     "end": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular_end": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    "2026-12-22": {
+     "end": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular_end": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "removed": [
+      {
+       "hour": 5,
+       "subject": "תרמודינמיקה ומנועי סילון",
+       "teacher": "מרגלית טניה"
+      },
+      {
+       "hour": 6,
+       "subject": "מבוא לתכן הנדסי בתעופה (פרויקטים)",
+       "teacher": "שרייפר מקסים"
+      },
+      {
+       "hour": 6,
+       "subject": "מבוא לתכן הנדסי בתעופה (פרויקטים)",
+       "teacher": "מרגלית טניה"
+      }
+     ],
+     "changes": [
+      {
+       "hour": 5,
+       "type": "מבחן",
+       "text": "מבחן במתמטיקה שכבה יב, 53 יב-1 · לקבוצה של איליאגויוב סיוון"
+      },
+      {
+       "hour": 5,
+       "type": "מבחן",
+       "text": "מבחן במתמטיקה שכבה יב, 19 מע' מחשבים · לקבוצה של רוזנברג אריקה"
+      },
+      {
+       "hour": 6,
+       "type": "מבחן",
+       "text": "מבחן במתמטיקה שכבה יב, 53 יב-1 · לקבוצה של איליאגויוב סיוון"
+      },
+      {
+       "hour": 6,
+       "type": "מבחן",
+       "text": "מבחן במתמטיקה שכבה יב, 19 מע' מחשבים · לקבוצה של רוזנברג אריקה"
+      }
+     ],
+     "last_lesson": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    "2026-12-23": {
+     "end": {
+      "hour": 5,
+      "end": "12:15"
+     },
+     "regular_end": {
+      "hour": 5,
+      "end": "12:15"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 5,
+      "end": "12:15"
+     }
+    },
+    "2026-12-24": {
+     "end": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular_end": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 8,
+      "end": "15:10"
+     }
     }
    }
   },
-  "scraped_at": "2026-12-11T05:19+02:00",
+  "scraped_at": "2026-12-11T20:30+02:00",
   "class_end": {
-   "2026-12-06": [
-    {
-     "class": "יב'- 1",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 2",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 3",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 4",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 5",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 6",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    }
-   ],
-   "2026-12-07": [
-    {
-     "class": "יב'- 1",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 2",
-     "now": {
-      "hour": 10,
-      "end": "16:45"
-     },
-     "regular": {
-      "hour": 10,
-      "end": "16:45"
-     }
-    },
-    {
-     "class": "יב'- 3",
-     "now": {
-      "hour": 10,
-      "end": "16:45"
-     },
-     "regular": {
-      "hour": 10,
-      "end": "16:45"
-     }
-    },
-    {
-     "class": "יב'- 4",
-     "now": {
-      "hour": 10,
-      "end": "16:45"
-     },
-     "regular": {
-      "hour": 10,
-      "end": "16:45"
-     }
-    },
-    {
-     "class": "יב'- 5",
-     "now": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "regular": {
-      "hour": 6,
-      "end": "13:00"
-     }
-    },
-    {
-     "class": "יב'- 6",
-     "now": {
-      "hour": 10,
-      "end": "16:45"
-     },
-     "regular": {
-      "hour": 10,
-      "end": "16:45"
-     }
-    }
-   ],
-   "2026-12-08": [
-    {
-     "class": "יב'- 1",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 2",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    },
-    {
-     "class": "יב'- 3",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    },
-    {
-     "class": "יב'- 4",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    },
-    {
-     "class": "יב'- 5",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    },
-    {
-     "class": "יב'- 6",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    }
-   ],
-   "2026-12-09": [
-    {
-     "class": "יב'- 1",
-     "now": {
-      "hour": 5,
-      "end": "12:15"
-     },
-     "regular": {
-      "hour": 5,
-      "end": "12:15"
-     }
-    },
-    {
-     "class": "יב'- 2",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    },
-    {
-     "class": "יב'- 3",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    },
-    {
-     "class": "יב'- 4",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    },
-    {
-     "class": "יב'- 5",
-     "now": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "regular": {
-      "hour": 6,
-      "end": "13:00"
-     }
-    },
-    {
-     "class": "יב'- 6",
-     "now": {
-      "hour": 10,
-      "end": "16:45"
-     },
-     "regular": {
-      "hour": 10,
-      "end": "16:45"
-     }
-    }
-   ],
-   "2026-12-10": [
-    {
-     "class": "יב'- 1",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 2",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 3",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 4",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 5",
-     "now": {
-      "hour": 8,
-      "end": "15:10"
-     },
-     "regular": {
-      "hour": 8,
-      "end": "15:10"
-     }
-    },
-    {
-     "class": "יב'- 6",
-     "now": {
-      "hour": 5,
-      "end": "12:15"
-     },
-     "regular": {
-      "hour": 5,
-      "end": "12:15"
-     }
-    }
-   ],
    "2026-12-13": [
     {
      "class": "יב'- 1",
@@ -924,53 +621,351 @@
       "end": "12:15"
      }
     }
+   ],
+   "2026-12-20": [
+    {
+     "class": "יב'- 1",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 2",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 3",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 4",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 5",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 6",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    }
+   ],
+   "2026-12-21": [
+    {
+     "class": "יב'- 1",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 2",
+     "now": {
+      "hour": 10,
+      "end": "16:45"
+     },
+     "regular": {
+      "hour": 10,
+      "end": "16:45"
+     }
+    },
+    {
+     "class": "יב'- 3",
+     "now": {
+      "hour": 10,
+      "end": "16:45"
+     },
+     "regular": {
+      "hour": 10,
+      "end": "16:45"
+     }
+    },
+    {
+     "class": "יב'- 4",
+     "now": {
+      "hour": 10,
+      "end": "16:45"
+     },
+     "regular": {
+      "hour": 10,
+      "end": "16:45"
+     }
+    },
+    {
+     "class": "יב'- 5",
+     "now": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "regular": {
+      "hour": 6,
+      "end": "13:00"
+     }
+    },
+    {
+     "class": "יב'- 6",
+     "now": {
+      "hour": 10,
+      "end": "16:45"
+     },
+     "regular": {
+      "hour": 10,
+      "end": "16:45"
+     }
+    }
+   ],
+   "2026-12-22": [
+    {
+     "class": "יב'- 1",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 2",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    },
+    {
+     "class": "יב'- 3",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    },
+    {
+     "class": "יב'- 4",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    },
+    {
+     "class": "יב'- 5",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    },
+    {
+     "class": "יב'- 6",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    }
+   ],
+   "2026-12-23": [
+    {
+     "class": "יב'- 1",
+     "now": {
+      "hour": 5,
+      "end": "12:15"
+     },
+     "regular": {
+      "hour": 5,
+      "end": "12:15"
+     }
+    },
+    {
+     "class": "יב'- 2",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    },
+    {
+     "class": "יב'- 3",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    },
+    {
+     "class": "יב'- 4",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    },
+    {
+     "class": "יב'- 5",
+     "now": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "regular": {
+      "hour": 6,
+      "end": "13:00"
+     }
+    },
+    {
+     "class": "יב'- 6",
+     "now": {
+      "hour": 10,
+      "end": "16:45"
+     },
+     "regular": {
+      "hour": 10,
+      "end": "16:45"
+     }
+    }
+   ],
+   "2026-12-24": [
+    {
+     "class": "יב'- 1",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 2",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 3",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 4",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 5",
+     "now": {
+      "hour": 8,
+      "end": "15:10"
+     },
+     "regular": {
+      "hour": 8,
+      "end": "15:10"
+     }
+    },
+    {
+     "class": "יב'- 6",
+     "now": {
+      "hour": 5,
+      "end": "12:15"
+     },
+     "regular": {
+      "hour": 5,
+      "end": "12:15"
+     }
+    }
    ]
   },
   "site_update": "מעודכן ל: 03.12.2026, שעה: 15:07",
   "class_count": 30,
   "days": [
-   {
-    "date": "2026-12-06",
-    "weekday": "יום ראשון",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-07",
-    "weekday": "יום שני",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-08",
-    "weekday": "יום שלישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-09",
-    "weekday": "יום רביעי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-10",
-    "weekday": "יום חמישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "יום שישי",
-    "holidays": [
-     "חנוכה"
-    ]
-   },
    {
     "date": "2026-12-13",
     "weekday": "יום ראשון",
@@ -1000,376 +995,43 @@
     "date": "2026-12-18",
     "weekday": "יום שישי",
     "holidays": []
+   },
+   {
+    "date": "2026-12-20",
+    "weekday": "יום ראשון",
+    "holidays": [
+     "עשרה בטבת"
+    ]
+   },
+   {
+    "date": "2026-12-21",
+    "weekday": "יום שני",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-22",
+    "weekday": "יום שלישי",
+    "holidays": [
+     "ציון יום זאב ז'בוטינסקי"
+    ]
+   },
+   {
+    "date": "2026-12-23",
+    "weekday": "יום רביעי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-24",
+    "weekday": "יום חמישי",
+    "holidays": []
+   },
+   {
+    "date": "2026-12-25",
+    "weekday": "יום שישי",
+    "holidays": []
    }
   ],
   "lessons": [
-   {
-    "date": "2026-12-06",
-    "hour": 2,
-    "start": "08:55",
-    "end": "09:40",
-    "subject": "מעבדה בפרויקטון",
-    "status": "regular",
-    "classes": [
-     "יב'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "גלדון לובוב",
-      "room": "25 מעבדת מחשבים"
-     },
-     {
-      "name": "מצה מוטי",
-      "room": "22 מע' מחשבים"
-     },
-     {
-      "name": "עשור אביתר",
-      "room": "21 מע' אלקט'"
-     },
-     {
-      "name": "פלדשטיין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-06",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "מעבדה בפרויקטון",
-    "status": "regular",
-    "classes": [
-     "יב'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "גלדון לובוב",
-      "room": "25 מעבדת מחשבים"
-     },
-     {
-      "name": "מצה מוטי",
-      "room": "22 מע' מחשבים"
-     },
-     {
-      "name": "עשור אביתר",
-      "room": "21 מע' אלקט'"
-     },
-     {
-      "name": "פלדשטיין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-06",
-    "hour": 4,
-    "start": "10:40",
-    "end": "11:25",
-    "subject": "מעבדה בפרויקטון",
-    "status": "regular",
-    "classes": [
-     "יב'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "גלדון לובוב",
-      "room": "25 מעבדת מחשבים"
-     },
-     {
-      "name": "מצה מוטי",
-      "room": "22 מע' מחשבים"
-     },
-     {
-      "name": "עשור אביתר",
-      "room": "21 מע' אלקט'"
-     },
-     {
-      "name": "פלדשטיין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-07",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "מעבדה ביסודות התכנות",
-    "status": "regular",
-    "classes": [
-     "יא'- 4"
-    ],
-    "rooms": [
-     "19 מע' מחשבים"
-    ],
-    "co_teachers": [
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     },
-     {
-      "name": "פנחס שחר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-07",
-    "hour": 4,
-    "start": "10:40",
-    "end": "11:25",
-    "subject": "תקשורת מערכות אלק'",
-    "status": "regular",
-    "classes": [
-     "יב'- 4"
-    ],
-    "rooms": [
-     "56 יב 4"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-07",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "מעבדה במיקרו מחשבים",
-    "status": "regular",
-    "classes": [
-     "יג'- 2"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "לכטמן ולריה",
-      "room": ""
-     },
-     {
-      "name": "מילץ אליאור",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "מעבדה במערכות תקשורת",
-    "status": "regular",
-    "classes": [
-     "יב'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "נגרין משה",
-      "room": "55 יב-3"
-     },
-     {
-      "name": "פלדשטיין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 4,
-    "start": "10:40",
-    "end": "11:25",
-    "subject": "מעבדה במערכות תקשורת",
-    "status": "regular",
-    "classes": [
-     "יב'- 4"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "נגרין משה",
-      "room": "26 מעבדת מחשבים"
-     },
-     {
-      "name": "עשור אביתר",
-      "room": ""
-     },
-     {
-      "name": "פלדשטיין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "שיחת צוות י״ב",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-08",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "שיחת צוות אלקטרוניקה",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-09",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "מעבדה בפרויקטון",
-    "status": "regular",
-    "classes": [
-     "יב'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "גלדון לובוב",
-      "room": "25 מעבדת מחשבים"
-     },
-     {
-      "name": "מצה מוטי",
-      "room": "22 מע' מחשבים"
-     },
-     {
-      "name": "עשור אביתר",
-      "room": "21 מע' אלקט'"
-     },
-     {
-      "name": "פלדשטיין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-09",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "מעבדה בפרויקטון",
-    "status": "regular",
-    "classes": [
-     "יב'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "גלדון לובוב",
-      "room": "25 מעבדת מחשבים"
-     },
-     {
-      "name": "מצה מוטי",
-      "room": "22 מע' מחשבים"
-     },
-     {
-      "name": "עשור אביתר",
-      "room": "21 מע' אלקט'"
-     },
-     {
-      "name": "פלדשטיין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-09",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "מעבדה ביסודות התכנות",
-    "status": "regular",
-    "classes": [
-     "יא'- 3"
-    ],
-    "rooms": [
-     "22 מע' מחשבים"
-    ],
-    "co_teachers": [
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     },
-     {
-      "name": "עשור אביתר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "תקשורת מערכות אלק'",
-    "status": "regular",
-    "classes": [
-     "יב'- 4"
-    ],
-    "rooms": [
-     "56 יב 4"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-10",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "תקשורת מערכות אלק'",
-    "status": "regular",
-    "classes": [
-     "יב'- 4"
-    ],
-    "rooms": [
-     "56 יב 4"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
    {
     "date": "2026-12-13",
     "hour": 2,
@@ -1770,6 +1432,438 @@
     "co_teachers": [],
     "other_lessons": [],
     "changes": []
+   },
+   {
+    "date": "2026-12-20",
+    "hour": 2,
+    "start": "08:55",
+    "end": "09:40",
+    "subject": "מעבדה בפרויקטון",
+    "status": "regular",
+    "classes": [
+     "יב'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "גלדון לובוב",
+      "room": "25 מעבדת מחשבים"
+     },
+     {
+      "name": "מצה מוטי",
+      "room": "22 מע' מחשבים"
+     },
+     {
+      "name": "עשור אביתר",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-20",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מבחן בתקשורת מע' אלק' יב3+יב4, 26 מעבדת מחשבים · לקבוצה של אסולין שובל",
+    "status": "regular",
+    "classes": [
+     "יב'- 4"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": [
+     {
+      "class": "יב'- 4",
+      "type": "מבחן",
+      "text": "מבחן בתקשורת מע' אלק' יב3+יב4, 26 מעבדת מחשבים · לקבוצה של אסולין שובל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-20",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מעבדה בפרויקטון",
+    "status": "cancelled",
+    "classes": [
+     "יב'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "גלדון לובוב",
+      "room": "25 מעבדת מחשבים"
+     },
+     {
+      "name": "מצה מוטי",
+      "room": "22 מע' מחשבים"
+     },
+     {
+      "name": "עשור אביתר",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": [
+     {
+      "class": "יב'- 3",
+      "type": "מבחן",
+      "text": "מבחן בתקשורת מע' אלק' יב3+יב4, 21 מע' אלקט' · לקבוצה של נגרין משה",
+      "mentions_me": false
+     }
+    ]
+   },
+   {
+    "date": "2026-12-20",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "מבחן בתקשורת מע' אלק' יב3+יב4, 26 מעבדת מחשבים · לקבוצה של אסולין שובל",
+    "status": "regular",
+    "classes": [
+     "יב'- 4"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": [
+     {
+      "class": "יב'- 4",
+      "type": "מבחן",
+      "text": "מבחן בתקשורת מע' אלק' יב3+יב4, 26 מעבדת מחשבים · לקבוצה של אסולין שובל",
+      "mentions_me": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-20",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "מעבדה בפרויקטון",
+    "status": "cancelled",
+    "classes": [
+     "יב'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "גלדון לובוב",
+      "room": "25 מעבדת מחשבים"
+     },
+     {
+      "name": "מצה מוטי",
+      "room": "22 מע' מחשבים"
+     },
+     {
+      "name": "עשור אביתר",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": [
+     {
+      "class": "יב'- 3",
+      "type": "מבחן",
+      "text": "מבחן בתקשורת מע' אלק' יב3+יב4, 21 מע' אלקט' · לקבוצה של נגרין משה",
+      "mentions_me": false
+     }
+    ]
+   },
+   {
+    "date": "2026-12-21",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מעבדה ביסודות התכנות",
+    "status": "cancelled",
+    "classes": [
+     "יא'- 4"
+    ],
+    "rooms": [
+     "19 מע' מחשבים"
+    ],
+    "co_teachers": [
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": [
+     {
+      "class": "יא'- 4",
+      "type": "אירוע",
+      "text": "סמינר שכבת יא",
+      "mentions_me": false
+     }
+    ]
+   },
+   {
+    "date": "2026-12-21",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "תקשורת מערכות אלק'",
+    "status": "regular",
+    "classes": [
+     "יב'- 4"
+    ],
+    "rooms": [
+     "56 יב 4"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-21",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "מעבדה במיקרו מחשבים",
+    "status": "regular",
+    "classes": [
+     "יג'- 2"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "לכטמן ולריה",
+      "room": ""
+     },
+     {
+      "name": "מילץ אליאור",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מעבדה במערכות תקשורת",
+    "status": "regular",
+    "classes": [
+     "יב'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "נגרין משה",
+      "room": "55 יב-3"
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "מעבדה במערכות תקשורת",
+    "status": "regular",
+    "classes": [
+     "יב'- 4"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "נגרין משה",
+      "room": "26 מעבדת מחשבים"
+     },
+     {
+      "name": "עשור אביתר",
+      "room": ""
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "שיחת צוות י״ב",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-22",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "שיחת צוות אלקטרוניקה",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-23",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "מעבדה בפרויקטון",
+    "status": "regular",
+    "classes": [
+     "יב'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "גלדון לובוב",
+      "room": "25 מעבדת מחשבים"
+     },
+     {
+      "name": "מצה מוטי",
+      "room": "22 מע' מחשבים"
+     },
+     {
+      "name": "עשור אביתר",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-23",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "מעבדה בפרויקטון",
+    "status": "regular",
+    "classes": [
+     "יב'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "גלדון לובוב",
+      "room": "25 מעבדת מחשבים"
+     },
+     {
+      "name": "מצה מוטי",
+      "room": "22 מע' מחשבים"
+     },
+     {
+      "name": "עשור אביתר",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-23",
+    "hour": 9,
+    "start": "15:15",
+    "end": "16:00",
+    "subject": "מעבדה ביסודות התכנות",
+    "status": "regular",
+    "classes": [
+     "יא'- 3"
+    ],
+    "rooms": [
+     "22 מע' מחשבים"
+    ],
+    "co_teachers": [
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "עשור אביתר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-24",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "תקשורת מערכות אלק'",
+    "status": "regular",
+    "classes": [
+     "יב'- 4"
+    ],
+    "rooms": [
+     "56 יב 4"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2026-12-24",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "תקשורת מערכות אלק'",
+    "status": "regular",
+    "classes": [
+     "יב'- 4"
+    ],
+    "rooms": [
+     "56 יב 4"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
    }
   ],
   "class_changes": [],
@@ -1930,7 +2024,10 @@
      "יב'- 3",
      "יב'- 4"
     ],
-    "my_lessons": []
+    "my_lessons": [
+     3,
+     4
+    ]
    },
    {
     "kind": "אירוע",
@@ -1945,7 +2042,9 @@
      "יא'- 3",
      "יא'- 4"
     ],
-    "my_lessons": []
+    "my_lessons": [
+     3
+    ]
    },
    {
     "kind": "אירוע",
@@ -2164,86 +2263,6 @@
    {
     "class": "יב'- 1",
     "days": {
-     "2026-12-06": {
-      "end": {
-       "hour": 8,
-       "end": "15:10"
-      },
-      "regular_end": {
-       "hour": 8,
-       "end": "15:10"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 8,
-       "end": "15:10"
-      }
-     },
-     "2026-12-07": {
-      "end": {
-       "hour": 8,
-       "end": "15:10"
-      },
-      "regular_end": {
-       "hour": 8,
-       "end": "15:10"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 8,
-       "end": "15:10"
-      }
-     },
-     "2026-12-08": {
-      "end": {
-       "hour": 8,
-       "end": "15:10"
-      },
-      "regular_end": {
-       "hour": 8,
-       "end": "15:10"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 8,
-       "end": "15:10"
-      }
-     },
-     "2026-12-09": {
-      "end": {
-       "hour": 5,
-       "end": "12:15"
-      },
-      "regular_end": {
-       "hour": 5,
-       "end": "12:15"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 5,
-       "end": "12:15"
-      }
-     },
-     "2026-12-10": {
-      "end": {
-       "hour": 8,
-       "end": "15:10"
-      },
-      "regular_end": {
-       "hour": 8,
-       "end": "15:10"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 8,
-       "end": "15:10"
-      }
-     },
      "2026-12-13": {
       "end": {
        "hour": 8,
@@ -2378,6 +2397,123 @@
       }
      },
      "2026-12-17": {
+      "end": {
+       "hour": 8,
+       "end": "15:10"
+      },
+      "regular_end": {
+       "hour": 8,
+       "end": "15:10"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 8,
+       "end": "15:10"
+      }
+     },
+     "2026-12-20": {
+      "end": {
+       "hour": 8,
+       "end": "15:10"
+      },
+      "regular_end": {
+       "hour": 8,
+       "end": "15:10"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 8,
+       "end": "15:10"
+      }
+     },
+     "2026-12-21": {
+      "end": {
+       "hour": 8,
+       "end": "15:10"
+      },
+      "regular_end": {
+       "hour": 8,
+       "end": "15:10"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 8,
+       "end": "15:10"
+      }
+     },
+     "2026-12-22": {
+      "end": {
+       "hour": 8,
+       "end": "15:10"
+      },
+      "regular_end": {
+       "hour": 8,
+       "end": "15:10"
+      },
+      "removed": [
+       {
+        "hour": 5,
+        "subject": "תרמודינמיקה ומנועי סילון",
+        "teacher": "מרגלית טניה"
+       },
+       {
+        "hour": 6,
+        "subject": "מבוא לתכן הנדסי בתעופה (פרויקטים)",
+        "teacher": "שרייפר מקסים"
+       },
+       {
+        "hour": 6,
+        "subject": "מבוא לתכן הנדסי בתעופה (פרויקטים)",
+        "teacher": "מרגלית טניה"
+       }
+      ],
+      "changes": [
+       {
+        "hour": 5,
+        "type": "מבחן",
+        "text": "מבחן במתמטיקה שכבה יב, 53 יב-1 · לקבוצה של איליאגויוב סיוון"
+       },
+       {
+        "hour": 5,
+        "type": "מבחן",
+        "text": "מבחן במתמטיקה שכבה יב, 19 מע' מחשבים · לקבוצה של רוזנברג אריקה"
+       },
+       {
+        "hour": 6,
+        "type": "מבחן",
+        "text": "מבחן במתמטיקה שכבה יב, 53 יב-1 · לקבוצה של איליאגויוב סיוון"
+       },
+       {
+        "hour": 6,
+        "type": "מבחן",
+        "text": "מבחן במתמטיקה שכבה יב, 19 מע' מחשבים · לקבוצה של רוזנברג אריקה"
+       }
+      ],
+      "last_lesson": {
+       "hour": 8,
+       "end": "15:10"
+      }
+     },
+     "2026-12-23": {
+      "end": {
+       "hour": 5,
+       "end": "12:15"
+      },
+      "regular_end": {
+       "hour": 5,
+       "end": "12:15"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 5,
+       "end": "12:15"
+      }
+     },
+     "2026-12-24": {
       "end": {
        "hour": 8,
        "end": "15:10"
@@ -4816,7 +4952,7 @@
    "date": "2026-12-13",
    "weekday": "יום ראשון",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-13",
@@ -4920,7 +5056,7 @@
    "date": "2026-12-14",
    "weekday": "יום שני",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-14",
@@ -4995,7 +5131,7 @@
    "date": "2026-12-15",
    "weekday": "יום שלישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-15",
@@ -5103,7 +5239,7 @@
    "date": "2026-12-16",
    "weekday": "יום רביעי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-16",
@@ -5215,7 +5351,7 @@
    "date": "2026-12-17",
    "weekday": "יום חמישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-17",
@@ -5257,7 +5393,490 @@
    "date": "2026-12-18",
    "weekday": "יום שישי",
    "holidays": [],
-   "recorded_at": "2026-12-11T05:19+02:00",
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2026-12-20",
+   "weekday": "יום ראשון",
+   "holidays": [
+    "עשרה בטבת"
+   ],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-20",
+     "hour": 2,
+     "start": "08:55",
+     "end": "09:40",
+     "subject": "מעבדה בפרויקטון",
+     "status": "regular",
+     "classes": [
+      "יב'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "גלדון לובוב",
+       "room": "25 מעבדת מחשבים"
+      },
+      {
+       "name": "מצה מוטי",
+       "room": "22 מע' מחשבים"
+      },
+      {
+       "name": "עשור אביתר",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-20",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מבחן בתקשורת מע' אלק' יב3+יב4, 26 מעבדת מחשבים · לקבוצה של אסולין שובל",
+     "status": "regular",
+     "classes": [
+      "יב'- 4"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": [
+      {
+       "class": "יב'- 4",
+       "type": "מבחן",
+       "text": "מבחן בתקשורת מע' אלק' יב3+יב4, 26 מעבדת מחשבים · לקבוצה של אסולין שובל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מעבדה בפרויקטון",
+     "status": "cancelled",
+     "classes": [
+      "יב'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "גלדון לובוב",
+       "room": "25 מעבדת מחשבים"
+      },
+      {
+       "name": "מצה מוטי",
+       "room": "22 מע' מחשבים"
+      },
+      {
+       "name": "עשור אביתר",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": [
+      {
+       "class": "יב'- 3",
+       "type": "מבחן",
+       "text": "מבחן בתקשורת מע' אלק' יב3+יב4, 21 מע' אלקט' · לקבוצה של נגרין משה",
+       "mentions_me": false
+      }
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "מבחן בתקשורת מע' אלק' יב3+יב4, 26 מעבדת מחשבים · לקבוצה של אסולין שובל",
+     "status": "regular",
+     "classes": [
+      "יב'- 4"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": [
+      {
+       "class": "יב'- 4",
+       "type": "מבחן",
+       "text": "מבחן בתקשורת מע' אלק' יב3+יב4, 26 מעבדת מחשבים · לקבוצה של אסולין שובל",
+       "mentions_me": true
+      }
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "מעבדה בפרויקטון",
+     "status": "cancelled",
+     "classes": [
+      "יב'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "גלדון לובוב",
+       "room": "25 מעבדת מחשבים"
+      },
+      {
+       "name": "מצה מוטי",
+       "room": "22 מע' מחשבים"
+      },
+      {
+       "name": "עשור אביתר",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": [
+      {
+       "class": "יב'- 3",
+       "type": "מבחן",
+       "text": "מבחן בתקשורת מע' אלק' יב3+יב4, 21 מע' אלקט' · לקבוצה של נגרין משה",
+       "mentions_me": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "weekday": "יום שני",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-21",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מעבדה ביסודות התכנות",
+     "status": "cancelled",
+     "classes": [
+      "יא'- 4"
+     ],
+     "rooms": [
+      "19 מע' מחשבים"
+     ],
+     "co_teachers": [
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": [
+      {
+       "class": "יא'- 4",
+       "type": "אירוע",
+       "text": "סמינר שכבת יא",
+       "mentions_me": false
+      }
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "תקשורת מערכות אלק'",
+     "status": "regular",
+     "classes": [
+      "יב'- 4"
+     ],
+     "rooms": [
+      "56 יב 4"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-21",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "מעבדה במיקרו מחשבים",
+     "status": "regular",
+     "classes": [
+      "יג'- 2"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "לכטמן ולריה",
+       "room": ""
+      },
+      {
+       "name": "מילץ אליאור",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "weekday": "יום שלישי",
+   "holidays": [
+    "ציון יום זאב ז'בוטינסקי"
+   ],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-22",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מעבדה במערכות תקשורת",
+     "status": "regular",
+     "classes": [
+      "יב'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "נגרין משה",
+       "room": "55 יב-3"
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "מעבדה במערכות תקשורת",
+     "status": "regular",
+     "classes": [
+      "יב'- 4"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "נגרין משה",
+       "room": "26 מעבדת מחשבים"
+      },
+      {
+       "name": "עשור אביתר",
+       "room": ""
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "שיחת צוות י״ב",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-22",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "שיחת צוות אלקטרוניקה",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "weekday": "יום רביעי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-23",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "מעבדה בפרויקטון",
+     "status": "regular",
+     "classes": [
+      "יב'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "גלדון לובוב",
+       "room": "25 מעבדת מחשבים"
+      },
+      {
+       "name": "מצה מוטי",
+       "room": "22 מע' מחשבים"
+      },
+      {
+       "name": "עשור אביתר",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-23",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "מעבדה בפרויקטון",
+     "status": "regular",
+     "classes": [
+      "יב'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "גלדון לובוב",
+       "room": "25 מעבדת מחשבים"
+      },
+      {
+       "name": "מצה מוטי",
+       "room": "22 מע' מחשבים"
+      },
+      {
+       "name": "עשור אביתר",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-23",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "מעבדה ביסודות התכנות",
+     "status": "regular",
+     "classes": [
+      "יא'- 3"
+     ],
+     "rooms": [
+      "22 מע' מחשבים"
+     ],
+     "co_teachers": [
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "עשור אביתר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "weekday": "יום חמישי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2026-12-24",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "תקשורת מערכות אלק'",
+     "status": "regular",
+     "classes": [
+      "יב'- 4"
+     ],
+     "rooms": [
+      "56 יב 4"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2026-12-24",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "תקשורת מערכות אלק'",
+     "status": "regular",
+     "classes": [
+      "יב'- 4"
+     ],
+     "rooms": [
+      "56 יב 4"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "weekday": "יום שישי",
+   "holidays": [],
+   "recorded_at": "2026-12-11T20:30+02:00",
    "lessons": []
   }
  ]
