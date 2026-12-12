@@ -535,6 +535,9 @@ body { margin: 0; }
     function closer(n, d) { var w = dow(d); return (w === 5 || w === 6) && ((S.data.closers || {})[add(d, 5 - w)] || []).indexOf(n) >= 0; }
     function pendOf(n, d) { return (S.data.mine_pending || []).concat(S.data.pending || []).filter(function (q) { return q.name === n && q.date === d; })[0]; }
     function role() { return S.data ? S.data.role : ""; }
+    // The cities form opens by itself once, until it is saved; "אחר כך" stops it from opening again
+    // (the button in "הצוות שלי" still opens it). After saving, the team is set up and it never returns.
+    function later(v) { var k = "dl-cities-later:" + (S.data && S.data.team); try { if (v) localStorage.setItem(k, "1"); return localStorage.getItem(k) === "1"; } catch (e) { return false; } }
     function editor() { return role() === "lead" || role() === "cmd" || role() === "admin"; }
 
     function load(quiet) {
@@ -549,7 +552,7 @@ body { margin: 0; }
         if (ctx.onBadge) ctx.onBadge((r.pending || []).length + (r.decided || []).length);
         draw();
         if ((r.decided || []).length) popDecided(r.decided);
-        else if ((r.role === "lead" || r.role === "cmd") && !r.setup[r.team]) popCities(true);
+        else if ((r.role === "lead" || r.role === "cmd") && !r.setup[r.team] && !later()) popCities(true);
       }).catch(function () { box.innerHTML = '<div class="empty">אין חיבור. נסו שוב.</div>'; });
     }
 
@@ -632,8 +635,10 @@ body { margin: 0; }
     function teamPeople() { return (S.data.people || []).slice().sort(function (a, b) { return (b.lead ? 1 : 0) - (a.lead ? 1 : 0); }); }
     function vTeam() {
       var t = S.data.team;
-      return pendingList() + grid(teamPeople()) + dayChips() + reportBox(teamPeople(), "דו״ח לנים · " + t) +
-        '<div class="row"><button type="button" class="btn" data-act="cities">ערי מגורים של הצוות</button></div>';
+      var open = S.data.setup[t];
+      return (open ? "" : '<div class="pend">הדוחלן של הצוות עוד סגור לאנשי הצוות עד שממלאים פעם אחת את ערי המגורים. <button type="button" class="btn" data-act="cities">מילוי ערים</button></div>') +
+        pendingList() + grid(teamPeople()) + dayChips() + reportBox(teamPeople(), "דו״ח לנים · " + t) +
+        (open ? '<div class="row"><button type="button" class="btn" data-act="cities">עריכת ערי מגורים</button><span class="hint">רק אם מישהו עבר דירה.</span></div>' : "");
     }
     function vSd() {
       var fri = add(S.from, 5), ppl = teamPeople(), cl = (S.data.closers || {})[fri] || [];
@@ -720,10 +725,12 @@ body { margin: 0; }
       };
     }
     function popCities(first) {
+      first = first || !S.data.setup[S.data.team];
       var ppl = teamPeople();
       var m = modal("<h3>ערי מגורים · " + esc(S.data.team) + '</h3><p class="hint">' + (first ? "לפני שאנשי הצוות רואים את הדוחלן, מלאו לכל אחד את עיר המגורים. היא תהיה ברירת המחדל בכל פעם שהוא מסמן בבית." : "העיר היא ברירת המחדל כשמסמנים בבית.") + "</p>" + ppl.map(function (p) {
         return '<label>' + esc(fl(p.name)) + '<input data-city="' + esc(p.name) + '" value="' + esc(p.city) + '" placeholder="חסרה עיר"></label>';
       }).join("") + '<div class="acts"><button type="button" class="btn pri" id="dl-csave">' + (first ? "שמירה ופתיחת הדוחלן לצוות" : "שמירה") + '</button><button type="button" class="btn" data-x>' + (first ? "אחר כך" : "ביטול") + "</button></div>");
+      if (first) m.querySelectorAll("[data-x]").forEach(function (x) { x.addEventListener("click", function () { later(true); }); });
       m.querySelector("#dl-csave").onclick = function () {
         var c = {}; m.querySelectorAll("input[data-city]").forEach(function (i) { c[i.getAttribute("data-city")] = i.value.trim(); });
         this.disabled = true;
