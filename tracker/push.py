@@ -18,7 +18,7 @@ import json
 import os
 import sys
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -137,6 +137,29 @@ def report_message(reports, month, team):
     name = MONTHS[int(month[5:]) - 1]
     body = f"{total} תורנויות · ממוצע {avg:.0f} · פער מקסימלי {hi - lo}\nהכי הרבה: {most} · הכי מעט: {least}\nהדוח המלא באתר, בלשונית תורני חצר"
     return [(f"report|{month}", f"📊 {team} · דוח תורנויות {name}", body)]
+
+
+DL_DAYS = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"]
+DL_DONE = {"אושר": "אושרה", "נדחה": "לא אושרה", "עודכן": "עודכנה על ידי ראש הצוות"}
+
+
+def duchlan_messages(dl, name, lead_team):
+    """The דוחלן: a decision on the person's own request (once a day until they open the site), and for a
+    team lead, how many requests of the team wait for them. No status or detail goes in the text."""
+    out = []
+    for q in dl.get("decided", []):
+        if q.get("name") != name:
+            continue
+        try:
+            d = date.fromisoformat(q["date"])
+            day = f"יום {DL_DAYS[(d.weekday() + 1) % 7]} {d.day:02d}.{d.month:02d}"
+        except (KeyError, ValueError):
+            day = "יום אחד"
+        out.append((f"dl|{q.get('id')}", "🛏️ דוחלן", f"הבקשה שלך ל{day} {DL_DONE.get(q.get('status'), 'טופלה')}. פרטים באתר, בלשונית דוחלן."))
+    n = (dl.get("waiting") or {}).get(lead_team or "", 0)
+    if n:
+        out.append((f"dl-wait|{n}", "🛏️ דוחלן", f"{n} בקשות שינוי בדוחלן של הצוות מחכות לאישור שלך."))
+    return out
 
 
 def vapid_sub():
@@ -286,6 +309,7 @@ def main():
 
         if rmonth and name in lead_of:
             messages += report_message(reports, rmonth, lead_of[name])
+        messages += duchlan_messages(feed.get("duchlan") or {}, name, lead_of.get(name))
         ok, gone = send_all(webpush, WebPushException, sub, name, messages, log, today, key)
         sent += ok
         mornings += morning and (sent_key(device(name, sub), "morning", today) in log or sent_key(name, "morning", today) in log)

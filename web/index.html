@@ -334,7 +334,7 @@ body { margin: 0; }
     <p class="muted" style="margin:0">בחרו את השם שלכם. הבחירה נשמרת במכשיר הזה, ואפשר להחליף בכל רגע.</p>
   </header>
   <div id="hq-bar" class="hqbar" hidden><b>🏢 מצב אנשי מנהלה</b><span>גישה למערכות של כולם</span>
-    <div class="btns"><button type="button" id="hq-duty">תורני חצר</button><button type="button" id="hq-exit">יציאה</button></div></div>
+    <div class="btns"><button type="button" id="hq-duty">תורני חצר</button><button type="button" id="hq-dl">דוחלן</button><button type="button" id="hq-exit">יציאה</button></div></div>
     <input id="psearch" type="search" autocomplete="off" placeholder="🔍 חיפוש לפי שם, לדוגמה: רינה">
   <div class="plist" id="plist"></div>
   <div id="hq" hidden></div>
@@ -382,6 +382,7 @@ body { margin: 0; }
     <button role="tab" id="tab-team" aria-selected="false" data-view="team" hidden>זמן לצוות</button>
     <button role="tab" id="tab-cteam" aria-selected="false" data-view="cteam" hidden>מערכת הצוות</button>
     <button role="tab" id="tab-gchg" aria-selected="false" data-view="gchg" hidden>שינויים בשכבה</button>
+    <button role="tab" id="tab-dl" aria-selected="false" data-view="dl" hidden>דוחלן</button>
   </nav>
 
   <section id="view-day" class="lessons-view" style="display:grid; grid-template-columns:minmax(0,1fr); gap:14px">
@@ -430,6 +431,8 @@ body { margin: 0; }
     <div id="rel-span"><p class="muted">טוען…</p></div>
   </section>
 
+  <section id="view-dl" hidden><div id="dl-box"></div></section>
+
   <section id="view-gchg" hidden style="display:grid; grid-template-columns:minmax(0,1fr); gap:12px">
     <div class="dayhead"><h2 id="gchg-title">שינויים במערכת</h2>
       <div class="seg" id="gchg-day"><button type="button" data-gd="0" aria-pressed="true">היום</button><button type="button" data-gd="1" aria-pressed="false">יום הלימודים הבא</button></div></div>
@@ -464,6 +467,313 @@ body { margin: 0; }
 
   <footer id="foot"></footer>
 </div>
+
+<style>
+/* ---- דוחלן */
+.dl { display: grid; gap: 12px; }
+.dl h3 { margin: 4px 0 0; font-size: 1rem; }
+.dl .subs, .dl .days { display: flex; gap: 6px; flex-wrap: wrap; }
+.dl .subs button, .dl .days button, .dl .wk button { font: inherit; font-size: .85rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.dl .subs button[aria-pressed="true"], .dl .days button[aria-pressed="true"], .dl .wk button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.dl .days button { display: grid; justify-items: center; min-width: 52px; border-radius: 10px; line-height: 1.2; }
+.dl .days small { font-size: .72rem; opacity: .8; }
+.dl .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 8px; }
+.dl .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.dl .st { font-weight: 700; }
+.dl .st.b { color: var(--good); } .dl .st.h { color: var(--accent); } .dl .st.o { color: var(--warn); } .dl .st.l { color: var(--muted); }
+.dl .btn { font: inherit; font-size: .85rem; font-weight: 600; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.dl .btn.pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.dl .btn.bad { color: var(--bad); }
+.dl .pend { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 6px 10px; font-size: .85rem; }
+.dl table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.dl th, .dl td { border-bottom: 1px solid var(--line); padding: 5px 4px; text-align: start; vertical-align: top; }
+.dl td button { font: inherit; font-size: .8rem; border: 0; background: none; color: inherit; cursor: pointer; padding: 0; text-align: start; }
+.dl .scroll { overflow-x: auto; }
+.dl pre { white-space: pre-wrap; font-family: var(--font-body); font-size: .85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 0; max-height: 420px; overflow: auto; }
+.dl .hint { font-size: .78rem; color: var(--muted); margin: 0; }
+.dlm { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; z-index: 50; padding: 14px; }
+.dlm > div { background: var(--surface); color: var(--ink); border-radius: 14px; padding: 16px; width: min(460px, 100%); max-height: 88vh; overflow: auto; display: grid; gap: 10px; }
+.dlm h3 { margin: 0; }
+.dlm label { display: grid; gap: 4px; font-size: .88rem; }
+.dlm input, .dlm select { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.dlm .opts { display: flex; gap: 6px; flex-wrap: wrap; }
+.dlm .opts button { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.dlm .opts button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.dlm .acts { display: flex; gap: 8px; justify-content: flex-start; }
+.dlm .wrow { display: grid; grid-template-columns: 5.2em 1fr; gap: 6px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.dlm .wrow select, .dlm .wrow input { font-size: .82rem; padding: 4px 6px; }
+</style>
+<script>
+/* דוחלן: where everyone sleeps each day. Data lives only in the unit's private spreadsheet (the engine);
+   this page keeps nothing but the screen state. */
+(function () {
+  "use strict";
+  var ST = { "בבסיס": "b", "בבית": "h", "אחר": "o", "לא נמצא בבסיס": "l" };
+  var ORDER = ["בבסיס", "בבית", "לא נמצא בבסיס", "אחר"];
+  var DUTY = ["צוות תורן", "מ.כונן", "ק.תורן", "שמירות"];
+  var OTHER = ["טיול שנתי", "משימה"], AWAY = ["חופשה", "גימלים", "סידורים אישיים"];
+  var DN = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"], DL1 = ["א", "ב", "ג", "ד", "ה", "ו", "ש"];
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fl(n) { var p = String(n).split(" "); return p.length > 1 ? p.slice(1).join(" ") + " " + p[0] : n; }  // "משפחה פרטי" → "פרטי משפחה"
+  function add(iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function dow(iso) { return new Date(iso + "T12:00:00Z").getUTCDay(); }
+  function dmy(iso) { var p = iso.split("-"); return p[2] + "/" + p[1]; }
+  function today() { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date()); }
+  function sunday(iso) { return add(iso, -dow(iso)); }
+  function dutyLabel(d) { return d === "מ.כונן" ? "מ.כונן, צוות תורן" : d; }
+
+  // ctx: { api, auth: {name, token} | {code, team?}, mode: "me" | "cmd" | "admin", onBadge(n) }
+  window.Duchlan = function (box, ctx) {
+    var S = { from: sunday(today()), md: today(), sub: null, am: "unit", at: "", rm: "day", data: null, busy: false };
+    function call(o) {
+      var body = {}; for (var k in ctx.auth) body[k] = ctx.auth[k]; for (var j in o) body[j] = o[j];
+      return fetch(ctx.api, { method: "POST", body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+    }
+    function days() { var o = []; for (var i = 0; i < 7; i++) o.push(add(S.from, i)); return o; }
+    function P(n) { return (S.data.people || []).filter(function (p) { return p.name === n; })[0] || { name: n, city: "" }; }
+    function rowOf(n, d) { return ((S.data.rows || {})[d] || {})[n] || null; }
+    function closer(n, d) { var w = dow(d); return (w === 5 || w === 6) && ((S.data.closers || {})[add(d, 5 - w)] || []).indexOf(n) >= 0; }
+    function pendOf(n, d) { return (S.data.mine_pending || []).concat(S.data.pending || []).filter(function (q) { return q.name === n && q.date === d; })[0]; }
+    function role() { return S.data ? S.data.role : ""; }
+    function editor() { return role() === "lead" || role() === "cmd" || role() === "admin"; }
+
+    function load(quiet) {
+      if (!quiet) box.innerHTML = '<div class="empty">טוען את הדוחלן…</div>';
+      var o = { action: "dl_get", from: S.from };
+      if (role() === "admin" && S.am === "team" && S.at) o.team = S.at;
+      return call(o).then(function (r) {
+        if (!r.ok) { box.innerHTML = '<div class="empty">' + esc(r.error === "not this phone" ? "כדי לסמן דוחלן צריך לקשר את הטלפון למערכת שלך (כפתור ההתראות בראש הדף)." : r.error === "wrong code" ? "הקוד לא נכון." : "לא הצלחתי לטעון את הדוחלן.") + "</div>"; return; }
+        S.data = r;
+        if (!S.sub) S.sub = r.role === "admin" ? "adm" : r.role === "cmd" ? "team" : "me";
+        if (r.role === "admin" && !S.at && r.teams.length) S.at = r.teams[0];
+        if (ctx.onBadge) ctx.onBadge((r.pending || []).length + (r.decided || []).length);
+        draw();
+        if ((r.decided || []).length) popDecided(r.decided);
+        else if ((r.role === "lead" || r.role === "cmd") && !r.setup[r.team]) popCities(true);
+      }).catch(function () { box.innerHTML = '<div class="empty">אין חיבור. נסו שוב.</div>'; });
+    }
+
+    // ---- the report, in the team's usual format
+    function report(people, keys) {
+      var L = [];
+      if (keys.length > 1) L.push("דו״ח לנים שבועי – " + dmy(keys[0]) + "–" + dmy(keys[keys.length - 1]) + "/" + keys[0].slice(0, 4), "");
+      keys.forEach(function (k) {
+        L.push("יום " + DN[dow(k)] + " – " + dmy(k));
+        var g = { b: [], h: [], o: [], n: [] };
+        people.forEach(function (p) {
+          var v = rowOf(p.name, k), tags = [];
+          if (closer(p.name, k)) tags.push("סוגר שבת");
+          if (v && v.duty) tags.push(dutyLabel(v.duty));
+          var t = tags.length ? " (" + tags.join(", ") + ")" : "";
+          if (!v) g.n.push(fl(p.name));
+          else if (v.s === "בבסיס") g.b.push(fl(p.name) + t);
+          else if (v.s === "בבית") { var c = v.w || p.city; g.h.push(fl(p.name) + (c ? " – " + c : "") + t); }
+          else if (v.s === "אחר") g.o.push(fl(p.name) + (v.w ? " – " + v.w : "") + t);
+          else g.h.push(fl(p.name) + t);  // "לא נמצא בבסיס": in the report as home, the detail stays private
+        });
+        [["b", "בבסיס-"], ["h", "בבית-"], ["o", "אחר-"], ["n", "לא סימנו עדיין-"]].forEach(function (x) { if (g[x[0]].length) L.push(x[1]); L.push.apply(L, g[x[0]]); });
+        L.push("");
+      });
+      return L.join("\n").trim();
+    }
+    function reportBox(people, title) {
+      var keys = S.rm === "week" ? days() : [S.md];
+      return '<div class="card"><div class="row" style="justify-content:space-between"><h3>' + esc(title) + '</h3><div class="wk">' +
+        '<button type="button" data-rm="day" aria-pressed="' + (S.rm === "day") + '">יום</button> <button type="button" data-rm="week" aria-pressed="' + (S.rm === "week") + '">שבוע</button></div></div>' +
+        '<pre id="dl-rep">' + esc(report(people, keys)) + '</pre><div class="row"><button type="button" class="btn pri" data-act="copy">העתקה</button>' +
+        '<span class="hint">לוואטסאפ או למייל, בפורמט הרגיל של הדו״ח.</span></div></div>';
+    }
+
+    // ---- screens
+    function weekNav() {
+      var t = sunday(today());
+      return '<div class="row wk"><button type="button" data-wk="' + t + '" aria-pressed="' + (S.from === t) + '">השבוע</button><button type="button" data-wk="' + add(t, 7) + '" aria-pressed="' + (S.from === add(t, 7)) + '">שבוע הבא</button>' +
+        '<span class="muted" style="font-size:.85rem">' + dmy(S.from) + "–" + dmy(add(S.from, 6)) + "</span></div>";
+    }
+    function dayChips() {
+      return '<div class="days">' + days().map(function (d) {
+        return '<button type="button" data-md="' + d + '" aria-pressed="' + (d === S.md) + '"><b>' + DL1[dow(d)] + "'</b><small>" + dmy(d) + "</small></button>";
+      }).join("") + "</div>";
+    }
+    function subs() {
+      var r = role(), list = r === "admin" ? [["adm", "דוח המנהלה"]] : (r === "cmd" ? [] : [["me", "שלי"]]).concat(r === "lead" || r === "cmd" ? [["team", "הצוות שלי"], ["sd", "סוגרי שבת ותורנויות"]] : []);
+      return list.length > 1 ? '<div class="subs">' + list.map(function (x) { return '<button type="button" data-sub="' + x[0] + '" aria-pressed="' + (x[0] === S.sub) + '">' + x[1] + "</button>"; }).join("") + "</div>" : "";
+    }
+    function vMe() {
+      var me = S.data.people[0] && ctx.auth.name ? P(ctx.auth.name) : null;
+      if (!me) return '<div class="empty">אין נתונים.</div>';
+      var v = rowOf(me.name, S.md), q = pendOf(me.name, S.md);
+      var what = v ? '<span class="st ' + ST[v.s] + '">' + esc(v.s) + "</span>" + (v.s === "בבית" ? " · " + esc(v.w || me.city || "") : v.w ? " · " + esc(v.w) : "") : '<span class="muted">עוד לא סימנת</span>';
+      var tags = []; if (closer(me.name, S.md)) tags.push("סוגר/ת שבת"); if (v && v.duty) tags.push(dutyLabel(v.duty));
+      return dayChips() + '<div class="card"><div class="row" style="justify-content:space-between"><h3>יום ' + DN[dow(S.md)] + " " + dmy(S.md) + "</h3>" + (tags.length ? '<span class="chip">' + esc(tags.join(" · ")) + "</span>" : "") + '</div><div>' + what + "</div>" +
+        (q ? '<div class="pend">ממתין לאישור: ' + esc(q.s) + (q.w ? " · " + esc(q.w) : "") + "</div>" : "") +
+        '<div class="row"><button type="button" class="btn pri" data-ed="' + esc(me.name) + '" data-d="' + S.md + '">' + (v ? "שינוי" : "סימון") + ' היום הזה</button><button type="button" class="btn" data-wkfill="' + esc(me.name) + '">מילוי כל השבוע</button></div>' +
+        '<p class="hint">' + (editor() ? "השינויים שלך נשמרים מיד." : "סימון ראשון נשמר מיד. שינוי של יום שכבר סימנת נשלח לאישור ראש הצוות, ותקבל/י הודעה כשיוחלט.") + "</p></div>";
+    }
+    function grid(people) {
+      return '<div class="card scroll"><table><tr><th>שם</th>' + days().map(function (d) { return "<th>" + DL1[dow(d)] + "' " + dmy(d) + "</th>"; }).join("") + "</tr>" +
+        people.map(function (p) {
+          return "<tr><td>" + esc(fl(p.name)) + "</td>" + days().map(function (d) {
+            var v = rowOf(p.name, d), q = pendOf(p.name, d);
+            var txt = v ? '<span class="st ' + ST[v.s] + '">' + esc(v.s === "לא נמצא בבסיס" ? "לא בבסיס" : v.s) + "</span>" + (v.w ? "<br>" + esc(v.w) : v.s === "בבית" && p.city ? "<br>" + esc(p.city) : "") + (v.duty ? "<br>" + esc(v.duty) : "") : '<span class="muted">—</span>';
+            return "<td>" + (editor() ? '<button type="button" data-ed="' + esc(p.name) + '" data-d="' + d + '">' + txt + "</button>" : txt) + (q ? ' <span title="ממתין לאישור">⏳</span>' : "") + "</td>";
+          }).join("") + "</tr>";
+        }).join("") + "</table></div>";
+    }
+    function pendingList() {
+      var pq = S.data.pending || [];
+      if (!pq.length) return "";
+      return '<div class="card"><h3>ממתינים לאישור (' + pq.length + ")</h3>" + pq.map(function (q) {
+        var cur = rowOf(q.name, q.date);
+        return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px"><div><b>' + esc(fl(q.name)) + "</b> · יום " + DN[dow(q.date)] + " " + dmy(q.date) + '<br><span class="muted">' + esc(cur ? cur.s : "—") + " ← </span>" + esc(q.s) + (q.w ? " · " + esc(q.w) : "") + "</div>" +
+          '<div class="row"><button type="button" class="btn pri" data-ok="' + esc(q.id) + '">אישור</button><button type="button" class="btn bad" data-no="' + esc(q.id) + '">דחייה</button></div></div>';
+      }).join("") + "</div>";
+    }
+    function teamPeople() { return (S.data.people || []).slice().sort(function (a, b) { return (b.lead ? 1 : 0) - (a.lead ? 1 : 0); }); }
+    function vTeam() {
+      var t = S.data.team;
+      return pendingList() + grid(teamPeople()) + dayChips() + reportBox(teamPeople(), "דו״ח לנים · " + t) +
+        '<div class="row"><button type="button" class="btn" data-act="cities">ערי מגורים של הצוות</button></div>';
+    }
+    function vSd() {
+      var fri = add(S.from, 5), ppl = teamPeople(), cl = (S.data.closers || {})[fri] || [];
+      return '<div class="card"><h3>סוגרי שבת · ' + dmy(fri) + "–" + dmy(add(fri, 1)) + "</h3>" + ppl.map(function (p) {
+        return '<label class="row"><input type="checkbox" data-cl="' + esc(p.name) + '"' + (cl.indexOf(p.name) >= 0 ? " checked" : "") + "> " + esc(fl(p.name)) + "</label>";
+      }).join("") + '<p class="hint">סוגר שבת מסומן בבסיס בשישי ובשבת. מי שמסומן מ.כונן נכנס לכאן אוטומטית.</p></div>' +
+        dayChips() + '<div class="card"><h3>תורנויות · יום ' + DN[dow(S.md)] + " " + dmy(S.md) + "</h3>" + (function () {
+          var l = ppl.filter(function (p) { var v = rowOf(p.name, S.md); return v && v.duty; });
+          return l.length ? l.map(function (p) { return "<div>" + esc(fl(p.name)) + " · " + esc(dutyLabel(rowOf(p.name, S.md).duty)) + "</div>"; }).join("") : '<p class="muted" style="margin:0">אין תורנויות מסומנות ביום הזה.</p>';
+        })() + '<p class="hint">כל אחד מסמן את התורנות שלו בסימון היום. ראש הצוות יכול לשנות מהטבלה בלשונית "הצוות שלי".</p></div>';
+    }
+    function vAdm() {
+      var ppl = S.data.people || [], marked = ppl.filter(function (p) { return rowOf(p.name, S.md); }).length;
+      return '<div class="row wk"><button type="button" data-am="team" aria-pressed="' + (S.am === "team") + '">לפי צוותים</button><button type="button" data-am="unit" aria-pressed="' + (S.am === "unit") + '">כל היחידה</button>' +
+        (S.am === "team" ? ' <select id="dl-team">' + S.data.teams.map(function (t) { return "<option" + (t === S.at ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("") + "</select>" : "") + "</div>" +
+        dayChips() + '<div class="card"><div class="row"><b>' + marked + " מתוך " + ppl.length + '</b><span class="muted">סימנו את יום ' + DN[dow(S.md)] + "</span></div></div>" +
+        (S.am === "team" ? grid(teamPeople()) : "") + reportBox(ppl, "דו״ח לנים · " + (S.am === "team" ? S.at : "כל היחידה"));
+    }
+    function draw() {
+      var d = S.data;
+      if (d.locked) { box.innerHTML = '<div class="dl">' + '<div class="empty">ראש הצוות עוד לא פתח את הדוחלן של הצוות. ברגע שהוא ימלא את ערי המגורים, תוכל/י לסמן כאן את השבוע שלך.</div></div>'; return; }
+      if (days().indexOf(S.md) < 0) S.md = S.from;
+      var body = S.sub === "team" ? vTeam() : S.sub === "sd" ? vSd() : S.sub === "adm" ? vAdm() : vMe();
+      box.innerHTML = '<div class="dl">' + subs() + weekNav() + body + "</div>";
+    }
+
+    // ---- dialogs
+    function modal(html) {
+      var m = document.createElement("div"); m.className = "dlm"; m.innerHTML = "<div>" + html + "</div>";
+      document.body.appendChild(m);
+      m.addEventListener("click", function (e) { if (e.target === m || e.target.closest("[data-x]")) m.remove(); });
+      return m;
+    }
+    function detailFor(s, p, w) {
+      if (s === "בבית") return '<label>עיר<input id="dl-w" value="' + esc(w || p.city || "") + '" placeholder="עיר המגורים"></label>';
+      if (s === "אחר") return '<label>פירוט<input id="dl-w" list="dl-other" value="' + esc(w || "") + '" placeholder="למשל טיול שנתי, משימה"></label><datalist id="dl-other">' + OTHER.map(function (x) { return "<option>" + x; }).join("") + "</datalist>";
+      if (s === "לא נמצא בבסיס") return '<label>פירוט (רק ראש הצוות, המפקד והמנהלה רואים)<input id="dl-w" list="dl-away" value="' + esc(w || "") + '"></label><datalist id="dl-away">' + AWAY.map(function (x) { return "<option>" + x; }).join("") + "</datalist>";
+      return "";
+    }
+    function editDay(name, d) {
+      var p = P(name), v = rowOf(name, d) || {}, s = v.s || "";
+      var own = ctx.auth.name === name, direct = editor() || !rowOf(name, d);
+      var m = modal('<h3>' + esc(fl(name)) + " · יום " + DN[dow(d)] + " " + dmy(d) + '</h3><div class="opts">' + ORDER.map(function (x) {
+        return '<button type="button" data-s="' + x + '" aria-pressed="' + (x === s) + '">' + x + "</button>";
+      }).join("") + '</div><div id="dl-det">' + detailFor(s, p, v.w) + '</div><label>תורנות<select id="dl-du"><option value="">בלי תורנות</option>' + DUTY.map(function (x) {
+        return "<option" + (x === v.duty ? " selected" : "") + ">" + x + "</option>";
+      }).join("") + '</select></label><p class="hint">מ.כונן נחשב גם צוות תורן, ונכנס אוטומטית לסוגרי השבת.</p>' +
+        '<div class="acts"><button type="button" class="btn pri" id="dl-save"' + (s ? "" : " disabled") + ">" + (direct ? "שמירה" : "שליחה לאישור") + '</button><button type="button" class="btn" data-x>ביטול</button></div>');
+      m.querySelector(".opts").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-s]"); if (!b) return; s = b.getAttribute("data-s");
+        m.querySelectorAll(".opts button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        m.querySelector("#dl-det").innerHTML = detailFor(s, p, s === v.s ? v.w : ""); m.querySelector("#dl-save").disabled = false;
+      });
+      m.querySelector("#dl-save").onclick = function () {
+        var wi = m.querySelector("#dl-w"), w = wi ? wi.value.trim() : "";
+        if (s === "בבית" && w === p.city) w = "";  // the default city: kept once, in the cities list
+        this.disabled = true; this.textContent = "שומר…";
+        call({ action: "dl_set", person: name, date: d, s: s, w: w, duty: m.querySelector("#dl-du").value }).then(function (r) {
+          m.remove(); toast(r.ok ? (r.result === "pending" ? "נשלח לאישור ראש הצוות" : "נשמר") : "לא נשמר: " + (r.error || "")); load(true);
+        }).catch(function () { m.remove(); toast("אין חיבור. נסו שוב."); });
+      };
+      void own;
+    }
+    function fillWeek(name) {
+      var p = P(name);
+      var m = modal("<h3>מילוי השבוע · " + esc(fl(name)) + "</h3>" + days().map(function (d) {
+        var v = rowOf(name, d) || {};
+        return '<div class="wrow" data-d="' + d + '"><b>' + DN[dow(d)] + " " + dmy(d) + '</b><div style="display:grid;gap:4px"><select class="ws"><option value="">—</option>' + ORDER.map(function (x) { return "<option" + (x === v.s ? " selected" : "") + ">" + x + "</option>"; }).join("") +
+          '</select><input class="ww" placeholder="פירוט / עיר" value="' + esc(v.w || "") + '"><select class="wd"><option value="">בלי תורנות</option>' + DUTY.map(function (x) { return "<option" + (x === v.duty ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select></div></div>";
+      }).join("") + '<p class="hint">עיר ריקה בבית = ' + esc(p.city || "העיר שראש הצוות מילא") + '. ימים שכבר סומנו ושונו יישלחו לאישור.</p><div class="acts"><button type="button" class="btn pri" id="dl-wsave">שמירה</button><button type="button" class="btn" data-x>ביטול</button></div>');
+      m.querySelector("#dl-wsave").onclick = function () {
+        var jobs = [];
+        m.querySelectorAll(".wrow").forEach(function (r) {
+          var d = r.getAttribute("data-d"), s = r.querySelector(".ws").value, w = r.querySelector(".ww").value.trim(), du = r.querySelector(".wd").value, v = rowOf(name, d) || {};
+          if (s === "בבית" && w === p.city) w = "";
+          if (!s || (v.s === s && (v.w || "") === w && (v.duty || "") === du)) return;
+          jobs.push({ action: "dl_set", person: name, date: d, s: s, w: w, duty: du });
+        });
+        if (!jobs.length) { m.remove(); toast("לא היו שינויים"); return; }
+        this.disabled = true; this.textContent = "שומר…";
+        var res = { saved: 0, pending: 0 }, chain = Promise.resolve();
+        jobs.forEach(function (j) { chain = chain.then(function () { return call(j).then(function (r) { if (r.ok) res[r.result] = (res[r.result] || 0) + 1; }); }); });
+        chain.then(function () { m.remove(); toast(res.saved + " נשמרו" + (res.pending ? ", " + res.pending + " נשלחו לאישור" : "")); load(true); }).catch(function () { m.remove(); toast("אין חיבור. נסו שוב."); load(true); });
+      };
+    }
+    function popCities(first) {
+      var ppl = teamPeople();
+      var m = modal("<h3>ערי מגורים · " + esc(S.data.team) + '</h3><p class="hint">' + (first ? "לפני שאנשי הצוות רואים את הדוחלן, מלאו לכל אחד את עיר המגורים. היא תהיה ברירת המחדל בכל פעם שהוא מסמן בבית." : "העיר היא ברירת המחדל כשמסמנים בבית.") + "</p>" + ppl.map(function (p) {
+        return '<label>' + esc(fl(p.name)) + '<input data-city="' + esc(p.name) + '" value="' + esc(p.city) + '" placeholder="חסרה עיר"></label>';
+      }).join("") + '<div class="acts"><button type="button" class="btn pri" id="dl-csave">' + (first ? "שמירה ופתיחת הדוחלן לצוות" : "שמירה") + '</button><button type="button" class="btn" data-x>' + (first ? "אחר כך" : "ביטול") + "</button></div>");
+      m.querySelector("#dl-csave").onclick = function () {
+        var c = {}; m.querySelectorAll("input[data-city]").forEach(function (i) { c[i.getAttribute("data-city")] = i.value.trim(); });
+        this.disabled = true;
+        call({ action: "dl_cities", cities: c, done: true }).then(function (r) { m.remove(); toast(r.ok ? "נשמר. הצוות יכול לסמן עכשיו." : "לא נשמר"); load(true); });
+      };
+    }
+    function popDecided(list) {
+      var L = { "אושר": "אושרה ✅", "נדחה": "לא אושרה", "עודכן": "עודכנה על ידי ראש הצוות" };
+      var m = modal("<h3>עדכון בדוחלן</h3>" + list.map(function (q) {
+        return "<div>הבקשה שלך ליום " + DN[dow(q.date)] + " " + dmy(q.date) + " (" + esc(q.s) + ") " + (L[q.status] || "טופלה") + ".</div>";
+      }).join("") + '<div class="acts"><button type="button" class="btn pri" data-x>הבנתי</button></div>');
+      void m;
+      call({ action: "dl_seen", ids: list.map(function (q) { return q.id; }) }).catch(function () {});
+      S.data.decided = [];
+    }
+    function toast(t) {
+      var e = document.createElement("div"); e.textContent = t;
+      e.style.cssText = "position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--surface);padding:8px 14px;border-radius:999px;z-index:60;font-size:.9rem";
+      document.body.appendChild(e); setTimeout(function () { e.remove(); }, 2600);
+    }
+
+    // ---- clicks
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || !S.data) return;
+      if (b.hasAttribute("data-sub")) { S.sub = b.getAttribute("data-sub"); draw(); }
+      else if (b.hasAttribute("data-wk")) { S.from = b.getAttribute("data-wk"); S.md = S.from === sunday(today()) ? today() : S.from; load(); }
+      else if (b.hasAttribute("data-md")) { S.md = b.getAttribute("data-md"); draw(); }
+      else if (b.hasAttribute("data-rm")) { S.rm = b.getAttribute("data-rm"); draw(); }
+      else if (b.hasAttribute("data-am")) { S.am = b.getAttribute("data-am"); load(); }
+      else if (b.hasAttribute("data-ed")) editDay(b.getAttribute("data-ed"), b.getAttribute("data-d"));
+      else if (b.hasAttribute("data-wkfill")) fillWeek(b.getAttribute("data-wkfill"));
+      else if (b.hasAttribute("data-ok") || b.hasAttribute("data-no")) {
+        b.disabled = true;
+        call({ action: "dl_decide", id: b.getAttribute("data-ok") || b.getAttribute("data-no"), approve: b.hasAttribute("data-ok") }).then(function (r) { toast(r.ok ? "עודכן" : "לא עודכן"); load(true); });
+      } else if (b.getAttribute("data-act") === "cities") popCities(false);
+      else if (b.getAttribute("data-act") === "copy") {
+        var t = document.getElementById("dl-rep").textContent;
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("הועתק"); }, function () { toast("סמנו את הטקסט והעתיקו"); });
+      }
+    });
+    box.addEventListener("change", function (e) {
+      if (e.target.id === "dl-team") { S.at = e.target.value; load(); }
+      else if (e.target.hasAttribute("data-cl")) {
+        call({ action: "dl_closer", person: e.target.getAttribute("data-cl"), date: S.from, on: e.target.checked }).then(function (r) { toast(r.ok ? "עודכן" : "לא עודכן"); load(true); });
+      }
+    });
+    return { load: load };
+  };
+})();
+</script>
 
 <script>
 // ---- yard duty rows, shared by the instructor's page, the team lead, the commander and administration.
@@ -1544,7 +1854,7 @@ function startApp(DATA, TEAM) {
 
   // ---- tabs
   function show(view) {
-    ["day", "week", "cls", "duty", "rel", "agenda", "hist", "team", "cteam", "gchg"].forEach(function (v) {
+    ["day", "week", "cls", "duty", "rel", "agenda", "hist", "team", "cteam", "gchg", "dl"].forEach(function (v) {
       document.getElementById("view-" + v).hidden = v !== view;
       document.getElementById("tab-" + v).setAttribute("aria-selected", String(v === view));
     });
@@ -1558,6 +1868,7 @@ function startApp(DATA, TEAM) {
     if (view === "cteam") renderCmdTeam();
     if (view === "rel") renderRel();
     if (view === "gchg") renderGchg();
+    if (view === "dl" && DL) DL.load();
   }
   // ---- a grade coordinator (רכז שכבה): every change in the grade's classes, today or the next school day
   var GC = { day: 0, grade: null, files: {}, index: null };
@@ -1797,6 +2108,17 @@ function startApp(DATA, TEAM) {
     }
     else if (window.cmdPushUI) window.cmdPushUI(API, { name: CMD.team }, CMD.code);
   }
+  // ---- דוחלן: where everyone sleeps. Kept only in the unit's private store, never in the site's files.
+  var DL = null;
+  (function () {
+    if (!API || !window.Duchlan || HQ || otherOwner() || (CMD && (CMD.coord || CMD.mgr))) return;
+    var auth = CMD ? { code: CMD.code, team: CMD.team } : { name: ME, token: myToken() };
+    var tab = document.getElementById("tab-dl"); tab.hidden = false;
+    DL = window.Duchlan(document.getElementById("dl-box"), { api: API, auth: auth,
+      onBadge: function (n) { tab.textContent = n ? "דוחלן (" + n + ")" : "דוחלן"; } });
+    // a decision on one's request, or a team lead's first-time cities form, shows up as soon as the page opens
+    if (auth.code || auth.token) setTimeout(function () { if (document.getElementById("view-dl").hidden) DL.load(true); }, 1500);
+  })();
   document.querySelector(".tabs").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-view]"); if (b) show(b.getAttribute("data-view"));
   });
@@ -1854,6 +2176,15 @@ function startApp(DATA, TEAM) {
       }).catch(function () { document.getElementById("hq-err").textContent = "אין חיבור. נסו שוב."; });
     };
     document.getElementById("hq-code").focus();
+  }
+  // the administration's דוחלן: every team, or the whole unit, with the report to copy
+  function hqDl(api, hq) {
+    var box = document.getElementById("hq");
+    document.getElementById("plist").hidden = true; document.getElementById("psearch").hidden = true; document.getElementById("hq-bar").hidden = true; box.hidden = false;
+    box.innerHTML = '<div class="hqbar"><b>🛏️ דוחלן · אנשי מנהלה</b><div class="btns"><button type="button" id="hq-dl-back">חזרה לרשימה</button></div></div><div id="hq-dl-box"></div>';
+    document.getElementById("hq-dl-back").onclick = function () { location.reload(); };
+    if (!api || !window.Duchlan) { document.getElementById("hq-dl-box").innerHTML = '<div class="empty">הדוחלן יופיע כשהמנוע יופעל.</div>'; return; }
+    window.Duchlan(document.getElementById("hq-dl-box"), { api: api, auth: { code: hq.code } }).load();
   }
   function hqBoard(api, hq) {
     var box = document.getElementById("hq"), list = document.getElementById("plist");
@@ -1944,7 +2275,7 @@ function startApp(DATA, TEAM) {
     var BIG = /מילוי מקום|לא מתקיים|נוסף|ביטול|כיתת חינוך/;
     function draw() {
       var h = '<div class="hqbar"><b>🎖️ ' + esc(team.commander) + ' · מפקד ' + esc(team.name) + '</b><span>היום ' + today.slice(8, 10) + "." + today.slice(5, 7) + '</span><div id="cmd-push" class="btns"></div></div>' +
-        '<div class="clspick"><div class="g gr">' + (team.commander_id ? [["week", "📅 שבוע מלא"]] : []).concat([["duty", "תורני חצר"], ["rep", "📊 דוח חודשי"], ["rem", "תזכורות הצוות"], ["chg", "שינויים היום"]]).map(function (t) {
+        '<div class="clspick"><div class="g gr">' + (team.commander_id ? [["week", "📅 שבוע מלא"]] : []).concat([["duty", "תורני חצר"], ["rep", "📊 דוח חודשי"], ["rem", "תזכורות הצוות"], ["chg", "שינויים היום"]]).concat(api ? [["dl", "🛏️ דוחלן"]] : []).map(function (t) {
           return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === state.tab) + '">' + t[1] + '</button>';
         }).join("") + '</div></div>';
       if (state.tab === "week") {
@@ -1967,6 +2298,8 @@ function startApp(DATA, TEAM) {
             return '<div class="r"><b>שעה ' + x.hour + '</b><span>' + esc(x.text) + '</span><span class="who">' + esc(x.name) + '</span></div>';
           }).join("") : '<p class="muted" style="margin:0">אין תזכורות היום.</p>') + '</section>';
         }
+      } else if (state.tab === "dl") {
+        h += '<div id="cmd-dl"></div>';
       } else {
         if (!state.chg) h += '<p class="muted">טוען…</p>';
         else h += '<section class="hqday"><h3>שינויים במערכת של הצוות להיום</h3>' + (state.chg.length ? state.chg.map(function (x) {
@@ -1980,6 +2313,7 @@ function startApp(DATA, TEAM) {
       var wn = box.querySelector(".wknav"); if (wn) wn.onclick = function (e) { var b = e.target.closest("button[data-wk]"); if (b) { state.wk = +b.getAttribute("data-wk"); draw(); } };
       var rp = document.getElementById("duty-report"); if (rp) rp.onclick = function (e) { var b = e.target.closest("button[data-rm]"); if (b) { state.rm = b.getAttribute("data-rm"); draw(); } };
       document.getElementById("cmd-out").onclick = function () { set("cmd", null); location.reload(); };
+      if (state.tab === "dl" && window.Duchlan) window.Duchlan(document.getElementById("cmd-dl"), { api: api, auth: { code: code || "", team: team.name } }).load();
       cmdPush(api, team, code);
     }
     dutyLoad(api, today, json, function (x) { state.duty = x; draw(); }).catch(draw);
@@ -2103,6 +2437,7 @@ function startApp(DATA, TEAM) {
         document.querySelector("#picker header p").textContent = "בחרו מדריך כדי לראות את המערכת שלו ואת התזכורות שלו.";
         var bar = document.getElementById("hq-bar"); bar.hidden = false;
         document.getElementById("hq-duty").onclick = function () { hqBoard(d.api || "", hq); };
+        document.getElementById("hq-dl").onclick = function () { hqDl(d.api || "", hq); };
         document.getElementById("hq-exit").onclick = hqExit;
       } else {
         var hb = document.getElementById("hq-go"); hb.hidden = false; hb.onclick = function () { hqLogin(d.api || ""); };

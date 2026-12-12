@@ -37,6 +37,7 @@ function handle(req) {
   if (a === 'push_feed' || a === 'push_drop') return pushFeed(req);
   if (a === 'duty_get') return dutyGet(req);
   if (a === 'duty_set' || a === 'duty_clear') return dutySet(req);
+  if (String(a || '').indexOf('dl_') === 0) return duchlan(req);
   var name = clean(req.name);
   var staff = staffList();
   var me = staff.filter(function (p) { return p.name === name; })[0];
@@ -139,7 +140,7 @@ function pushFeed(req) {
   var off = ensureSheet('העדפות', ['שם', 'התראה לפני שיעור', 'עודכן']).getDataRange().getValues().slice(1)
     .filter(function (r) { return String(r[1]) === 'לא'; }).map(function (r) { return String(r[0]); });
   return { ok: true, subs: rows.map(function (r) { return { name: r[0], sub: JSON.parse(r[2]) }; }),
-           reminders: reminders(sheet('תזכורות'), function () { return true; }), lesson_off: off };
+           reminders: reminders(sheet('תזכורות'), function () { return true; }), lesson_off: off, duchlan: dlPushFeed_() };
 }
 
 /** Administration staff: the code only opens every page; personal reminders stay private. */
@@ -334,6 +335,228 @@ function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(
 
 function out(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ---- דוחלן (sleeping-location report)
+//
+// Everyone marks where they sleep each day; team leads and commanders edit their team; the
+// administration sees every team. Home cities and the private detail of "לא נמצא בבסיס" live only
+// here, in the private spreadsheet, and go only to the person, their team lead, the commander and
+// the administration. Nothing of this is written to the public site.
+//
+// Who is who: a staff member or team lead by the phone linked to them (name + token, "ראש צוות: כן"
+// makes a lead); a commander by the commanders' code and the team; the administration by its code.
+
+var DL_STATUS = ['בבסיס', 'בבית', 'לא נמצא בבסיס', 'אחר'];
+var DL_DUTY = ['צוות תורן', 'מ.כונן', 'ק.תורן', 'שמירות'];
+var DL_HEAD = ['תאריך', 'שם', 'צוות', 'מצב', 'פירוט', 'תורנות', 'עודכן על ידי', 'מתי'];
+var DL_REQ_HEAD = ['מזהה', 'שם', 'צוות', 'תאריך', 'מצב', 'פירוט', 'סטטוס', 'החליט/ה', 'נשלח', 'הוחלט', 'נראה'];
+var DL_CITY_HEAD = ['שם', 'צוות', 'עיר', 'עודכן על ידי', 'מתי'];
+var DL_CLOSE_HEAD = ['שישי', 'שם', 'צוות', 'נקבע על ידי', 'מתי'];
+var DL_SETUP_HEAD = ['צוות', 'ערים מולאו', 'מתי'];
+
+function dlWho_(req, staff) {
+  var code = String(req.code || '').trim();
+  var adminCode = String(setting('קוד אנשי מנהלה') || ''), cmdCode = String(setting('קוד מפקדים') || '');
+  if (code) {
+    if (adminCode && code === adminCode) return { role: 'admin', by: 'אנשי מנהלה' };
+    if (cmdCode && code === cmdCode) {
+      var team = clean(req.team);
+      if (!team || !staff.some(function (p) { return p.team === team; })) return { error: 'unknown team' };
+      return { role: 'cmd', team: team, by: 'מפקד ' + team };
+    }
+    Utilities.sleep(800);
+    return { error: 'wrong code' };
+  }
+  var name = clean(req.name), me = staff.filter(function (p) { return p.name === name; })[0];
+  if (!me) return { error: 'unknown name' };
+  var linked = ensureSheet('מכשירים', ['שם', 'מפתח מכשיר', 'קושר']).getDataRange().getValues().slice(1)
+    .some(function (r) { return String(r[0]) === name && req.token && String(r[1]) === String(req.token); });
+  if (!linked) { Utilities.sleep(800); return { error: 'not this phone' }; }
+  return { role: me.lead ? 'lead' : 'mem', team: me.team, name: name, by: name };
+}
+
+// May this person (who) edit that staff member's day without approval?
+function dlCanEdit_(who, person) {
+  if (who.role === 'admin') return true;
+  if (who.role === 'cmd' || who.role === 'lead') return person.team === who.team;
+  return false;
+}
+
+function dlDate_(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? String(s) : ''; }
+function dlAddDays_(iso, n) {
+  var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
+  return Utilities.formatDate(d, 'UTC', 'yyyy-MM-dd');
+}
+function dlFriday_(iso) {  // the Friday of that date's week (Sunday to Saturday)
+  var dow = new Date(iso + 'T12:00:00Z').getUTCDay();
+  return dlAddDays_(iso, 5 - dow);
+}
+
+function dlRows_(tab) { return tab.getDataRange().getDisplayValues().slice(1); }
+
+function dlUpsert_(tab, date, name, team, s, w, duty, by) {
+  var rows = tab.getDataRange().getDisplayValues();
+  var row = [["'" + date, name, team, s, w, duty, by, new Date()]];
+  for (var i = rows.length - 1; i >= 1; i--) {
+    if (rows[i][0] === date && rows[i][1] === name) { tab.getRange(i + 1, 1, 1, 8).setValues(row); return; }
+  }
+  tab.appendRow(row[0]);
+}
+
+function dlCities_() {
+  var out = {};
+  dlRows_(ensureSheet('ערי מגורים', DL_CITY_HEAD)).forEach(function (r) { if (r[0]) out[r[0]] = r[2]; });
+  return out;
+}
+
+function dlSetup_() {
+  var out = {};
+  dlRows_(ensureSheet('דוחלן צוותים', DL_SETUP_HEAD)).forEach(function (r) { if (r[0] && r[1] === 'כן') out[r[0]] = true; });
+  return out;
+}
+
+function duchlan(req) {
+  var staff = staffList(), who = dlWho_(req, staff);
+  if (who.error) return { ok: false, error: who.error };
+  var a = req.action, by = who.by;
+  var person = function (n) { return staff.filter(function (p) { return p.name === n; })[0]; };
+  var tab = ensureSheet('דוחלן', DL_HEAD), rq = ensureSheet('דוחלן בקשות', DL_REQ_HEAD);
+
+  if (a === 'dl_get') {
+    var from = dlDate_(req.from); if (!from) return { ok: false, error: 'bad date' };
+    var to = dlAddDays_(from, 6), setup = dlSetup_(), cities = dlCities_();
+    var mine = who.role === 'mem' || who.role === 'lead';
+    var teamFilter = who.role === 'admin' ? (clean(req.team) || '') : who.team;
+    var people = staff.filter(function (p) { return p.team && (!teamFilter || p.team === teamFilter); });
+    var full = who.role !== 'mem';  // leads, commanders and the administration see the team and its private details
+    if (!full) people = people.filter(function (p) { return p.name === who.name; });
+    var names = {}; people.forEach(function (p) { names[p.name] = true; });
+    var res = { ok: true, role: who.role, team: who.team || '', setup: setup, from: from,
+      teams: who.role === 'admin' ? staff.map(function (p) { return p.team; }).filter(function (t, i, l) { return t && l.indexOf(t) === i; }) : [],
+      people: people.map(function (p) { return { name: p.name, team: p.team, lead: p.lead, city: cities[p.name] || '' }; }),
+      rows: {}, closers: {}, pending: [], decided: [] };
+    if (who.role === 'mem' && !setup[who.team]) { res.locked = true; return res; }
+    dlRows_(tab).forEach(function (r) {
+      if (r[0] < from || r[0] > to || !names[r[1]]) return;
+      (res.rows[r[0]] = res.rows[r[0]] || {})[r[1]] = { s: r[3], w: r[4], duty: r[5], by: r[6] };
+    });
+    var fri = dlFriday_(from);
+    dlRows_(ensureSheet('סוגרי שבת', DL_CLOSE_HEAD)).forEach(function (r) {
+      if (r[0] === fri && (names[r[1]] || full)) (res.closers[fri] = res.closers[fri] || []).push(r[1]);
+    });
+    dlRows_(rq).forEach(function (r) {
+      var q = { id: r[0], name: r[1], team: r[2], date: r[3], s: r[4], w: r[5], status: r[6], by: r[7] };
+      if (r[6] === 'ממתין' && full && names[r[1]]) res.pending.push(q);
+      if (mine && r[1] === who.name && r[6] !== 'ממתין' && r[10] !== 'כן') res.decided.push(q);
+      if (mine && r[1] === who.name && r[6] === 'ממתין' && r[3] >= from && r[3] <= to) (res.mine_pending = res.mine_pending || []).push(q);
+    });
+    return res;
+  }
+
+  if (a === 'dl_set') {
+    var p = person(clean(req.person)), date = dlDate_(req.date), s = clean(req.s), w = clean(req.w).slice(0, 40);
+    var duty = DL_DUTY.indexOf(clean(req.duty)) >= 0 ? clean(req.duty) : '';
+    if (!p || !date || DL_STATUS.indexOf(s) < 0) return { ok: false, error: 'bad mark' };
+    var own = who.name && who.name === p.name, edit = dlCanEdit_(who, p);
+    if (!own && !edit) return { ok: false, error: 'not your team' };
+    if (who.role === 'mem' && !dlSetup_()[p.team]) return { ok: false, error: 'locked' };
+    var cur = dlRows_(tab).filter(function (r) { return r[0] === date && r[1] === p.name; })[0];
+    var rrows = rq.getDataRange().getDisplayValues(), now = new Date(), result = 'saved';
+    if (edit || !cur || (cur[3] === s && cur[4] === w)) {
+      dlUpsert_(tab, date, p.name, p.team, s, w, duty, by);
+      // a request still waiting for this day is settled by the edit; the person sees it next time
+      for (var i = 1; i < rrows.length; i++) {
+        if (rrows[i][1] === p.name && rrows[i][3] === date && rrows[i][6] === 'ממתין') {
+          rq.getRange(i + 1, 7, 1, 5).setValues([[own ? 'בוטל' : 'עודכן', own ? '' : by, rrows[i][8], now, own ? 'כן' : '']]);
+        }
+      }
+    } else {
+      // a change to a day already marked waits for the team lead or the commander
+      for (var j = rrows.length - 1; j >= 1; j--) {
+        if (rrows[j][1] === p.name && rrows[j][3] === date && rrows[j][6] === 'ממתין') rq.deleteRow(j + 1);
+      }
+      rq.appendRow([Utilities.getUuid().slice(0, 12), p.name, p.team, "'" + date, s, w, 'ממתין', '', now, '', '']);
+      if (duty !== cur[5]) dlUpsert_(tab, date, p.name, p.team, cur[3], cur[4], duty, by);
+      result = 'pending';
+    }
+    if (duty === 'מ.כונן') dlMakeCloser_(p, date, by);
+    return { ok: true, result: result };
+  }
+
+  if (a === 'dl_decide') {
+    if (who.role === 'mem') return { ok: false, error: 'not allowed' };
+    var rows = rq.getDataRange().getDisplayValues();
+    for (var k = 1; k < rows.length; k++) {
+      if (rows[k][0] !== String(req.id || '') || rows[k][6] !== 'ממתין') continue;
+      var pp = person(rows[k][1]);
+      if (!pp || !dlCanEdit_(who, pp)) return { ok: false, error: 'not your team' };
+      if (req.approve) {
+        var old = dlRows_(tab).filter(function (r) { return r[0] === rows[k][3] && r[1] === pp.name; })[0];
+        dlUpsert_(tab, rows[k][3], pp.name, pp.team, rows[k][4], rows[k][5], old ? old[5] : '', by);
+      }
+      rq.getRange(k + 1, 7, 1, 4).setValues([[req.approve ? 'אושר' : 'נדחה', by, rows[k][8], new Date()]]);
+      return { ok: true };
+    }
+    return { ok: false, error: 'no such request' };
+  }
+
+  if (a === 'dl_seen') {  // the person saw the popup about their decided requests
+    if (!who.name) return { ok: false, error: 'not allowed' };
+    var ids = (req.ids || []).map(String), rr = rq.getDataRange().getDisplayValues();
+    for (var m = 1; m < rr.length; m++) if (rr[m][1] === who.name && ids.indexOf(rr[m][0]) >= 0) rq.getRange(m + 1, 11).setValue('כן');
+    return { ok: true };
+  }
+
+  if (a === 'dl_cities') {  // a team lead or commander fills the home cities; that opens the team's דוחלן
+    if (who.role === 'mem') return { ok: false, error: 'not allowed' };
+    var team = who.role === 'admin' ? clean(req.team) : who.team, list = req.cities || {};
+    var ct = ensureSheet('ערי מגורים', DL_CITY_HEAD), crow = ct.getDataRange().getDisplayValues();
+    staff.filter(function (x) { return x.team === team && list.hasOwnProperty(x.name); }).forEach(function (x) {
+      var city = clean(list[x.name]).slice(0, 30), row = [x.name, x.team, city, by, new Date()], at = -1;
+      for (var n = 1; n < crow.length; n++) if (crow[n][0] === x.name) at = n + 1;
+      if (at > 0) ct.getRange(at, 1, 1, 5).setValues([row]); else ct.appendRow(row);
+    });
+    if (req.done) {
+      var st = ensureSheet('דוחלן צוותים', DL_SETUP_HEAD), sr = findRow(st, 1, team);
+      if (sr > 0) st.getRange(sr, 1, 1, 3).setValues([[team, 'כן', new Date()]]); else st.appendRow([team, 'כן', new Date()]);
+    }
+    return { ok: true };
+  }
+
+  if (a === 'dl_closer') {  // Shabbat closers, set by the team lead, the commander or the administration
+    var pc = person(clean(req.person)), fri = dlFriday_(dlDate_(req.date) || '2000-01-07');
+    if (!pc || !dlDate_(req.date) || !dlCanEdit_(who, pc)) return { ok: false, error: 'not your team' };
+    if (req.on) dlMakeCloser_(pc, fri, by);
+    else {
+      var cl = ensureSheet('סוגרי שבת', DL_CLOSE_HEAD), cr = cl.getDataRange().getDisplayValues();
+      for (var c = cr.length - 1; c >= 1; c--) if (cr[c][0] === fri && cr[c][1] === pc.name) cl.deleteRow(c + 1);
+    }
+    return { ok: true };
+  }
+  return { ok: false, error: 'unknown action' };
+}
+
+// A Shabbat closer (or מ.כונן, who closes Shabbat too) sleeps on base on Friday and Saturday.
+function dlMakeCloser_(p, date, by) {
+  var fri = dlFriday_(date), sat = dlAddDays_(fri, 1);
+  var cl = ensureSheet('סוגרי שבת', DL_CLOSE_HEAD);
+  if (!dlRows_(cl).some(function (r) { return r[0] === fri && r[1] === p.name; })) cl.appendRow(["'" + fri, p.name, p.team, by, new Date()]);
+  var tab = ensureSheet('דוחלן', DL_HEAD), rows = dlRows_(tab);
+  [fri, sat].forEach(function (d) {
+    var cur = rows.filter(function (r) { return r[0] === d && r[1] === p.name; })[0];
+    dlUpsert_(tab, d, p.name, p.team, 'בבסיס', '', cur ? cur[5] : '', by);
+  });
+}
+
+/** For the notifications run: decided requests the person hasn't seen, and how many wait for each team. */
+function dlPushFeed_() {
+  var out = { decided: [], waiting: {} };
+  dlRows_(ensureSheet('דוחלן בקשות', DL_REQ_HEAD)).forEach(function (r) {
+    if (r[6] === 'ממתין') out.waiting[r[2]] = (out.waiting[r[2]] || 0) + 1;
+    else if ((r[6] === 'אושר' || r[6] === 'נדחה' || r[6] === 'עודכן') && r[10] !== 'כן') out.decided.push({ id: r[0], name: r[1], date: r[3], status: r[6] });
+  });
+  return out;
 }
 
 /** Run once from the editor (▶ setup) to create the private spreadsheet and approve access. */
