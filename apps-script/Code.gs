@@ -432,9 +432,11 @@ function duchlan(req) {
     var full = who.role !== 'mem';  // leads, commanders and the administration see the team and its private details
     if (!full) people = people.filter(function (p) { return p.name === who.name; });
     var names = {}; people.forEach(function (p) { names[p.name] = true; });
+    var linked = {};  // who has a phone linked to the system: only they can mark their own days
+    if (full) ensureSheet('מכשירים', ['שם', 'מפתח מכשיר', 'קושר']).getDataRange().getValues().slice(1).forEach(function (r) { linked[String(r[0])] = true; });
     var res = { ok: true, role: who.role, team: who.team || '', setup: setup, from: from,
       teams: who.role === 'admin' ? staff.map(function (p) { return p.team; }).filter(function (t, i, l) { return t && l.indexOf(t) === i; }) : [],
-      people: people.map(function (p) { return { name: p.name, team: p.team, lead: p.lead, city: cities[p.name] || '' }; }),
+      people: people.map(function (p) { return { name: p.name, team: p.team, lead: p.lead, city: cities[p.name] || '', linked: !!linked[p.name] }; }),
       rows: {}, closers: {}, pending: [], decided: [] };
     if (who.role === 'mem' && !setup[who.team]) { res.locked = true; return res; }
     dlRows_(tab).forEach(function (r) {
