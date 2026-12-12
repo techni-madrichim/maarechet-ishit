@@ -140,7 +140,7 @@ function pushFeed(req) {
   var off = ensureSheet('העדפות', ['שם', 'התראה לפני שיעור', 'עודכן']).getDataRange().getValues().slice(1)
     .filter(function (r) { return String(r[1]) === 'לא'; }).map(function (r) { return String(r[0]); });
   return { ok: true, subs: rows.map(function (r) { return { name: r[0], sub: JSON.parse(r[2]) }; }),
-           reminders: reminders(sheet('תזכורות'), function () { return true; }), lesson_off: off, duchlan: dlPushFeed_() };
+           reminders: reminders(sheet('תזכורות'), function () { return true; }), lesson_off: off, duchlan: dlFeedSafe_() };
 }
 
 /** Administration staff: the code only opens every page; personal reminders stay private. */
@@ -550,6 +550,9 @@ function dlMakeCloser_(p, date, by) {
     dlUpsert_(tab, d, p.name, p.team, 'בבסיס', '', cur ? cur[5] : '', by);
   });
 }
+
+// the notifications run must keep working even if the דוחלן part fails
+function dlFeedSafe_() { try { return dlPushFeed_(); } catch (err) { return {}; } }
 
 /** For the notifications run: decided requests the person hasn't seen, and how many wait for each team. */
 function dlPushFeed_() {
