@@ -355,6 +355,26 @@ var DL_CITY_HEAD = ['שם', 'צוות', 'עיר', 'עודכן על ידי', 'מ�
 var DL_CLOSE_HEAD = ['שישי', 'שם', 'צוות', 'נקבע על ידי', 'מתי'];
 var DL_SETUP_HEAD = ['צוות', 'ערים מולאו', 'מתי'];
 
+// The דוחלן's people: the staff list, plus each team's commander (the "מפקד" column of the צוותים tab),
+// so the commander is in the team's table and report. A commander who is on the staff list with no team
+// is put in the team they command; one who already belongs to another team stays there.
+function dlStaff_() {
+  var staff = staffList();
+  var tab = SpreadsheetApp.openById(SHEET_ID).getSheetByName('צוותים');
+  if (!tab) return staff;
+  var rows = tab.getDataRange().getValues(), head = rows.shift();
+  var n = head.indexOf('שם הצוות'), c = head.indexOf('מפקד');
+  if (n < 0 || c < 0) return staff;
+  rows.forEach(function (r) {
+    var team = clean(r[n]), name = clean(r[c]);
+    if (!team || !name || !staff.some(function (p) { return p.team === team; })) return;
+    var have = staff.filter(function (p) { return p.name === name; })[0];
+    if (have) { if (!have.team) { have.team = team; have.cmd = true; } return; }
+    staff.push({ name: name, team: team, lead: false, cmd: true });
+  });
+  return staff;
+}
+
 function dlWho_(req, staff) {
   var code = String(req.code || '').trim();
   var adminCode = String(setting('קוד אנשי מנהלה') || ''), cmdCode = String(setting('קוד מפקדים') || '');
@@ -373,7 +393,7 @@ function dlWho_(req, staff) {
   var linked = ensureSheet('מכשירים', ['שם', 'מפתח מכשיר', 'קושר']).getDataRange().getValues().slice(1)
     .some(function (r) { return String(r[0]) === name && req.token && String(r[1]) === String(req.token); });
   if (!linked) { Utilities.sleep(800); return { error: 'not this phone' }; }
-  return { role: me.lead ? 'lead' : 'mem', team: me.team, name: name, by: name };
+  return { role: me.cmd ? 'cmd' : me.lead ? 'lead' : 'mem', team: me.team, name: name, by: name };
 }
 
 // May this person (who) edit that staff member's day without approval?
@@ -417,7 +437,7 @@ function dlSetup_() {
 }
 
 function duchlan(req) {
-  var staff = staffList(), who = dlWho_(req, staff);
+  var staff = dlStaff_(), who = dlWho_(req, staff);
   if (who.error) return { ok: false, error: who.error };
   var a = req.action, by = who.by;
   var person = function (n) { return staff.filter(function (p) { return p.name === n; })[0]; };
@@ -426,7 +446,7 @@ function duchlan(req) {
   if (a === 'dl_get') {
     var from = dlDate_(req.from); if (!from) return { ok: false, error: 'bad date' };
     var to = dlAddDays_(from, 6), setup = dlSetup_(), cities = dlCities_();
-    var mine = who.role === 'mem' || who.role === 'lead';
+    var mine = !!who.name;  // anyone signed in by their own phone: their own requests
     var teamFilter = who.role === 'admin' ? (clean(req.team) || '') : who.team;
     var people = staff.filter(function (p) { return p.team && (!teamFilter || p.team === teamFilter); });
     var full = who.role !== 'mem';  // leads, commanders and the administration see the team and its private details
@@ -436,7 +456,7 @@ function duchlan(req) {
     if (full) ensureSheet('מכשירים', ['שם', 'מפתח מכשיר', 'קושר']).getDataRange().getValues().slice(1).forEach(function (r) { linked[String(r[0])] = true; });
     var res = { ok: true, role: who.role, team: who.team || '', setup: setup, from: from,
       teams: who.role === 'admin' ? staff.map(function (p) { return p.team; }).filter(function (t, i, l) { return t && l.indexOf(t) === i; }) : [],
-      people: people.map(function (p) { return { name: p.name, team: p.team, lead: p.lead, city: cities[p.name] || '', linked: !!linked[p.name] }; }),
+      people: people.map(function (p) { return { name: p.name, team: p.team, lead: p.lead, cmd: !!p.cmd, city: cities[p.name] || '', linked: !!linked[p.name] }; }),
       rows: {}, closers: {}, pending: [], decided: [] };
     if (who.role === 'mem' && !setup[who.team]) { res.locked = true; return res; }
     dlRows_(tab).forEach(function (r) {
