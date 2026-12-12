@@ -568,9 +568,11 @@ body { margin: 0; }
     // ---- the report, in the team's usual format
     function report(people, keys) {
       var L = [];
-      if (keys.length > 1) L.push("דו״ח לנים שבועי – " + dmy(keys[0]) + "–" + dmy(keys[keys.length - 1]) + "/" + keys[0].slice(0, 4), "");
+      // A bold line is wrapped in *…* for WhatsApp (asterisks right against the text, so it shows bold in Hebrew too)
+      function B(t) { return "*" + t + "*"; }
+      if (keys.length > 1) L.push(B("דו״ח לנים שבועי – " + dmy(keys[0]) + "–" + dmy(keys[keys.length - 1]) + "/" + keys[0].slice(0, 4)), "");
       keys.forEach(function (k) {
-        L.push("יום " + DN[dow(k)] + " – " + dmy(k));
+        L.push(B("יום " + DN[dow(k)] + " – " + dmy(k)));
         var g = { b: [], h: [], o: [], n: [] };
         people.forEach(function (p) {
           var v = rowOf(p.name, k), tags = [];
@@ -583,7 +585,7 @@ body { margin: 0; }
           else if (v.s === "אחר") g.o.push(fl(p.name) + (v.w ? " – " + v.w : "") + t);
           else g.h.push(fl(p.name) + t);  // "לא נמצא בבסיס": in the report as home, the detail stays private
         });
-        [["b", "בבסיס-"], ["h", "בבית-"], ["o", "אחר-"], ["n", "לא סימנו עדיין-"]].forEach(function (x) { if (g[x[0]].length) { L.push("", x[1]); L.push.apply(L, g[x[0]]); } });  // an empty line before each group, for WhatsApp
+        [["b", "בבסיס-"], ["h", "בבית-"], ["o", "אחר-"], ["n", "לא סימנו עדיין-"]].forEach(function (x) { if (g[x[0]].length) { L.push("", B(x[1])); L.push.apply(L, g[x[0]]); } });  // an empty line before each group, for WhatsApp
         L.push("");
       });
       return L.join("\n").trim();
@@ -592,7 +594,7 @@ body { margin: 0; }
       var keys = S.rm === "week" ? days() : [S.md];
       return '<div class="card"><div class="row" style="justify-content:space-between"><h3>' + esc(title) + '</h3><div class="wk">' +
         '<button type="button" data-rm="day" aria-pressed="' + (S.rm === "day") + '">יום</button> <button type="button" data-rm="week" aria-pressed="' + (S.rm === "week") + '">שבוע</button></div></div>' +
-        '<pre id="dl-rep">' + esc(report(people, keys)) + '</pre><div class="row"><button type="button" class="btn pri" data-act="copy">העתקה</button>' +
+        '<pre id="dl-rep" data-wa="' + esc(report(people, keys)) + '">' + report(people, keys).split("\n").map(function (l) { return /^\*.+\*$/.test(l) ? "<b>" + esc(l.slice(1, -1)) + "</b>" : esc(l); }).join("\n") + '</pre><div class="row"><button type="button" class="btn pri" data-act="copy">העתקה</button>' +
         '<span class="hint">לוואטסאפ או למייל, בפורמט הרגיל של הדו״ח.</span></div></div>';
     }
 
@@ -820,7 +822,7 @@ body { margin: 0; }
       } else if (b.getAttribute("data-act") === "cities") popCities(false);
       else if (b.getAttribute("data-act") === "newcities") popCities(false, true);
       else if (b.getAttribute("data-act") === "copy") {
-        var t = document.getElementById("dl-rep").textContent;
+        var t = document.getElementById("dl-rep").getAttribute("data-wa");
         (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("הועתק"); }, function () { toast("סמנו את הטקסט והעתיקו"); });
       }
     });
