@@ -492,6 +492,18 @@ body { margin: 0; }
 .dl td button.who { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .dl pre { white-space: pre-wrap; font-family: var(--font-body); font-size: .85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 0; max-height: 420px; overflow: auto; }
 .dl .hint { font-size: .78rem; color: var(--muted); margin: 0; }
+.dl .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.dl .fig { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 2px; }
+.dl .fig b { font-size: 2rem; line-height: 1.1; }
+.dl .fig span { color: var(--muted); font-size: .9rem; display: flex; align-items: center; gap: 6px; }
+.dl .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.dl .bar { display: flex; height: 30px; border-radius: 7px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+.dl .bar span { display: flex; align-items: center; justify-content: center; color: #0f141a; font-size: .82rem; font-weight: 700; overflow: hidden; min-width: 0; }
+.dl .c-b { background: #4a7fc7; } .dl .c-h { background: #f0a25a; } .dl .c-o { background: #a3acb9; } .dl .c-l { background: #b39dfa; }
+.dl .c-n { background: transparent; color: var(--muted) !important; }
+.dl .tb { display: grid; grid-template-columns: minmax(0, 110px) minmax(0, 1fr); gap: 10px; align-items: center; font-size: .9rem; }
+.dl .pls { display: flex; flex-wrap: wrap; gap: 6px; }
+.dl .pl { display: inline-flex; align-items: center; gap: 5px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: .9rem; }
 .dlm { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; z-index: 50; padding: 14px; }
 .dlm > div { background: var(--surface); color: var(--ink); border-radius: 14px; padding: 16px; width: min(460px, 100%); max-height: 88vh; overflow: auto; display: grid; gap: 10px; }
 .dlm h3 { margin: 0; }
@@ -673,11 +685,37 @@ body { margin: 0; }
           return l.length ? l.map(function (p) { return "<div>" + esc(fl(p.name)) + " · " + esc(dutyLabel(rowOf(p.name, S.md).duty)) + "</div>"; }).join("") : '<p class="muted" style="margin:0">אין תורנויות מסומנות ביום הזה.</p>';
         })() + '<p class="hint">כל אחד מסמן את התורנות שלו בסימון היום. ראש הצוות יכול לשנות מהטבלה בלשונית "הצוות שלי".</p></div>';
     }
+    // The administration's picture of one day, as in the demo: counts, the unit in one bar, a bar per team,
+    // and where people sleep at home (counts by city; the page is behind the administration code).
+    var DASH = [["בבסיס", "b"], ["בבית", "h"], ["אחר", "o"], ["לא נמצא בבסיס", "l"], [null, "n"]];
+    function dash(ppl, byTeam) {
+      var d = S.md, st = function (p) { var v = rowOf(p.name, d); return v ? v.s : null; };
+      var cnt = function (ps, s) { return ps.filter(function (p) { return st(p) === s; }).length; };
+      var bar = function (ps) {
+        var n = ps.length || 1;
+        return '<div class="bar">' + DASH.map(function (x) {
+          var c = cnt(ps, x[0]);
+          return c ? '<span class="c-' + x[1] + '" style="width:' + (c / n * 100) + '%" title="' + (x[0] || "לא סימנו") + ": " + c + '">' + c + "</span>" : "";
+        }).join("") + "</div>";
+      };
+      var figs = DASH.filter(function (x) { return x[0] || cnt(ppl, null); }).map(function (x) {
+        return '<div class="fig"><b>' + cnt(ppl, x[0]) + '</b><span><i class="sw c-' + x[1] + '"' + (x[0] ? "" : ' style="border:1px solid var(--line)"') + "></i>" + (x[0] || "לא סימנו עדיין") + "</span></div>";
+      }).join("");
+      var teams = []; ppl.forEach(function (p) { if (teams.indexOf(p.team) < 0) teams.push(p.team); });
+      var homes = {}; ppl.forEach(function (p) { var v = rowOf(p.name, d); if (v && v.s === "בבית") { var c = v.w || p.city || "לא צוין"; homes[c] = (homes[c] || 0) + 1; } });
+      var duty = ppl.filter(function (p) { var v = rowOf(p.name, d); return v && v.duty; }).map(function (p) { return '<span class="pl"><b>' + esc(dutyLabel(rowOf(p.name, d).duty)) + "</b> " + esc(fl(p.name)) + "</span>"; })
+        .concat(ppl.filter(function (p) { return closer(p.name, d); }).map(function (p) { return '<span class="pl"><b>סוגר שבת</b> ' + esc(fl(p.name)) + "</span>"; }));
+      return '<div class="figs">' + figs + "</div>" +
+        "<h3>" + (byTeam ? "כל היחידה" : esc(S.at)) + " (" + ppl.length + ")</h3>" + bar(ppl) +
+        (byTeam && teams.length > 1 ? "<h3>לפי צוותים</h3>" + teams.map(function (t) { return '<div class="tb"><span>' + esc(t) + "</span>" + bar(ppl.filter(function (p) { return p.team === t; })) + "</div>"; }).join("") : "") +
+        "<h3>ישנים בבית, לפי מקום</h3><div class=\"pls\">" + (Object.keys(homes).sort(function (a, b) { return homes[b] - homes[a]; }).map(function (c) { return '<span class="pl">' + esc(c) + " <b>" + homes[c] + "</b></span>"; }).join("") || '<span class="muted">אף אחד</span>') + "</div>" +
+        "<h3>תורנויות" + (dow(d) >= 5 ? " וסוגרי שבת" : "") + '</h3><div class="pls">' + (duty.join("") || '<span class="muted">אין שיבוצים</span>') + "</div>";
+    }
     function vAdm() {
-      var ppl = S.data.people || [], marked = ppl.filter(function (p) { return rowOf(p.name, S.md); }).length;
+      var ppl = S.data.people || [];
       return '<div class="row wk"><button type="button" data-am="team" aria-pressed="' + (S.am === "team") + '">לפי צוותים</button><button type="button" data-am="unit" aria-pressed="' + (S.am === "unit") + '">כל היחידה</button>' +
         (S.am === "team" ? ' <select id="dl-team">' + S.data.teams.map(function (t) { return "<option" + (t === S.at ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("") + "</select>" : "") + "</div>" +
-        dayChips() + '<div class="card"><div class="row"><b>' + marked + " מתוך " + ppl.length + '</b><span class="muted">סימנו את יום ' + DN[dow(S.md)] + "</span></div></div>" +
+        dayChips() + "<h3>יום " + DN[dow(S.md)] + " " + dmy(S.md) + "</h3>" + dash(ppl, S.am !== "team") +
         (S.am === "team" ? grid(teamPeople()) : "") + reportBox(ppl, "דו״ח לנים · " + (S.am === "team" ? S.at : "כל היחידה"));
     }
     function draw() {
