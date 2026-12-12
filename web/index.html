@@ -502,6 +502,12 @@ body { margin: 0; }
 .dlm .acts { display: flex; gap: 8px; justify-content: flex-start; }
 .dlm .wrow { display: grid; grid-template-columns: 5.2em 1fr; gap: 6px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .dlm .wrow select, .dlm .wrow input { font-size: .82rem; padding: 4px 6px; }
+.dlm .two { display: flex; gap: 6px; align-items: stretch; }
+.dlm .two button { flex: 1; font: inherit; font-size: .95rem; font-weight: 700; padding: 10px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.dlm .two button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.dlm .two select { flex: 0 0 6.6em; font-size: .78rem; padding: 4px; }
+.dlm .two select.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.dlm .wcol { display: grid; gap: 5px; }
 </style>
 <script>
 /* דוחלן: where everyone sleeps each day. Data lives only in the unit's private spreadsheet (the engine);
@@ -520,11 +526,13 @@ body { margin: 0; }
   function dmy(iso) { var p = iso.split("-"); return p[2] + "/" + p[1]; }
   function today() { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date()); }
   function sunday(iso) { return add(iso, -dow(iso)); }
+  // The week people fill: from Saturday on it is already the coming week (Sunday to Saturday).
+  function curWeek() { var t = today(); return dow(t) === 6 ? add(t, 1) : sunday(t); }
   function dutyLabel(d) { return d === "מ.כונן" ? "מ.כונן, צוות תורן" : d; }
 
   // ctx: { api, auth: {name, token} | {code, team?}, mode: "me" | "cmd" | "admin", onBadge(n) }
   window.Duchlan = function (box, ctx) {
-    var S = { from: sunday(today()), md: today(), sub: null, am: "unit", at: "", rm: "day", data: null, busy: false };
+    var S = { from: curWeek(), md: today(), sub: null, am: "unit", at: "", rm: "day", data: null, busy: false };
     function call(o) {
       var body = {}; for (var k in ctx.auth) body[k] = ctx.auth[k]; for (var j in o) body[j] = o[j];
       return fetch(ctx.api, { method: "POST", body: JSON.stringify(body) }).then(function (r) { return r.json(); });
@@ -589,8 +597,8 @@ body { margin: 0; }
 
     // ---- screens
     function weekNav() {
-      var t = sunday(today());
-      return '<div class="row wk"><button type="button" data-wk="' + t + '" aria-pressed="' + (S.from === t) + '">השבוע</button><button type="button" data-wk="' + add(t, 7) + '" aria-pressed="' + (S.from === add(t, 7)) + '">שבוע הבא</button>' +
+      var t = curWeek();
+      return '<div class="row wk"><button type="button" data-wk="' + add(t, -7) + '" aria-pressed="' + (S.from === add(t, -7)) + '">שבוע שעבר</button><button type="button" data-wk="' + t + '" aria-pressed="' + (S.from === t) + '">השבוע</button><button type="button" data-wk="' + add(t, 7) + '" aria-pressed="' + (S.from === add(t, 7)) + '">שבוע הבא</button>' +
         '<span class="muted" style="font-size:.85rem">' + dmy(S.from) + "–" + dmy(add(S.from, 6)) + "</span></div>";
     }
     function dayChips() {
@@ -689,19 +697,36 @@ body { margin: 0; }
       if (s === "לא נמצא בבסיס") return '<label>פירוט (רק ראש הצוות, המפקד והמנהלה רואים)<input id="dl-w" list="dl-away" value="' + esc(w || "") + '"></label><datalist id="dl-away">' + AWAY.map(function (x) { return "<option>" + x; }).join("") + "</datalist>";
       return "";
     }
+    // The quick choice: two big buttons (בבסיס / בבית) and the rarer statuses in a small menu beside them.
+    var MORE = ["לא נמצא בבסיס", "אחר"];
+    function pick(s) {
+      return '<div class="two">' + ["בבסיס", "בבית"].map(function (x) { return '<button type="button" data-s="' + x + '" aria-pressed="' + (x === s) + '">' + x + "</button>"; }).join("") +
+        '<select class="wmore' + (MORE.indexOf(s) >= 0 ? " on" : "") + '" aria-label="אפשרות אחרת"><option value="">עוד…</option>' + MORE.map(function (x) { return "<option" + (x === s ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select></div>";
+    }
+    function wirePick(el, on) {
+      var sel = el.querySelector("select");
+      function set(x) {
+        el.querySelectorAll("button[data-s]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === x)); });
+        if (MORE.indexOf(x) < 0) sel.value = "";
+        sel.classList.toggle("on", MORE.indexOf(x) >= 0);
+        on(x);
+      }
+      el.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-s]"); if (!b) return;
+        set(b.getAttribute("aria-pressed") === "true" ? "" : b.getAttribute("data-s"));  // a second tap clears the day
+      });
+      sel.addEventListener("change", function () { set(sel.value); });
+    }
     function editDay(name, d) {
       var p = P(name), v = rowOf(name, d) || {}, s = v.s || "";
       var own = ctx.auth.name === name, direct = editor() || !rowOf(name, d);
-      var m = modal('<h3>' + esc(fl(name)) + " · יום " + DN[dow(d)] + " " + dmy(d) + '</h3><div class="opts">' + ORDER.map(function (x) {
-        return '<button type="button" data-s="' + x + '" aria-pressed="' + (x === s) + '">' + x + "</button>";
-      }).join("") + '</div><div id="dl-det">' + detailFor(s, p, v.w) + '</div><label>תורנות<select id="dl-du"><option value="">בלי תורנות</option>' + DUTY.map(function (x) {
+      var m = modal('<h3>' + esc(fl(name)) + " · יום " + DN[dow(d)] + " " + dmy(d) + '</h3>' + pick(s) + '<div id="dl-det">' + detailFor(s, p, v.w) + '</div><label>תורנות<select id="dl-du"><option value="">בלי תורנות</option>' + DUTY.map(function (x) {
         return "<option" + (x === v.duty ? " selected" : "") + ">" + x + "</option>";
       }).join("") + '</select></label><p class="hint">מ.כונן נחשב גם צוות תורן, ונכנס אוטומטית לסוגרי השבת.</p>' +
         '<div class="acts"><button type="button" class="btn pri" id="dl-save"' + (s ? "" : " disabled") + ">" + (direct ? "שמירה" : "שליחה לאישור") + '</button><button type="button" class="btn" data-x>ביטול</button></div>');
-      m.querySelector(".opts").addEventListener("click", function (e) {
-        var b = e.target.closest("button[data-s]"); if (!b) return; s = b.getAttribute("data-s");
-        m.querySelectorAll(".opts button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        m.querySelector("#dl-det").innerHTML = detailFor(s, p, s === v.s ? v.w : ""); m.querySelector("#dl-save").disabled = false;
+      wirePick(m.querySelector(".two"), function (x) {
+        s = x;
+        m.querySelector("#dl-det").innerHTML = detailFor(s, p, s === v.s ? v.w : ""); m.querySelector("#dl-save").disabled = !s;
       });
       m.querySelector("#dl-save").onclick = function () {
         var wi = m.querySelector("#dl-w"), w = wi ? wi.value.trim() : "";
@@ -715,15 +740,29 @@ body { margin: 0; }
     }
     function fillWeek(name) {
       var p = P(name);
-      var m = modal("<h3>מילוי השבוע · " + esc(fl(name)) + "</h3>" + days().map(function (d) {
+      var m = modal("<h3>מילוי השבוע · " + esc(fl(name)) + '</h3><p class="hint">' + dmy(S.from) + "–" + dmy(add(S.from, 6)) + ". לוחצים בכל יום בבסיס או בבית. לחיצה נוספת מבטלת.</p>" + days().map(function (d) {
         var v = rowOf(name, d) || {};
-        return '<div class="wrow" data-d="' + d + '"><b>' + DN[dow(d)] + " " + dmy(d) + '</b><div style="display:grid;gap:4px"><select class="ws"><option value="">—</option>' + ORDER.map(function (x) { return "<option" + (x === v.s ? " selected" : "") + ">" + x + "</option>"; }).join("") +
-          '</select><input class="ww" placeholder="פירוט / עיר" value="' + esc(v.w || "") + '"><select class="wd"><option value="">בלי תורנות</option>' + DUTY.map(function (x) { return "<option" + (x === v.duty ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select></div></div>";
-      }).join("") + '<p class="hint">עיר ריקה בבית = ' + esc(p.city || "העיר שראש הצוות מילא") + '. ימים שכבר סומנו ושונו יישלחו לאישור.</p><div class="acts"><button type="button" class="btn pri" id="dl-wsave">שמירה</button><button type="button" class="btn" data-x>ביטול</button></div>');
+        return '<div class="wrow" data-d="' + d + '" data-s="' + esc(v.s || "") + '"><b>' + DN[dow(d)] + "<br>" + dmy(d) + '</b><div class="wcol">' + pick(v.s || "") +
+          '<input class="ww" hidden><select class="wd"><option value="">בלי תורנות</option>' + DUTY.map(function (x) { return "<option" + (x === v.duty ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select></div></div>";
+      }).join("") + (editor() ? "" : '<p class="hint">ימים שכבר סומנו ושונו יישלחו לאישור ראש הצוות.</p>') + '<div class="acts"><button type="button" class="btn pri" id="dl-wsave">שמירה</button><button type="button" class="btn" data-x>ביטול</button></div>');
+      // The detail field shows only where it means something: the city when at home, a detail for "לא נמצא בבסיס" and "אחר".
+      function detail(r, x, keep) {
+        var i = r.querySelector(".ww"), v = rowOf(name, r.getAttribute("data-d")) || {};
+        var w = keep && x === v.s ? (v.w || "") : "";
+        if (x === "בבית") { i.hidden = false; i.placeholder = "עיר"; i.value = w || p.city || ""; i.removeAttribute("list"); }
+        else if (x === "אחר") { i.hidden = false; i.placeholder = "פירוט, למשל טיול שנתי"; i.value = w; i.setAttribute("list", "dl-other"); }
+        else if (x === "לא נמצא בבסיס") { i.hidden = false; i.placeholder = "פירוט (רק ראש הצוות, המפקד והמנהלה רואים)"; i.value = w; i.setAttribute("list", "dl-away"); }
+        else { i.hidden = true; i.value = ""; }
+      }
+      m.firstChild.insertAdjacentHTML("beforeend", '<datalist id="dl-other">' + OTHER.map(function (x) { return "<option>" + x; }).join("") + '</datalist><datalist id="dl-away">' + AWAY.map(function (x) { return "<option>" + x; }).join("") + "</datalist>");
+      m.querySelectorAll(".wrow").forEach(function (r) {
+        detail(r, r.getAttribute("data-s"), true);
+        wirePick(r.querySelector(".two"), function (x) { r.setAttribute("data-s", x); detail(r, x, true); });
+      });
       m.querySelector("#dl-wsave").onclick = function () {
         var jobs = [];
         m.querySelectorAll(".wrow").forEach(function (r) {
-          var d = r.getAttribute("data-d"), s = r.querySelector(".ws").value, w = r.querySelector(".ww").value.trim(), du = r.querySelector(".wd").value, v = rowOf(name, d) || {};
+          var d = r.getAttribute("data-d"), s = r.getAttribute("data-s"), w = r.querySelector(".ww").value.trim(), du = r.querySelector(".wd").value, v = rowOf(name, d) || {};
           if (s === "בבית" && w === p.city) w = "";
           if (!s || (v.s === s && (v.w || "") === w && (v.duty || "") === du)) return;
           jobs.push({ action: "dl_set", person: name, date: d, s: s, w: w, duty: du });
@@ -767,7 +806,7 @@ body { margin: 0; }
     box.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b || !S.data) return;
       if (b.hasAttribute("data-sub")) { S.sub = b.getAttribute("data-sub"); draw(); }
-      else if (b.hasAttribute("data-wk")) { S.from = b.getAttribute("data-wk"); S.md = S.from === sunday(today()) ? today() : S.from; load(); }
+      else if (b.hasAttribute("data-wk")) { S.from = b.getAttribute("data-wk"); S.md = today(); load(); }
       else if (b.hasAttribute("data-md")) { S.md = b.getAttribute("data-md"); draw(); }
       else if (b.hasAttribute("data-rm")) { S.rm = b.getAttribute("data-rm"); draw(); }
       else if (b.hasAttribute("data-am")) { S.am = b.getAttribute("data-am"); load(); }
