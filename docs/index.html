@@ -583,7 +583,7 @@ body { margin: 0; }
           else if (v.s === "אחר") g.o.push(fl(p.name) + (v.w ? " – " + v.w : "") + t);
           else g.h.push(fl(p.name) + t);  // "לא נמצא בבסיס": in the report as home, the detail stays private
         });
-        [["b", "בבסיס-"], ["h", "בבית-"], ["o", "אחר-"], ["n", "לא סימנו עדיין-"]].forEach(function (x) { if (g[x[0]].length) L.push(x[1]); L.push.apply(L, g[x[0]]); });
+        [["b", "בבסיס-"], ["h", "בבית-"], ["o", "אחר-"], ["n", "לא סימנו עדיין-"]].forEach(function (x) { if (g[x[0]].length) { L.push("", x[1]); L.push.apply(L, g[x[0]]); } });  // an empty line before each group, for WhatsApp
         L.push("");
       });
       return L.join("\n").trim();
