@@ -356,21 +356,26 @@ var DL_CLOSE_HEAD = ['שישי', 'שם', 'צוות', 'נקבע על ידי', 'מ
 var DL_SETUP_HEAD = ['צוות', 'ערים מולאו', 'מתי'];
 
 // The דוחלן's people: the staff list, plus each team's commander (the "מפקד" column of the צוותים tab),
-// so the commander is in the team's table and report. A commander who is on the staff list with no team
+// so the commander is in the team's table and report, and anyone listed in that row's "נוספים לדוחלן" column. A commander who is on the staff list with no team
 // is put in the team they command; one who already belongs to another team stays there.
 function dlStaff_() {
   var staff = staffList();
   var tab = SpreadsheetApp.openById(SHEET_ID).getSheetByName('צוותים');
   if (!tab) return staff;
   var rows = tab.getDataRange().getValues(), head = rows.shift();
-  var n = head.indexOf('שם הצוות'), c = head.indexOf('מפקד');
-  if (n < 0 || c < 0) return staff;
-  rows.forEach(function (r) {
-    var team = clean(r[n]), name = clean(r[c]);
-    if (!team || !name || !staff.some(function (p) { return p.team === team; })) return;
+  var n = head.indexOf('שם הצוות'), c = head.indexOf('מפקד'), x = head.indexOf('נוספים לדוחלן');
+  if (n < 0) return staff;
+  var join = function (name, team, cmd) {
     var have = staff.filter(function (p) { return p.name === name; })[0];
-    if (have) { if (!have.team) { have.team = team; have.cmd = true; } return; }
-    staff.push({ name: name, team: team, lead: false, cmd: true });
+    if (have) { if (!have.team) { have.team = team; have.cmd = cmd; } return; }
+    staff.push({ name: name, team: team, lead: false, cmd: cmd });
+  };
+  rows.forEach(function (r) {
+    var team = clean(r[n]);
+    if (!team || !staff.some(function (p) { return p.team === team; })) return;
+    if (c >= 0 && clean(r[c])) join(clean(r[c]), team, true);
+    // "נוספים לדוחלן": names, separated by commas, who are in this team's דוחלן only (not a team member elsewhere)
+    if (x >= 0) String(r[x] || '').split(/[,،\n]+/).map(clean).filter(String).forEach(function (nm) { join(nm, team, false); });
   });
   return staff;
 }
