@@ -354,7 +354,7 @@ body { margin: 0; }
     <p class="muted" style="margin:0">בחרו את השם שלכם. הבחירה נשמרת במכשיר הזה, ואפשר להחליף בכל רגע.</p>
   </header>
   <div id="hq-bar" class="hqbar" hidden><b>🏢 מצב אנשי מנהלה</b><span>גישה למערכות של כולם</span>
-    <div class="btns"><button type="button" id="hq-duty">תורני חצר</button><button type="button" id="hq-dl">דוחלן</button><button type="button" id="hq-exit">יציאה</button></div></div>
+    <div class="btns"><button type="button" id="hq-duty">תורני חצר</button><button type="button" id="hq-exit">יציאה</button></div></div>
     <input id="psearch" type="search" autocomplete="off" placeholder="🔍 חיפוש לפי שם, לדוגמה: רינה">
   <div class="plist" id="plist"></div>
   <div id="hq" hidden></div>
@@ -402,7 +402,6 @@ body { margin: 0; }
     <button role="tab" id="tab-team" aria-selected="false" data-view="team" hidden>זמן לצוות</button>
     <button role="tab" id="tab-cteam" aria-selected="false" data-view="cteam" hidden>מערכת הצוות</button>
     <button role="tab" id="tab-gchg" aria-selected="false" data-view="gchg" hidden>שינויים בשכבה</button>
-    <button role="tab" id="tab-dl" aria-selected="false" data-view="dl" hidden>דוחלן</button>
   </nav>
 
   <section id="view-day" class="lessons-view" style="display:grid; grid-template-columns:minmax(0,1fr); gap:14px">
@@ -1979,7 +1978,7 @@ function startApp(DATA, TEAM) {
 
   // ---- tabs
   function show(view) {
-    ["day", "week", "cls", "duty", "rel", "agenda", "hist", "team", "cteam", "gchg", "dl"].forEach(function (v) {
+    ["day", "week", "cls", "duty", "rel", "agenda", "hist", "team", "cteam", "gchg"].forEach(function (v) {
       document.getElementById("view-" + v).hidden = v !== view;
       document.getElementById("tab-" + v).setAttribute("aria-selected", String(v === view));
     });
@@ -2236,6 +2235,7 @@ function startApp(DATA, TEAM) {
   // ---- דוחלן: where everyone sleeps. Kept only in the unit's private store, never in the site's files.
   var DL = null;
   (function () {
+    return;  // the דוחלן was turned off (Dec 13). The engine keeps its data in the private sheet.
     if (!API || !window.Duchlan || HQ || otherOwner() || (CMD && (CMD.coord || CMD.mgr))) return;
     var auth = CMD ? { code: CMD.code, team: CMD.team } : { name: ME, token: myToken() };
     var tab = document.getElementById("tab-dl"); tab.hidden = false;
@@ -2401,7 +2401,7 @@ function startApp(DATA, TEAM) {
     var BIG = /מילוי מקום|לא מתקיים|נוסף|ביטול|כיתת חינוך/;
     function draw() {
       var h = '<div class="hqbar"><b>🎖️ ' + esc(team.commander) + ' · מפקד ' + esc(team.name) + '</b><span>היום ' + today.slice(8, 10) + "." + today.slice(5, 7) + '</span><div id="cmd-push" class="btns"></div></div>' +
-        '<div class="clspick"><div class="g gr">' + (team.commander_id ? [["week", "📅 שבוע מלא"]] : []).concat([["duty", "תורני חצר"], ["rep", "📊 דוח חודשי"], ["rem", "תזכורות הצוות"], ["chg", "שינויים היום"]]).concat(api ? [["dl", "🛏️ דוחלן"]] : []).map(function (t) {
+        '<div class="clspick"><div class="g gr">' + (team.commander_id ? [["week", "📅 שבוע מלא"]] : []).concat([["duty", "תורני חצר"], ["rep", "📊 דוח חודשי"], ["rem", "תזכורות הצוות"], ["chg", "שינויים היום"]]).map(function (t) {
           return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === state.tab) + '">' + t[1] + '</button>';
         }).join("") + '</div></div>';
       if (state.tab === "week") {
@@ -2564,7 +2564,6 @@ function startApp(DATA, TEAM) {
         document.querySelector("#picker header p").textContent = "בחרו מדריך כדי לראות את המערכת שלו ואת התזכורות שלו.";
         var bar = document.getElementById("hq-bar"); bar.hidden = false;
         document.getElementById("hq-duty").onclick = function () { hqBoard(d.api || "", hq); };
-        document.getElementById("hq-dl").onclick = function () { hqDl(d.api || "", hq); };
         document.getElementById("hq-exit").onclick = hqExit;
       } else {
         var hb = document.getElementById("hq-go"); hb.hidden = false; hb.onclick = function () { hqLogin(d.api || ""); };
