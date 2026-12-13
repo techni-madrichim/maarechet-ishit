@@ -745,13 +745,17 @@ def teacher_names(raw):
     return sorted(names)
 
 
-def build_teachers(raw, now, offline):
+def build_teachers(raw, now, offline, skip=()):
     """The teachers' copy: a page for every teacher on the school timetable, no sheet needed.
-    Shown at .../morim/; the classes come from the staff site's own data folder."""
+    Shown at .../morim/; the classes come from the staff site's own data folder.
+    skip: names of people who already have a page on the staff site (instructors, commanders, managers);
+    they are left out of the teachers' list, matched by their words in any order."""
     if offline:
         names = [p.get("key") or p["name"] for p in load_json(MORIM_DATA / "staff.json", {}).get("people", [])]
     else:
         names = teacher_names(raw)
+    have = {frozenset(n.split()) for n in skip if n}
+    names = [n for n in names if frozenset(n.split()) not in have]
     people = []
     for n in names:
         entry = build_person({"name": n, "as_given": n, "display": n, "code": "", "roles": []},
@@ -868,7 +872,12 @@ def main():
     print(f"built {len(people)} pages at {now.isoformat(timespec='minutes')}")
     if MORIM_ON:
         try:  # the teachers' copy must never stop the staff site's update
-            build_teachers(raw, now, args.offline)
+            skip = set()
+            for s in staff:
+                skip.update([s.get("name"), s.get("display"), s.get("as_given")])
+            skip.update(t.get("commander") for t in team_defs.values())
+            skip.update(m["name"] for m in managers)
+            build_teachers(raw, now, args.offline, skip)
         except Exception as e:
             print(f"teachers' copy not built: {e}")
 
