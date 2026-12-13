@@ -358,13 +358,16 @@ var DL_SETUP_HEAD = ['צוות', 'ערים מולאו', 'מתי'];
 // The דוחלן's people: the staff list, plus each team's commander (the "מפקד" column of the צוותים tab),
 // so the commander is in the team's table and report, and anyone listed in that row's "נוספים לדוחלן" column. A commander who is on the staff list with no team
 // is put in the team they command; one who already belongs to another team stays there.
+// Added to a team's דוחלן by name, as Adam asked (Dec 13). Same as the sheet's "נוספים לדוחלן" column.
+var DL_EXTRA = { 'צוות הנדסאים': ['נגרין משה', 'שפילר אדם'] };
+
 function dlStaff_() {
   var staff = staffList();
   var tab = SpreadsheetApp.openById(SHEET_ID).getSheetByName('צוותים');
-  if (!tab) return staff;
+  if (!tab) return dlExtra_(staff);
   var rows = tab.getDataRange().getValues(), head = rows.shift();
   var n = head.indexOf('שם הצוות'), c = head.indexOf('מפקד'), x = head.indexOf('נוספים לדוחלן');
-  if (n < 0) return staff;
+  if (n < 0) return dlExtra_(staff);
   var join = function (name, team, cmd) {
     var have = staff.filter(function (p) { return p.name === name; })[0];
     if (have) { if (!have.team) { have.team = team; have.cmd = cmd; } return; }
@@ -376,6 +379,18 @@ function dlStaff_() {
     if (c >= 0 && clean(r[c])) join(clean(r[c]), team, true);
     // "נוספים לדוחלן": names, separated by commas, who are in this team's דוחלן only (not a team member elsewhere)
     if (x >= 0) String(r[x] || '').split(/[,،\n]+/).map(clean).filter(String).forEach(function (nm) { join(nm, team, false); });
+  });
+  return dlExtra_(staff);
+}
+
+function dlExtra_(staff) {
+  Object.keys(DL_EXTRA).forEach(function (team) {
+    if (!staff.some(function (p) { return p.team === team; })) return;
+    DL_EXTRA[team].forEach(function (name) {
+      var have = staff.filter(function (p) { return p.name === name; })[0];
+      if (have) { if (!have.team) have.team = team; return; }
+      staff.push({ name: name, team: team, lead: false, cmd: false });
+    });
   });
   return staff;
 }
