@@ -271,8 +271,8 @@ def add_grade_agenda(pid, grades, raw, now):
 
 
 def build_person(person, raw, extras, now, offline, morning, teacher=False):
-    """One person's page data. teacher=True: the teachers' copy (docs/morim/), with no notifications,
-    no engine and a shorter history, so the extra pages stay small."""
+    """One person's page data. teacher=True: the teachers' copy (docs/morim/), with a shorter history so
+    the extra pages stay small, no ntfy topic, and phone notifications through the same engine."""
     pid = person_id(person)
     path = (MORIM_DATA if teacher else DOCS / "data") / f"{pid}.json"
     saved = load_json(path, {})
@@ -342,7 +342,7 @@ def build_person(person, raw, extras, now, offline, morning, teacher=False):
 
     write_json(path, {
         "teacher": display, "source": CONFIG["site"], "roles": person.get("roles", []),
-        "api": "" if teacher else CONFIG.get("api_url", ""), "vapid": "" if teacher else CONFIG.get("vapid_public", ""),
+        "api": CONFIG.get("api_url", ""), "vapid": CONFIG.get("vapid_public", ""),
         "ends_title": ("שעת סיום · שכבה " + ", ".join(person["lead_grades"])) if person.get("lead_grades")
         else ("שעת סיום · " + ("הכיתות שלי" if len(homerooms) > 1 else "הכיתה שלי") if homerooms else ""),
         "summary_sent": summary_sent, "latest": latest, "changelog": changelog,
@@ -778,7 +778,7 @@ def build_teachers(raw, now, offline, skip=()):
     manifest = json.loads((ROOT / "web" / "manifest.webmanifest").read_text(encoding="utf-8"))
     manifest.update({"name": "המערכת האישית · מורים", "short_name": "המערכת שלי"})
     write_json(MORIM / "manifest.webmanifest", manifest)
-    for extra in ("icon-192.png", "icon-512.png", "logo.png"):
+    for extra in ("sw.js", "icon-192.png", "icon-512.png", "logo.png"):  # sw.js: the notifications, scoped to morim/
         if (ROOT / "web" / extra).exists():
             (MORIM / extra).write_bytes((ROOT / "web" / extra).read_bytes())
     print(f"teachers' copy: {len(people)} pages")

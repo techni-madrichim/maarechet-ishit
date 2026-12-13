@@ -11,6 +11,8 @@ What is sent, per person, at most once each (a hashed log in docs/data/push_log.
   - any run after the morning: reminders and yard duty that start within the next hour
   - to team leads and commanders, once a month: the yard-duty report (see report_month)
   - about 15-35 minutes before each lesson (not the first of the day), unless the person turned it off
+Teachers (the teachers' copy, .../morim/) subscribe as "מורה: <name>" and get the same messages from
+their own page (docs/morim/data/), with no yard duty, reports or דוחלן.
 """
 
 import hashlib
@@ -181,7 +183,10 @@ def sent_key(who, tag, today):
     return hashlib.sha1(f"{who}|{today}|{tag}".encode("utf-8")).hexdigest()[:16]
 
 
-def send_all(webpush, WebPushException, sub, name, messages, log, today, key):
+TEACHER = "מורה: "
+
+
+def send_all(webpush, WebPushException, sub, name, messages, log, today, key, url=None):
     """Send each message once to this phone; returns (sent, gone) where gone means the phone turned
     notifications off. Keys from before the log was per phone (by name alone) still count as sent."""
     sent, who = 0, device(name, sub)
@@ -190,7 +195,7 @@ def send_all(webpush, WebPushException, sub, name, messages, log, today, key):
         if k in log or sent_key(name, tag, today) in log:
             continue
         try:
-            webpush(subscription_info=sub, data=json.dumps({"title": title, "body": body, "tag": tag[:40], "url": CONFIG.get("site_url", "./")}, ensure_ascii=False),
+            webpush(subscription_info=sub, data=json.dumps({"title": title, "body": body, "tag": tag[:40], "url": url or CONFIG.get("site_url", "./")}, ensure_ascii=False),
                     vapid_private_key=key, vapid_claims={"sub": vapid_sub()}, ttl=3600)
             log[k] = today
             sent += 1
@@ -219,6 +224,7 @@ def main():
         return
     staff = load_json(DOCS / "data" / "staff.json", {})
     ids = {p["name"]: p["id"] for p in staff.get("people", [])}
+    tids = {p["name"]: p["id"] for p in load_json(DOCS / "morim" / "data" / "staff.json", {}).get("people", [])}
     duty = load_json(DOCS / "data" / "duty.json", {}).get("days", {}).get(today, {})
     log_path = DOCS / "data" / "push_log.json"
     log = load_json(log_path, {})
@@ -247,7 +253,11 @@ def main():
                 api({"action": "push_drop", "token": token, "endpoint": sub.get("endpoint", "")})
                 dropped += 1
             continue
-        data = load_json(DOCS / "data" / f"{ids.get(name, '')}.json", {})
+        teacher = name.startswith(TEACHER)
+        me = name[len(TEACHER):] if teacher else name  # as written on the timetable, for the message texts
+        url = (CONFIG.get("site_url", "./") + "morim/") if teacher else None
+        data = load_json(DOCS / "morim" / "data" / f"{tids.get(me, '')}.json", {}) if teacher else \
+            load_json(DOCS / "data" / f"{ids.get(name, '')}.json", {})
         latest = data.get("latest", {})
         lessons = [l for l in latest.get("lessons", []) if l.get("date") == today and l.get("status") != "cancelled"]
         rems = [r for r in feed["reminders"] if r["name"] == name and (r["date"] == today if r["date"] else r["dow"] == dow)]
@@ -294,7 +304,7 @@ def main():
                 start = l.get("start") or HOURS.get(h, "")
                 left = mins(start) - (now.hour * 60 + now.minute) if start else -1
                 if 12 <= left < 38:
-                    messages.append((f"lesson|{h}", *lesson_message(l, left, start, name)))
+                    messages.append((f"lesson|{h}", *lesson_message(l, left, start, me)))
         # Today's changes not sent yet, together in one message (a missed run catches up on the next).
         new = []
         for c in data.get("changelog", []):
@@ -305,12 +315,13 @@ def main():
                 if k not in log and old not in log and item not in [x[1] for x in new]:
                     new.append((k, item))
         if new:
-            messages.append(("chg|" + new[0][0], *changes_message([x[1] for x in new], name)))
+            messages.append(("chg|" + new[0][0], *changes_message([x[1] for x in new], me)))
 
         if rmonth and name in lead_of:
             messages += report_message(reports, rmonth, lead_of[name])
-        messages += duchlan_messages(feed.get("duchlan") or {}, name, lead_of.get(name))
-        ok, gone = send_all(webpush, WebPushException, sub, name, messages, log, today, key)
+        if not teacher:
+            messages += duchlan_messages(feed.get("duchlan") or {}, name, lead_of.get(name))
+        ok, gone = send_all(webpush, WebPushException, sub, name, messages, log, today, key, url)
         sent += ok
         mornings += morning and (sent_key(device(name, sub), "morning", today) in log or sent_key(name, "morning", today) in log)
         if new and sent_key(device(name, sub), "chg|" + new[0][0], today) in log:

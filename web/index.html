@@ -340,7 +340,7 @@ body { margin: 0; }
 .switch { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: .85rem; text-decoration: underline; }
 /* teachers' copy: no yard duty, releases, team tabs, דוחלן, phone linking or administration entry */
 .morim #tab-duty, .morim #tab-rel, .morim #tab-team, .morim #tab-cteam, .morim #tab-gchg, .morim #tab-dl,
-.morim #pushbox, .morim #hq-go, .morim #hq-bar, .morim #hq { display: none !important; }
+.morim #hq-go, .morim #hq-bar, .morim #hq { display: none !important; }
 .morim .letter { font-size: .8rem; font-weight: 700; color: var(--accent); padding: 6px 2px 0; grid-column: 1 / -1; }
 </style>
 </head>
@@ -1408,7 +1408,12 @@ function startApp(DATA, TEAM) {
   } else if (API && otherOwner()) {
     notes = [];  // someone else's page on a linked phone: no reminders here
   }
-  function call(o) { return fetch(API, { method: "POST", body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  // The teachers' copy uses the same engine; "morim" keeps teachers apart from the staff in its sheet.
+  function call(o) { if (MORIM) o.morim = true; return fetch(API, { method: "POST", body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  // Teachers: one visit a day is noted in the private sheet ("מורים" tab), so the office sees who uses it.
+  if (MORIM && API && ME && store("visit") !== new Date().toDateString()) {
+    call({ action: "morim_visit", name: ME }).then(function (r) { if (r && r.ok) store("visit", new Date().toDateString()); }).catch(function () {});
+  }
   function fromServer(list) {
     return list.map(function (x) { var n = { id: x.id, hour: x.hour, text: x.text }; if (x.date) n.date = x.date; else n.dow = x.dow; return n; });
   }
@@ -1437,7 +1442,7 @@ function startApp(DATA, TEAM) {
       call({ action: "bind", name: ME }).then(function (r) {
         if (r.ok) return finishBind(r.token, done, r.recovery);
         if (r.error === "bound elsewhere") return linkFlow(slot, done);
-        err.textContent = r.error === "unknown name" ? "השם לא נמצא ברשימת אנשי הצוות. פנו למנהל המערכת." : "לא הצלחתי לקשר. נסו שוב בעוד רגע.";
+        err.textContent = r.error === "unknown name" ? (MORIM ? "השם לא נמצא ברשימת המורים. פנו למנהל המערכת." : "השם לא נמצא ברשימת אנשי הצוות. פנו למנהל המערכת.") : "לא הצלחתי לקשר. נסו שוב בעוד רגע.";
       }).catch(function () { err.textContent = "אין חיבור. נסו שוב בעוד רגע."; });
     };
   }
@@ -1544,7 +1549,7 @@ function startApp(DATA, TEAM) {
     navigator.serviceWorker.register("sw.js").then(function (reg) {
       return reg.pushManager.getSubscription().then(function (sub) {
         if (sub && myToken() && store("push-on") === ME) { box.innerHTML = '<span class="pushon">🔔 ההתראות פעילות והטלפון מקושר למערכת שלך</span>'; linkMore(box); lessonToggle(box); return; }
-        box.innerHTML = '<button type="button" class="pushbtn" id="pushgo">🔔 הפעלת התראות וקישור הטלפון</button><p class="pushhint">צעד ראשון חובה: מקשר את הטלפון למערכת שלך. מקבלים סיכום בוקר, שינויים של היום, ותזכורות ותורנויות לפני שהן מתחילות.</p>';
+        box.innerHTML = '<button type="button" class="pushbtn" id="pushgo">🔔 הפעלת התראות וקישור הטלפון</button><p class="pushhint">צעד ראשון חובה: מקשר את הטלפון למערכת שלך. מקבלים סיכום בוקר, שינויים של היום, ' + (MORIM ? "תזכורת לפני כל שיעור, ותזכורות אישיות בזמן." : "ותזכורות ותורנויות לפני שהן מתחילות.") + '</p>';
         if (myToken()) { linkMore(box); lessonToggle(box); }
         document.getElementById("pushgo").onclick = function () {
           if (!myToken()) { bindFlow(box, function () { document.getElementById("pushgo") ? null : pushSetup(); subscribe(reg, box); }); return; }
@@ -1572,7 +1577,7 @@ function startApp(DATA, TEAM) {
       '<label for="n-text">מה לזכור<input type="text" id="n-text" maxlength="80" placeholder="למשל: ללכת לאפסנאות" autocomplete="off"></label>' +
       '<label class="chk" for="n-weekly"><input type="checkbox" id="n-weekly"> לחזור כל ' + esc(d.weekday) + '</label>' +
       '<div class="btns"><button type="submit" class="save">שמירה</button><button type="button" id="n-cancel">ביטול</button></div>' +
-      '<p class="hint">' + (API ? "התזכורות נשמרות במערכת היחידה ומופיעות בכל מכשיר. ראש הצוות ואנשי המנהלה יכולים לראות אותן." : "התזכורות נשמרות רק בטלפון הזה, ורק אתם רואים אותן.") + '</p></form>';
+      '<p class="hint">' + (API ? (MORIM ? "התזכורות נשמרות במערכת ומופיעות בכל דפדפן שקישרת. מנהל המערכת יכול לראות אותן." : "התזכורות נשמרות במערכת היחידה ומופיעות בכל מכשיר. ראש הצוות ואנשי המנהלה יכולים לראות אותן.") : "התזכורות נשמרות רק בטלפון הזה, ורק אתם רואים אותן.") + '</p></form>';
     document.getElementById("n-text").focus();
   }
   document.getElementById("daylist").addEventListener("click", function (e) {

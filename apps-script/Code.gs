@@ -38,10 +38,20 @@ function handle(req) {
   if (a === 'duty_get') return dutyGet(req);
   if (a === 'duty_set' || a === 'duty_clear') return dutySet(req);
   if (String(a || '').indexOf('dl_') === 0) return duchlan(req);
-  var name = clean(req.name);
-  var staff = staffList();
-  var me = staff.filter(function (p) { return p.name === name; })[0];
-  if (!me) return { ok: false, error: 'unknown name' };
+  var name = clean(req.name), me;
+  if (req.morim === true) {
+    // The teachers' copy (.../morim/): a teacher on the published teachers' list. Their rows here carry
+    // "מורה: " before the name, so they never mix with the staff's, and the "מורים" tab lists them.
+    if (teacherList_().indexOf(name) < 0) return { ok: false, error: 'unknown name' };
+    if (a === 'morim_visit') { try { morimTab_(name); } catch (err) {} return { ok: true }; }
+    if (a === 'team') return { ok: false, error: 'not a team lead' };
+    me = { name: MORIM_PREFIX + name, team: 'מורים', lead: false };
+    name = me.name;
+  } else {
+    var staff = staffList();
+    me = staff.filter(function (p) { return p.name === name; })[0];
+    if (!me) return { ok: false, error: 'unknown name' };
+  }
   // Each person's reminders open only on the browsers linked to them. The first browser links freely;
   // another browser (Chrome next to Safari, the home-screen icon, a new phone) needs a one-time code
   // shown on a browser that is already linked. To reset someone, delete their rows in "מכשירים".
@@ -69,6 +79,7 @@ function handle(req) {
     dev.appendRow([name, token, new Date()]);
     var res = { ok: true, token: token };
     if (!recoveryRow_(name)) res.recovery = newRecovery_(name);  // shown once, on the first link
+    if (req.morim === true) { try { morimTab_(); } catch (err) {} }
     return res;
   }
   if (!req.token || !mine.some(function (r) { return String(r[1]) === String(req.token); })) {
@@ -117,6 +128,7 @@ function handle(req) {
     var at = findRow(subs, 2, sub.endpoint);
     if (at > 0) subs.deleteRow(at);
     subs.appendRow([name, sub.endpoint, JSON.stringify(sub), new Date()]);
+    if (req.morim === true) { try { morimTab_(); } catch (err) {} }
     return { ok: true };
   }
   if (a === 'team') {
@@ -137,6 +149,7 @@ function pushFeed(req) {
     return { ok: true };
   }
   var rows = subs.getDataRange().getValues().slice(1).filter(function (r) { return r[0] && r[2]; });
+  try { morimTab_(); } catch (err) {}  // keeps the teachers' tab current; must never stop the notifications
   var off = ensureSheet('העדפות', ['שם', 'התראה לפני שיעור', 'עודכן']).getDataRange().getValues().slice(1)
     .filter(function (r) { return String(r[1]) === 'לא'; }).map(function (r) { return String(r[0]); });
   return { ok: true, subs: rows.map(function (r) { return { name: r[0], sub: JSON.parse(r[2]) }; }),
@@ -238,6 +251,64 @@ function countVisit(who) {
   if (row !== last) {  // a new day: drop the names kept for older days
     props.getKeys().forEach(function (k) { if (k.indexOf('visits:') === 0 && k !== key) props.deleteProperty(k); });
   }
+}
+
+// ---- the teachers' copy
+
+var MORIM_PREFIX = 'מורה: ';
+var MORIM_LIST_URL = 'https://techni-madrichim.github.io/maarechet-ishit/morim/data/staff.json';
+var MORIM_HEAD = ['שם', 'טלפון מקושר', 'התראות פעילות', 'קושר לראשונה', 'כניסה ראשונה', 'כניסה אחרונה', 'ימי כניסה'];
+
+/** The teachers' names, from the teachers' list the hourly update publishes (kept for an hour). */
+function teacherList_() {
+  var cache = CacheService.getScriptCache(), hit = cache.get('morim:list');
+  if (hit) return JSON.parse(hit);
+  var names = [];
+  try {
+    var r = UrlFetchApp.fetch(MORIM_LIST_URL + '?t=' + Date.now(), { muteHttpExceptions: true });
+    if (r.getResponseCode() === 200) names = (JSON.parse(r.getContentText()).people || []).map(function (p) { return clean(p.name); }).filter(String);
+  } catch (err) {}
+  if (names.length) cache.put('morim:list', JSON.stringify(names), 3600);
+  return names;
+}
+
+/** The "מורים" tab: every teacher, whether a phone is linked and notifications are on, and their visits.
+ *  The top row of the last column counts them. visitor: a teacher who opened their page now. */
+function morimTab_(visitor) {
+  var list = teacherList_();
+  if (!list.length) return;
+  var tab = ensureSheet('מורים', MORIM_HEAD);
+  var today = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyy-MM-dd');
+  var old = {};
+  tab.getDataRange().getDisplayValues().slice(1).forEach(function (r) { if (r[0]) old[r[0]] = [r[4], r[5], Number(r[6]) || 0]; });
+  if (visitor) {
+    var v = old[visitor] || ['', '', 0];
+    if (v[1] === today) return;  // already counted today
+    old[visitor] = [v[0] || today, today, v[2] + 1];
+  }
+  var day = function (d) { return d ? Utilities.formatDate(new Date(d), 'Asia/Jerusalem', 'yyyy-MM-dd') : ''; };
+  var linked = {}, subs = {};
+  ensureSheet('מכשירים', ['שם', 'מפתח מכשיר', 'קושר']).getDataRange().getValues().slice(1).forEach(function (r) {
+    var n = String(r[0]);
+    if (n.indexOf(MORIM_PREFIX) !== 0) return;
+    n = n.slice(MORIM_PREFIX.length);
+    var d = day(r[2]);
+    if (!linked[n] || (d && d < linked[n])) linked[n] = d || linked[n] || today;
+  });
+  sheet('מנויים').getDataRange().getValues().slice(1).forEach(function (r) {
+    var n = String(r[0]);
+    if (n.indexOf(MORIM_PREFIX) === 0) subs[n.slice(MORIM_PREFIX.length)] = true;
+  });
+  var rows = list.slice().sort().map(function (n) {
+    var v = old[n] || ['', '', 0];
+    return [n, linked[n] ? 'כן' : 'לא', subs[n] ? 'כן' : 'לא', linked[n] ? "'" + linked[n] : '', v[0] ? "'" + v[0] : '', v[1] ? "'" + v[1] : '', v[2] || ''];
+  });
+  var nLinked = rows.filter(function (r) { return r[1] === 'כן'; }).length, nSubs = rows.filter(function (r) { return r[2] === 'כן'; }).length;
+  var nVisit = rows.filter(function (r) { return r[5]; }).length;
+  tab.getRange(1, 1, Math.max(tab.getLastRow(), rows.length + 1), MORIM_HEAD.length + 1).clearContent();
+  tab.getRange(1, 1, 1, MORIM_HEAD.length).setValues([MORIM_HEAD]);
+  if (rows.length) tab.getRange(2, 1, rows.length, MORIM_HEAD.length).setValues(rows);
+  tab.getRange(1, MORIM_HEAD.length + 1).setValue(nLinked + ' מתוך ' + rows.length + ' קישרו טלפון · ' + nSubs + ' עם התראות · ' + nVisit + ' נכנסו לפחות פעם אחת');
 }
 
 // ---- data
