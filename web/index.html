@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>המערכת האישית שלי</title>
+<script>
+/* The teachers' copy (docs/morim/) is this same page with MORIM = true, written by tracker/build.py.
+   It shows only a teacher's own timetable tabs, keeps its device settings apart from the staff site's,
+   and reads the classes from the staff site's data folder. */
+var MORIM = false;
+var CLS = MORIM ? "../data/" : "data/";
+if (MORIM) {
+  try {
+    ["getItem", "setItem", "removeItem"].forEach(function (m) {
+      var f = Storage.prototype[m];
+      Storage.prototype[m] = function (k) { var a = Array.prototype.slice.call(arguments); a[0] = "morim:" + k; return f.apply(this, a); };
+    });
+  } catch (e) {}
+  document.documentElement.className += " morim";
+}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -322,6 +338,10 @@ body { margin: 0; }
 .pbtn:hover, .lead:hover { border-color: var(--accent); }
 .sub { font-size: .78rem; font-weight: 700; color: var(--muted); padding: 4px 2px 0; }
 .switch { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: .85rem; text-decoration: underline; }
+/* teachers' copy: no yard duty, releases, team tabs, דוחלן, phone linking or administration entry */
+.morim #tab-duty, .morim #tab-rel, .morim #tab-team, .morim #tab-cteam, .morim #tab-gchg, .morim #tab-dl,
+.morim #pushbox, .morim #hq-go, .morim #hq-bar, .morim #hq { display: none !important; }
+.morim .letter { font-size: .8rem; font-weight: 700; color: var(--accent); padding: 6px 2px 0; grid-column: 1 / -1; }
 </style>
 </head>
 <body>
@@ -1743,7 +1763,7 @@ function startApp(DATA, TEAM) {
   }
   function renderCls() {
     if (!CL.index) {
-      getJSON("data/classes.json").then(function (d) {
+      getJSON(CLS + "classes.json").then(function (d) {
         CL.index = d.classes;
         if (!CL.id || !CL.index.some(function (c) { return c.id === CL.id; })) CL.id = defaultClass();
         renderCls();
@@ -1766,7 +1786,7 @@ function startApp(DATA, TEAM) {
     var f = CL.files[CL.id];
     if (!f) {
       document.getElementById("cls-body").innerHTML = '<p class="muted">טוען…</p>';
-      getJSON("data/class/" + CL.id + ".json").then(function (d) { CL.files[CL.id] = d; renderCls(); })
+      getJSON(CLS + "class/" + CL.id + ".json").then(function (d) { CL.files[CL.id] = d; renderCls(); })
         .catch(function () { document.getElementById("cls-body").innerHTML = '<div class="empty">לא הצלחתי לטעון את הכיתה. נסו לרענן.</div>'; });
       return;
     }
@@ -1977,9 +1997,9 @@ function startApp(DATA, TEAM) {
     document.querySelectorAll("#gchg-day button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-gd") === GC.day)); });
     if (!GC.index) {
       body.innerHTML = '<p class="muted">טוען…</p>';
-      getJSON("data/classes.json").then(function (d) {
+      getJSON(CLS + "classes.json").then(function (d) {
         GC.index = d.classes.filter(function (c) { return grades.indexOf(c.grade) >= 0; });
-        return Promise.all(GC.index.map(function (c) { return getJSON("data/class/" + c.id + ".json").then(function (f) { GC.files[c.id] = f; }, function () {}); }));
+        return Promise.all(GC.index.map(function (c) { return getJSON(CLS + "class/" + c.id + ".json").then(function (f) { GC.files[c.id] = f; }, function () {}); }));
       }).then(renderGchg).catch(function () { body.innerHTML = '<div class="empty">לא הצלחתי לטעון את הכיתות.</div>'; });
       return;
     }
@@ -2022,11 +2042,11 @@ function startApp(DATA, TEAM) {
     if (!date) { box.innerHTML = '<div class="empty">אין עדיין מערכת ליום הלימודים הבא.</div>'; return; }
     if (!RS.grades) {
       box.innerHTML = '<p class="muted">טוען…</p>';
-      Promise.all([getJSON("data/staff.json"), getJSON("data/classes.json")]).then(function (r) {
+      Promise.all([getJSON("data/staff.json"), getJSON(CLS + "classes.json")]).then(function (r) {
         var teams = (r[0].teams || []).filter(function (t) { return mineTeam(t.name); });
         var gs = [].concat.apply([], teams.map(function (t) { return t.grades || []; }));
         RS.grades = gs; RS.index = r[1].classes.filter(function (c) { return gs.indexOf(c.grade) >= 0; });
-        return Promise.all(RS.index.map(function (c) { return getJSON("data/class/" + c.id + ".json").then(function (f) { RS.files[c.id] = f; }, function () {}); }));
+        return Promise.all(RS.index.map(function (c) { return getJSON(CLS + "class/" + c.id + ".json").then(function (f) { RS.files[c.id] = f; }, function () {}); }));
       }).then(renderSpan).catch(function () { box.innerHTML = '<div class="empty">לא הצלחתי לטעון את מערכות הכיתות.</div>'; });
       return;
     }
@@ -2228,7 +2248,7 @@ function startApp(DATA, TEAM) {
   pushSetup();
   // who opened the site today, for the daily visit count (not administration staff)
   window.DUTY_WHO = HQ ? "" : CMD ? "מפקד " + DATA.teacher : (owner() || DATA.teacher || "");
-  dutyLoad(DATA.api || "", todayISO, getJSON, function (d) {
+  if (!MORIM) dutyLoad(DATA.api || "", todayISO, getJSON, function (d) {
     DUTY = d; renderDay();
     if (!document.getElementById("view-week").hidden) renderWeek();
     if (!document.getElementById("view-duty").hidden) renderDuty();
@@ -2236,6 +2256,7 @@ function startApp(DATA, TEAM) {
   }).catch(function () {});
   setInterval(renderNow, 60000);
   var saved = store("view");
+  if (MORIM) { if (["week", "hist", "agenda", "cls"].indexOf(saved) >= 0) show(saved); return; }
   if (CMD && CMD.coord) { show(["cls", "duty", "rel", "agenda", "gchg"].indexOf(saved) >= 0 ? saved : "cls"); return; }
   if (saved === "week" || saved === "hist" || saved === "agenda" || saved === "cls" || saved === "duty" || (saved === "team" && TEAM && !(CMD && CMD.mgr)) ||
       saved === "rel" || (saved === "cteam" && (CMD || TRACK))) show(CMD && (saved === "hist") ? "week" : saved);
@@ -2246,7 +2267,7 @@ function startApp(DATA, TEAM) {
   "use strict";
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function visit(v) { try { if (v === undefined) return sessionStorage.getItem("nav"); sessionStorage.setItem("nav", v); } catch (e) { return null; } }
-  function go(id) { visit("app"); set("me", id); location.reload(); }
+  function go(id) { visit("app"); set("me", id); if (MORIM) set("home", id); location.reload(); }  // teachers: the last name chosen opens next time
   function toPicker() { visit("picker"); set("me", null); location.reload(); }
   function set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -2478,6 +2499,7 @@ function startApp(DATA, TEAM) {
     app.hidden = true; picker.hidden = false;
     var list = document.getElementById("plist");
     list.innerHTML = '<p class="muted">טוען…</p>';
+    if (MORIM) { teacherPicker(list); return; }
     json("data/staff.json").then(function (d) {
       var byId = {}; d.people.forEach(function (p) { byId[p.id] = p; });
       function cls(p) { return p.homerooms.length ? p.homerooms.join(", ") : (p.roles.filter(function (r) { return r.indexOf("ראש צוות") < 0; })[0] || ""); }
@@ -2556,6 +2578,37 @@ function startApp(DATA, TEAM) {
     }).catch(function () { list.innerHTML = '<p class="muted">לא הצלחתי לטעון את הרשימה. נסו לרענן את הדף.</p>'; });
   }
 
+  // Teachers' copy: every teacher on the school timetable, by name, with their subjects.
+  function teacherPicker(list) {
+    json("data/staff.json").then(function (d) {
+      var all = d.people.slice().sort(function (a, b) { return a.name.localeCompare(b.name, "he"); });
+      function btn(p) {
+        return '<button type="button" class="pbtn" data-id="' + esc(p.id) + '"><b>' + esc(p.name) + '</b><small>' + esc((p.subjects || []).join(", ")) + '</small></button>';
+      }
+      function draw(q) {
+        var shown = q ? all.filter(function (p) { return q.split(" ").every(function (w) { return p.name.indexOf(w) >= 0; }); }) : all;
+        if (!shown.length) { list.innerHTML = '<p class="muted">לא נמצא שם כזה ברשימה.</p>'; return; }
+        var html = "", last = "";
+        shown.forEach(function (p) {
+          var l = p.name.charAt(0);
+          if (!q && l !== last) { html += '<div class="letter">' + esc(l) + '</div>'; last = l; }
+          html += btn(p);
+        });
+        list.innerHTML = '<section class="team"><header><h2>המורים</h2><span>' + all.length + ' מורים</span></header><div class="body"><div class="grid2">' + html + '</div></div></section>';
+      }
+      draw("");
+      document.getElementById("psearch").oninput = function (e) { draw(e.target.value.trim()); };
+      list.onclick = function (e) { var b = e.target.closest("button[data-id]"); if (b) go(b.getAttribute("data-id")); };
+    }).catch(function () { list.innerHTML = '<p class="muted">לא הצלחתי לטעון את הרשימה. נסו לרענן את הדף.</p>'; });
+  }
+  if (MORIM) {
+    document.title = "המערכת האישית · מורים";
+    document.querySelectorAll(".eyebrow").forEach(function (e) { e.textContent = "מערכת שעות אישית למורים · טכני חיפה"; });
+    document.querySelector("#picker h1").textContent = "המערכת האישית · מורים";
+    document.getElementById("switch").textContent = "החלפת מורה";
+    document.getElementById("pin-back").textContent = "בחירת מורה אחר";
+    document.getElementById("psearch").placeholder = "🔍 חיפוש לפי שם";
+  }
   document.getElementById("switch").addEventListener("click", toPicker);
   document.getElementById("pin-back").addEventListener("click", toPicker);
   // The site opens on the main page. A device linked to someone's timetable (notifications turned on)

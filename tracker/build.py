@@ -31,6 +31,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 MAX_CHANGELOG = 150
+MORIM = DOCS / "morim"           # the teachers' copy of the site: .../maarechet-ishit/morim/
+MORIM_DATA = MORIM / "data"
+MORIM_HISTORY_DAYS = 14
+MORIM_ON = bool(CONFIG.get("morim"))  # config.json "morim": true turns the teachers' copy on
 HISTORY_DAYS = 90
 WEEKDAYS = {"ראשון": 0, "שני": 1, "שלישי": 2, "רביעי": 3, "חמישי": 4, "שישי": 5,
             "א": 0, "ב": 1, "ג": 2, "ד": 3, "ה": 4, "ו": 5}
@@ -266,9 +270,11 @@ def add_grade_agenda(pid, grades, raw, now):
     write_json(path, data)
 
 
-def build_person(person, raw, extras, now, offline, morning):
+def build_person(person, raw, extras, now, offline, morning, teacher=False):
+    """One person's page data. teacher=True: the teachers' copy (docs/morim/), with no notifications,
+    no engine and a shorter history, so the extra pages stay small."""
     pid = person_id(person)
-    path = DOCS / "data" / f"{pid}.json"
+    path = (MORIM_DATA if teacher else DOCS / "data") / f"{pid}.json"
     saved = load_json(path, {})
     previous = saved.get("latest", {})
     changelog = saved.get("changelog", [])
@@ -312,7 +318,7 @@ def build_person(person, raw, extras, now, offline, morning):
         for d in latest["days"]:
             history[d["date"]] = {**d, "recorded_at": latest["scraped_at"],
                                   "lessons": [l for l in latest["lessons"] if l["date"] == d["date"]]}
-        cutoff = (now.date() - timedelta(days=HISTORY_DAYS)).isoformat()
+        cutoff = (now.date() - timedelta(days=MORIM_HISTORY_DAYS if teacher else HISTORY_DAYS)).isoformat()
         history = {k: v for k, v in history.items() if k >= cutoff}
 
     # Notifications: one morning summary a day, later only changes that land on today.
@@ -327,7 +333,7 @@ def build_person(person, raw, extras, now, offline, morning):
         title = "☀️ היום שלך"
     elif today_found:
         title, text = "⚠️ שינוי במערכת להיום", "\n".join(f"• {f['kind']}: {fill(f['text'])}" for f in today_found[:12])
-    topic = ntfy_topic(person)
+    topic = None if teacher else ntfy_topic(person)
     sent = ""
     if text and topic:
         sent = "sent" if notify_ntfy(topic, title, text, CONFIG.get("site_url", "")) else "FAILED"
@@ -335,7 +341,8 @@ def build_person(person, raw, extras, now, offline, morning):
             summary_sent = today  # only once a day, and only once it really went out
 
     write_json(path, {
-        "teacher": display, "source": CONFIG["site"], "roles": person.get("roles", []), "api": CONFIG.get("api_url", ""), "vapid": CONFIG.get("vapid_public", ""),
+        "teacher": display, "source": CONFIG["site"], "roles": person.get("roles", []),
+        "api": "" if teacher else CONFIG.get("api_url", ""), "vapid": "" if teacher else CONFIG.get("vapid_public", ""),
         "ends_title": ("שעת סיום · שכבה " + ", ".join(person["lead_grades"])) if person.get("lead_grades")
         else ("שעת סיום · " + ("הכיתות שלי" if len(homerooms) > 1 else "הכיתה שלי") if homerooms else ""),
         "summary_sent": summary_sent, "latest": latest, "changelog": changelog,
@@ -345,6 +352,15 @@ def build_person(person, raw, extras, now, offline, morning):
     print(f"{display}: {active} lessons, {len(found)} changes ({len(today_found)} today)"
           + (f", notification {sent}" if sent else ""))
     entry = {"id": pid, "name": display, "roles": person.get("roles", []), "homerooms": homerooms}
+    if teacher:
+        # The subjects they teach most, for the list of names (a change's text standing in for a lesson is left out).
+        count = {}
+        for l in latest.get("lessons", []):
+            sub = l.get("subject") or ""
+            if sub and "·" not in sub and not sub.startswith("מבחן"):
+                count[sub] = count.get(sub, 0) + 1
+        subjects = sorted(count, key=lambda k: (-count[k], k))[:3]
+        return {**entry, "key": name, "subjects": subjects}
     pin = pin_hash(pid, person["code"]) if person.get("code") else CONFIG.get("pin_hashes", {}).get(display)
     if pin:
         entry["pin"] = pin  # sha256("<id>:<code>"); the page asks for the code before showing the person
@@ -719,6 +735,51 @@ def build_classes(raw, now):
     print(f"built {len(index)} class pages")
 
 
+def teacher_names(raw):
+    """Every teacher named on the school timetable, as the site writes them (last name first)."""
+    names = set()
+    for n in site_teachers(raw):
+        n = re.sub(r"\s+", " ", n.replace("<-", " ")).strip()
+        if len(n.split()) >= 2 and not re.search(r"[0-9()\[\]]", n):
+            names.add(n)
+    return sorted(names)
+
+
+def build_teachers(raw, now, offline):
+    """The teachers' copy: a page for every teacher on the school timetable, no sheet needed.
+    Shown at .../morim/; the classes come from the staff site's own data folder."""
+    if offline:
+        names = [p.get("key") or p["name"] for p in load_json(MORIM_DATA / "staff.json", {}).get("people", [])]
+    else:
+        names = teacher_names(raw)
+    people = []
+    for n in names:
+        entry = build_person({"name": n, "as_given": n, "display": n, "code": "", "roles": []},
+                             raw, {}, now, offline, False, teacher=True)
+        if entry:
+            people.append(entry)
+    if not people:
+        print("teachers' copy: no teachers found, keeping the previous one")
+        return
+    keep = {p["id"] for p in people}
+    for f in MORIM_DATA.glob("*.json"):  # a teacher who left the timetable drops off
+        if f.stem != "staff" and f.stem not in keep:
+            f.unlink()
+    write_json(MORIM_DATA / "staff.json", {"updated": now.isoformat(timespec="minutes"), "people": people,
+                                           "teams": [], "tracks": [], "managers": [], "api": ""})
+    page = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    if "var MORIM = false;" not in page:
+        raise RuntimeError("index.html has no MORIM switch")
+    (MORIM / "index.html").write_text(page.replace("var MORIM = false;", "var MORIM = true;", 1), encoding="utf-8")
+    manifest = json.loads((ROOT / "web" / "manifest.webmanifest").read_text(encoding="utf-8"))
+    manifest.update({"name": "המערכת האישית · מורים", "short_name": "המערכת שלי"})
+    write_json(MORIM / "manifest.webmanifest", manifest)
+    for extra in ("icon-192.png", "icon-512.png", "logo.png"):
+        if (ROOT / "web" / extra).exists():
+            (MORIM / extra).write_bytes((ROOT / "web" / extra).read_bytes())
+    print(f"teachers' copy: {len(people)} pages")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="rebuild the site from saved data without scanning")
@@ -805,6 +866,11 @@ def main():
             (DOCS / extra).write_bytes((ROOT / "web" / extra).read_bytes())
     (DOCS / ".nojekyll").write_text("")
     print(f"built {len(people)} pages at {now.isoformat(timespec='minutes')}")
+    if MORIM_ON:
+        try:  # the teachers' copy must never stop the staff site's update
+            build_teachers(raw, now, args.offline)
+        except Exception as e:
+            print(f"teachers' copy not built: {e}")
 
 
 if __name__ == "__main__":
