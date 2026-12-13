@@ -309,7 +309,6 @@ def main():
 
         if rmonth and name in lead_of:
             messages += report_message(reports, rmonth, lead_of[name])
-        messages += duchlan_messages(feed.get("duchlan") or {}, name, lead_of.get(name))
         ok, gone = send_all(webpush, WebPushException, sub, name, messages, log, today, key)
         sent += ok
         mornings += morning and (sent_key(device(name, sub), "morning", today) in log or sent_key(name, "morning", today) in log)
