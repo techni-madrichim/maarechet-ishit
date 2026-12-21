@@ -120,7 +120,7 @@ function labStatus(id) {
   const st = late ? 'late' : open ? 'use' : faults.length ? 'bad' : 'ok';
   return { st, open, faults, late };
 }
-const ST_TXT = { ok: 'פנויה ותקינה', use: 'בשימוש', bad: 'יש תקלה פתוחה', late: 'לא נסגרה בזמן' };
+const ST_TXT = { ok: 'פנויה ותקינה', use: 'בשימוש', bad: 'יש תקלה פתוחה', late: 'פתוחה זמן רב' };
 const ST_COL = { ok: 0x2fb36d, use: 0x3d6bf5, bad: 0xe5484d, late: 0xf0a020 };
 const isMine = s => s && (mine().includes(s.id) || (me().name && s.openedBy === me().name));
 
@@ -167,7 +167,7 @@ function renderMine() {
   if (!open.length) { el.className = 'mine'; el.innerHTML = ''; return; }
   const s = open[0], l = LAB[s.labId], late = Date.now() > s.plannedEnd;
   el.className = 'mine on' + (late ? ' late' : '');
-  el.innerHTML = `${ic(late ? 'warn' : 'open', 22)}<div class="sp"><b>${esc(l.name)} ${esc(l.id)} פתוחה על שמך</b><div style="font-size:13.5px;color:var(--mute)">${late ? 'שעת הסיום ' + fmtT(s.plannedEnd) + ' עברה. נשאר למלא דוח סגירה.' : 'דוח סגירה עד ' + fmtT(s.plannedEnd)}</div></div><button class="ghost" id="mine-close">סגירת מעבדה</button>`;
+  el.innerHTML = `${ic(late ? 'warn' : 'open', 22)}<div class="sp"><b>${esc(l.name)} ${esc(l.id)} פתוחה על שמך</b><div style="font-size:13.5px;color:var(--mute)">${late ? 'פתוחה מ־' + fmtT(s.openedAt) + '. אם סיימת, נשאר למלא דוח סגירה.' : 'נפתחה ב־' + fmtT(s.openedAt) + '. בסיום ממלאים דוח סגירה.'}</div></div><button class="ghost" id="mine-close">סגירת מעבדה</button>`;
   $('mine-close').onclick = () => openClose(s.labId);
 }
 const notified = new Set();
@@ -196,7 +196,7 @@ function stats() {
 }
 function renderKpis(el) {
   const k = stats();
-  el.innerHTML = [['use', k.use, 'מעבדות בשימוש עכשיו'], ['ok', k.free, 'פנויות ותקינות'], ['bad', k.faults, 'תקלות פתוחות'], ['warn', k.late, 'לא נסגרו בזמן']]
+  el.innerHTML = [['use', k.use, 'מעבדות בשימוש עכשיו'], ['ok', k.free, 'פנויות ותקינות'], ['bad', k.faults, 'תקלות פתוחות'], ['warn', k.late, 'פתוחות זמן רב']]
     .map(([c, n, t]) => `<div class="kpi ${c}"><b>${n}</b><span>${t}</span></div>`).join('');
 }
 
@@ -245,7 +245,7 @@ function renderLab() {
   const hist = S.sessions.filter(x => x.labId === l.id).sort((a, b) => b.openedAt - a.openedAt).slice(0, 8);
   let stateTxt = ST_TXT[s.st], stateSub = '', action = '';
   if (s.open) {
-    stateSub = `נפתחה ע"י ${esc(s.open.openedBy)} ב־${fmtT(s.open.openedAt)} · כיתה ${esc(s.open.cls)}${s.open.companions?.length ? ' · מלווים: ' + esc(s.open.companions.join(', ')) : ''} · סיום מתוכנן ${fmtT(s.open.plannedEnd)}`;
+    stateSub = `נפתחה ע"י ${esc(s.open.openedBy)} ב־${fmtT(s.open.openedAt)} · כיתה ${esc(s.open.cls)}${s.open.companions?.length ? ' · מלווים: ' + esc(s.open.companions.join(', ')) : ''}`;
     action = `<button class="big close" id="act">${ic('lock')} ${isMine(s.open) ? 'סיום שיעור וסגירת מעבדה' : 'סגירת המעבדה'}</button>`;
   } else {
     stateSub = s.faults.length ? `${s.faults.length} תקלות פתוחות. אפשר לפתוח את המעבדה ולאשר שראית אותן.` : 'אפשר לפתוח את המעבדה לשיעור.';
@@ -277,7 +277,7 @@ function faultRow(f) {
   return `<div class="row"><div class="t"><b>${esc(f.text)}</b><p>${esc(f.category)} · ${esc(f.severity)} · דווח ע"י ${esc(f.by)} ${fmtDT(f.at)}${f.phase === 'close' ? ' בסגירה' : f.phase === 'open' ? ' בפתיחה' : ''}</p></div><button class="ghost" data-fix="${esc(f.id)}">טופל</button></div>`;
 }
 function sessBadge(h) {
-  if (!h.closedAt) return Date.now() > h.plannedEnd + C.LATE_GRACE_MIN * MIN ? '<span class="badge late">לא נסגרה</span>' : '<span class="badge use">פתוחה</span>';
+  if (!h.closedAt) return Date.now() > h.plannedEnd + C.LATE_GRACE_MIN * MIN ? '<span class="badge late">פתוחה זמן רב</span>' : '<span class="badge use">פתוחה</span>';
   return h.closeOk && h.openOk ? '<span class="badge">תקינה</span>' : '<span class="badge bad">דווחה תקלה</span>';
 }
 
@@ -305,13 +305,6 @@ function wireOkBad(pfx) {
 const readFault = pfx => ({ category: $(pfx + '-cat').value, severity: $(pfx + '-sev').querySelector('.on')?.dataset.v || C.SEVERITIES[1], text: $(pfx + '-txt').value.trim() });
 const nameList = () => `<datalist id="dl-names">${[...new Set(S.instructors || [])].map(n => `<option value="${esc(n)}">`).join('')}</datalist>`;
 const fullName = n => n.trim().split(/\s+/).length >= 2;
-// "HH:MM" -> the next moment with that clock time (today, or after midnight tomorrow); null if missing or over 12 hours away
-function endFrom(hhmm, now) {
-  const m = /^(\d{1,2}):(\d{2})/.exec(hhmm || ''); if (!m) return null;
-  const d = new Date(now); d.setHours(+m[1], +m[2], 0, 0);
-  if (d.getTime() <= now) d.setDate(d.getDate() + 1);
-  return d.getTime() - now > 12 * 60 * MIN ? null : d.getTime();
-}
 
 function openOpen(labId) {
   const l = LAB[labId], m = me(), s = labStatus(labId);
@@ -325,7 +318,6 @@ function openOpen(labId) {
     <div class="f"><label for="o-name">שם מלא של המדריך</label><input type="text" id="o-name" list="dl-names" autocomplete="name" value="${esc(m.name)}" placeholder="שם פרטי ושם משפחה">${nameList()}</div>
     <div class="f"><label for="o-cls">כיתה שנכנסת למעבדה</label><input type="text" id="o-cls" list="dl-cls" placeholder="למשל י'2"><datalist id="dl-cls">${C.CLASSES.map(c => `<option value="${esc(c)}">`).join('')}</datalist></div>
     <div class="f"><label for="o-comp">מדריכים מלווים</label><div class="inl"><input type="text" id="o-comp" list="dl-names" placeholder="שם מלא ולחיצה על הוספה"><button type="button" class="ghost" id="o-add">הוספה</button></div><div class="tokens" id="o-toks"></div></div>
-    <div class="f"><span class="lb">משך השיעור</span><div class="chips" id="o-len">${C.LESSON_MINUTES.map(n => `<button type="button" class="chip ${n === C.DEFAULT_MINUTES ? 'on' : ''}" data-v="${n}">${n} דק'</button>`).join('')}<input type="time" id="o-end" aria-label="שעת סיום" style="width:auto;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--bg)"></div></div>
     <div class="f"><label for="o-mail">מייל לתזכורת סגירה (לא חובה)</label><input type="email" id="o-mail" autocomplete="email" value="${esc(m.email)}" placeholder="name@example.com"></div>
     <div class="f"><span class="lb">מצב המעבדה בכניסה</span>${okBad('o', 'המעבדה תקינה', 'יש תקלה')}</div>
     ${faultFields('o')}
@@ -337,10 +329,6 @@ function openOpen(labId) {
   const addComp = () => { const v = $('o-comp').value.trim(); if (v && !comps.includes(v)) comps.push(v); $('o-comp').value = ''; drawToks(); collect(); };
   $('o-add').onclick = addComp;
   $('o-comp').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addComp(); } });
-  const setEnd = mins => { const d = new Date(Date.now() + mins * MIN); $('o-end').value = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
-  setEnd(C.DEFAULT_MINUTES);
-  $('o-len').querySelectorAll('.chip').forEach(b => b.onclick = () => { $('o-len').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); setEnd(+b.dataset.v); collect(); });
-  $('o-end').oninput = () => $('o-len').querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
   wireOkBad('o');
   sheet._comps = comps; sheet._drawToks = drawToks;
   $('cx').onclick = hideSheet;
@@ -352,12 +340,10 @@ function openOpen(labId) {
     if (okv === undefined) return err.textContent = 'נא לסמן אם המעבדה תקינה או שיש תקלה.';
     const fault = readFault('o');
     if (okv === '0' && fault.text.length < 3) return err.textContent = 'נא לתאר בקצרה מה התקלה.';
-    const end = endFrom($('o-end').value, Date.now());
-    if (!end) return err.textContent = 'נא לבחור שעת סיום, עד 12 שעות מעכשיו.';
     if ($('o-comp').value.trim()) addComp();
     err.textContent = ''; $('go').disabled = true;
     try {
-      const s = await api('openLab', { labId, name, email: $('o-mail').value.trim(), cls, companions: comps.slice(), plannedEnd: end.getTime(), ok: okv === '1', fault });
+      const s = await api('openLab', { labId, name, email: $('o-mail').value.trim(), cls, companions: comps.slice(), plannedEnd: Date.now() + C.REMIND_AFTER_MIN * MIN, ok: okv === '1', fault });
       ls.set('labctl.me', { name, email: $('o-mail').value.trim() });
       ls.set('labctl.mine', [...mine().filter(id => S.sessions.some(x => x.id === id && !x.closedAt)), s.id]);
       draft = null; snap();
@@ -406,7 +392,7 @@ function openedDone(s) {
   const l = LAB[s.labId];
   if (window.PUSH) PUSH.syncName(api, s.openedBy);
   showSheet(`<div class="done"><div class="dot">${ic('check')}</div><h2>${esc(l.name)} ${l.id} פתוחה</h2>
-  <p class="sub">הפתיחה נרשמה על שמך. בסיום השיעור, ${fmtT(s.plannedEnd)}, נזכיר לך למלא דוח סגירה.${s.email ? ' התזכורת תישלח גם למייל ' + esc(s.email) + '.' : ''}</p></div>
+  <p class="sub">הפתיחה נרשמה על שמך. בסיום ממלאים דוח סגירה. אם המעבדה עדיין תהיה פתוחה ב־${fmtT(s.plannedEnd)}, נשלח לך תזכורת.${s.email ? ' התזכורת תישלח גם למייל ' + esc(s.email) + '.' : ''}</p></div>
   ${pushBlock(s.openedBy)}
   ${MODE !== 'demo' ? '<button class="ghost" id="ics" style="width:100%;margin-bottom:10px">הוספת תזכורת ליומן בטלפון</button>' : ''}
   <button class="big" id="ok">סיום</button>`);
@@ -534,7 +520,7 @@ function renderReports() {
   <h2 style="font-size:clamp(24px,5vw,34px);margin:4px 0">בקרת מעבדות</h2>
   <div class="kpis" id="r-kpis"></div>
   <div class="two">
-    <div class="sec"><h3>לא נסגרו בזמן</h3>${late.length ? late.map(s => `<div class="row"><div class="t"><b>${esc(LAB[s.labId].name)} ${esc(s.labId)}</b><p>${esc(s.openedBy)} · ${esc(s.cls)} · היה אמור להיסגר ב־${fmtT(s.plannedEnd)}</p></div><button class="ghost" data-close="${esc(s.labId)}">סגירה</button></div>`).join('') : '<p class="empty">כל המעבדות שנפתחו נסגרו בזמן.</p>'}</div>
+    <div class="sec"><h3>פתוחות זמן רב</h3>${late.length ? late.map(s => `<div class="row"><div class="t"><b>${esc(LAB[s.labId].name)} ${esc(s.labId)}</b><p>${esc(s.openedBy)} · ${esc(s.cls)} · פתוחה מ־${fmtT(s.openedAt)}</p></div><button class="ghost" data-close="${esc(s.labId)}">סגירה</button></div>`).join('') : '<p class="empty">אין מעבדות שפתוחות יותר מדי זמן.</p>'}</div>
     <div class="sec"><h3>תקלות פתוחות</h3>${faults.length ? faults.map(f => faultRow(f).replace('<b>', `<b>${esc(LAB[f.labId]?.id || '')} · `)).join('') : '<p class="empty">אין תקלות פתוחות.</p>'}</div>
   </div>
   <div class="sec">
@@ -552,8 +538,8 @@ function renderReports() {
   $('r-per').querySelectorAll('.chip').forEach(b => b.onclick = () => { rPer = b.dataset.p; renderReports(); });
   $('r-copy').onclick = () => {
     const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const csv = [['מעבדה', 'שם', 'מדריך', 'כיתה', 'מלווים', 'פתיחה', 'סיום מתוכנן', 'סגירה', 'נסגר ע"י', 'תקין בכניסה', 'תקין ביציאה'].map(q).join(',')]
-      .concat(rows.map(s => [s.labId, LAB[s.labId]?.name, s.openedBy, s.cls, (s.companions || []).join(' / '), new Date(s.openedAt).toLocaleString('he-IL'), fmtT(s.plannedEnd), s.closedAt ? new Date(s.closedAt).toLocaleString('he-IL') : '', s.closedBy || '', s.openOk ? 'כן' : 'לא', s.closedAt ? (s.closeOk ? 'כן' : 'לא') : ''].map(q).join(','))).join('\n');
+    const csv = [['מעבדה', 'שם', 'מדריך', 'כיתה', 'מלווים', 'פתיחה', 'סגירה', 'נסגר ע"י', 'תקין בכניסה', 'תקין ביציאה'].map(q).join(',')]
+      .concat(rows.map(s => [s.labId, LAB[s.labId]?.name, s.openedBy, s.cls, (s.companions || []).join(' / '), new Date(s.openedAt).toLocaleString('he-IL'), s.closedAt ? new Date(s.closedAt).toLocaleString('he-IL') : '', s.closedBy || '', s.openOk ? 'כן' : 'לא', s.closedAt ? (s.closeOk ? 'כן' : 'לא') : ''].map(q).join(','))).join('\n');
     navigator.clipboard.writeText('\ufeff' + csv).then(() => toast('הטבלה הועתקה. אפשר להדביק ב־Excel או בגיליון.'), () => toast('ההעתקה לא הצליחה בדפדפן הזה'));
   };
 }
