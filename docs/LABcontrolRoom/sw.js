@@ -1,5 +1,5 @@
 // בקרת מעבדות: שומר את האפליקציה במכשיר ומציג הודעות פוש
-const CACHE = 'labctl-v2';
+const CACHE = 'labctl-v4';
 const CORE = ['./', './index.html', './app.js', './data.js', './config.js', './push.js', './manifest.webmanifest',
   './vendor/three.min.js', './vendor/OrbitControls.js', './vendor/qrcode.js', './icon-192.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
@@ -11,8 +11,11 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return; // API calls and CDNs go straight to the network
-  e.respondWith(fetch(req).then(r => { if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req.mode === 'navigate' ? './index.html' : req, cp)); } return r; })
-    .catch(() => caches.match(req.mode === 'navigate' ? './index.html' : req, { ignoreSearch: req.mode === 'navigate' })));
+  const nav = req.mode === 'navigate';
+  // Always ask the server first (bypassing the browser's 10-minute cache), so updates show up at once; fall back to the saved copy offline.
+  e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+    .then(r => { if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(nav ? './index.html' : req, cp)); } return r; })
+    .catch(() => caches.match(nav ? './index.html' : req, { ignoreSearch: true })));
 });
 self.addEventListener('push', e => {
   let p = {};
