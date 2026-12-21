@@ -1,5 +1,5 @@
 // בקרת מעבדות: שומר את האפליקציה במכשיר ומציג הודעות פוש
-const CACHE = 'labctl-v4';
+const CACHE = 'labctl-v5';
 const CORE = ['./', './index.html', './app.js', './data.js', './config.js', './push.js', './manifest.webmanifest',
   './vendor/three.min.js', './vendor/OrbitControls.js', './vendor/qrcode.js', './icon-192.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {

@@ -205,7 +205,7 @@ let filter = 'all';
 const FILTERS = [['all', 'הכל'], ['free', 'פנויות'], ['use', 'בשימוש'], ['bad', 'עם תקלה'], ['tall', 'מעבדות גבוהות'], ['computers', 'כיתות מחשבים']];
 function labCard(l) {
   const s = labStatus(l.id);
-  const sub = s.open ? `${esc(s.open.openedBy)} · ${esc(s.open.cls)} · מ־${fmtT(s.open.openedAt)}` : (s.faults.length ? esc(s.faults[0].text) : (l.area ? l.area + ' מ"ר' : B.TYPES[l.type].label));
+  const sub = s.open ? `${esc(s.open.openedBy)} · ${esc(s.open.cls)} · מ־${fmtT(s.open.openedAt)}` : (s.faults.length ? esc(s.faults[0].text) : B.TYPES[l.type].label);
   return `<a class="lab" href="#lab-${l.id}"><div class="ico">${typeIc(l)}</div><div class="t"><span class="num">חדר ${l.id}</span><h3>${esc(l.name)}</h3><p>${sub}</p></div><span class="pill ${s.st === 'ok' ? '' : s.st}">${ST_TXT[s.st]}</span></a>`;
 }
 function renderList() {
@@ -256,7 +256,7 @@ function renderLab() {
   <div class="two">
     <div>
       <div class="hero">
-        <div class="hd"><div class="ico">${typeIc(l)}</div><div><span class="num">חדר ${l.id}</span><h2>${esc(l.name)}</h2><div class="meta">${l.area ? l.area + ' מ"ר · ' : ''}${l.tall ? 'גובה כפול עם יציע · ' : ''}${l.wing === 'n' ? 'צד צפוני של המסדרון' : 'צד דרומי של המסדרון'}</div></div></div>
+        <div class="hd"><div class="ico">${typeIc(l)}</div><div><span class="num">חדר ${l.id}</span><h2>${esc(l.name)}</h2>${l.tall ? '<div class="meta">מעבדה בגובה כפול, עם יציע</div>' : ''}</div></div>
         <div class="plan">${planSVG(l.id)}</div>
       </div>
       <div class="state ${s.st === 'ok' ? '' : s.st}"><div class="dot">${ic(s.st === 'ok' ? 'check' : s.st === 'bad' || s.st === 'late' ? 'warn' : 'user')}</div><div><b>${stateTxt}</b><span>${stateSub}</span></div></div>
@@ -305,6 +305,13 @@ function wireOkBad(pfx) {
 const readFault = pfx => ({ category: $(pfx + '-cat').value, severity: $(pfx + '-sev').querySelector('.on')?.dataset.v || C.SEVERITIES[1], text: $(pfx + '-txt').value.trim() });
 const nameList = () => `<datalist id="dl-names">${[...new Set(S.instructors || [])].map(n => `<option value="${esc(n)}">`).join('')}</datalist>`;
 const fullName = n => n.trim().split(/\s+/).length >= 2;
+// "HH:MM" -> the next moment with that clock time (today, or after midnight tomorrow); null if missing or over 12 hours away
+function endFrom(hhmm, now) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(hhmm || ''); if (!m) return null;
+  const d = new Date(now); d.setHours(+m[1], +m[2], 0, 0);
+  if (d.getTime() <= now) d.setDate(d.getDate() + 1);
+  return d.getTime() - now > 12 * 60 * MIN ? null : d.getTime();
+}
 
 function openOpen(labId) {
   const l = LAB[labId], m = me(), s = labStatus(labId);
@@ -345,9 +352,8 @@ function openOpen(labId) {
     if (okv === undefined) return err.textContent = 'נא לסמן אם המעבדה תקינה או שיש תקלה.';
     const fault = readFault('o');
     if (okv === '0' && fault.text.length < 3) return err.textContent = 'נא לתאר בקצרה מה התקלה.';
-    const [hh, mm] = ($('o-end').value || '').split(':').map(Number);
-    const end = new Date(); end.setHours(hh || 0, mm || 0, 0, 0);
-    if (!$('o-end').value || end < Date.now()) return err.textContent = 'נא לבחור שעת סיום מאוחרת משעה זו.';
+    const end = endFrom($('o-end').value, Date.now());
+    if (!end) return err.textContent = 'נא לבחור שעת סיום, עד 12 שעות מעכשיו.';
     if ($('o-comp').value.trim()) addComp();
     err.textContent = ''; $('go').disabled = true;
     try {
@@ -759,7 +765,7 @@ $('q').addEventListener('input', renderList);
 $('bell').onclick = openPush;
 $('filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderList(); } });
 addEventListener('hashchange', route);
-addEventListener('claude:export', e => e.detail.setRows('#list', B.LABS.map(l => { const s = labStatus(l.id); return { 'חדר': l.id, 'שם': l.name, 'שטח (מ"ר)': l.area ?? '', 'מצב': ST_TXT[s.st], 'פתוחה ע"י': s.open?.openedBy || '', 'תקלות פתוחות': s.faults.map(f => f.text).join('; ') }; })));
+addEventListener('claude:export', e => e.detail.setRows('#list', B.LABS.map(l => { const s = labStatus(l.id); return { 'חדר': l.id, 'שם': l.name, 'מצב': ST_TXT[s.st], 'פתוחה ע"י': s.open?.openedBy || '', 'תקלות פתוחות': s.faults.map(f => f.text).join('; ') }; })));
 
 function boot(hot) {
   const qs = new URLSearchParams(location.search);
