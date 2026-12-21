@@ -39,7 +39,9 @@ button{cursor:pointer}
 .bell{position:relative;border:0;background:rgba(255,255,255,.16);color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
 .bell i{position:absolute;top:7px;inset-inline-end:8px;width:9px;height:9px;border-radius:50%;background:#ffb020;display:none}.bell i.on{display:block}
 .steps{margin:8px 0 0;padding-inline-start:20px}.steps li{margin:6px 0}
-.mode{font-size:12px;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.mode{flex:none;font-size:12px;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.top>div:first-child{flex:1 1 auto;min-width:0}.top h1,.top small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){.top{gap:8px}.top small{font-size:12px}}
 .mine{display:none;position:sticky;top:calc(58px + var(--st));z-index:25;margin:0;padding:10px 16px;background:var(--pri2);border-bottom:1px solid var(--line);align-items:center;gap:10px}
 .mine.on{display:flex}
 .mine.late{background:var(--badbg)}
@@ -179,7 +181,6 @@ th{color:var(--mute);font-weight:600;font-size:13px}
 <body>
 <header class="top">
   <div><h1>בקרת מעבדות</h1><small>מבנה המעבדות B · המכללה הטכנולוגית לתעופה וחלל, כרמיאל</small></div>
-  <div class="sp"></div>
   <span class="mode" id="mode">טוען…</span>
   <button class="bell" id="bell" aria-label="הודעות פוש"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 7 2 7H4s2-2 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="bell-dot"></i></button>
 </header>

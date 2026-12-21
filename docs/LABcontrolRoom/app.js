@@ -127,7 +127,7 @@ const isMine = s => s && (mine().includes(s.id) || (me().name && s.openedBy === 
 async function refresh() {
   try {
     S = await api('getState');
-    $('mode').textContent = MODE === 'demo' ? 'תצוגה עם נתוני דוגמה' : 'מחובר';
+    $('mode').textContent = MODE === 'demo' ? 'נתוני דוגמה' : 'מחובר';
   } catch (e) {
     $('mode').textContent = 'אין חיבור';
     toast('לא הצלחתי לטעון נתונים: ' + e.message);
