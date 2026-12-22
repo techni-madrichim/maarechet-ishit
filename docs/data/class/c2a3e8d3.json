@@ -1,6 +1,6 @@
 {
  "class": "י' - 4",
- "updated": "2026-12-22T08:20+02:00",
+ "updated": "2026-12-22T08:40+02:00",
  "days": [
   {
    "date": "2026-12-20",
@@ -645,60 +645,80 @@
    "hour": 5,
    "start": "11:30",
    "end": "12:15",
-   "lessons": [
+   "lessons": [],
+   "changes": [
+    {
+     "type": "מילוי מקום",
+     "text": "נגרין משה <- יעקובי עוזיאל 65 י-4"
+    }
+   ],
+   "removed": [
     {
      "subject": "מבוא להנדסת אלקטרוניקה",
      "room": "65 י-4",
      "teacher": "נגרין משה"
     }
-   ],
-   "changes": [],
-   "removed": []
+   ]
   },
   {
    "date": "2026-12-22",
    "hour": 6,
    "start": "12:15",
    "end": "13:00",
-   "lessons": [
+   "lessons": [],
+   "changes": [
+    {
+     "type": "ביטול / שעה חופשית",
+     "text": "ביטול ספרות, שויד הודיה"
+    }
+   ],
+   "removed": [
     {
      "subject": "ספרות",
      "room": "65 י-4",
      "teacher": "שויד הודיה"
     }
-   ],
-   "changes": [],
-   "removed": []
+   ]
   },
   {
    "date": "2026-12-22",
    "hour": 7,
    "start": "13:40",
    "end": "14:25",
-   "lessons": [
+   "lessons": [],
+   "changes": [
+    {
+     "type": "ביטול / שעה חופשית",
+     "text": "ביטול ספרות, שויד הודיה"
+    }
+   ],
+   "removed": [
     {
      "subject": "ספרות",
      "room": "65 י-4",
      "teacher": "שויד הודיה"
     }
-   ],
-   "changes": [],
-   "removed": []
+   ]
   },
   {
    "date": "2026-12-22",
    "hour": 8,
    "start": "14:25",
    "end": "15:10",
-   "lessons": [
+   "lessons": [],
+   "changes": [
+    {
+     "type": "ביטול / שעה חופשית",
+     "text": "ביטול אזרחות, ויטמן רון"
+    }
+   ],
+   "removed": [
     {
      "subject": "אזרחות",
      "room": "65 י-4",
      "teacher": "ויטמן רון"
     }
-   ],
-   "changes": [],
-   "removed": []
+   ]
   },
   {
    "date": "2026-12-22",
