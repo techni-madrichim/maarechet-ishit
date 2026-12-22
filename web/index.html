@@ -1788,8 +1788,10 @@ function startApp(DATA, TEAM) {
   }
   // A period with no lesson left is "off" only when no exam or event took its place.
   function slotEvent(sl) { return sl.changes.filter(function (c) { return /מבחן|אירוע|טיול|פעילות/.test(c.type || ""); })[0]; }
+  // A substitute covering the period: the lesson happens, with another teacher.
+  function slotSub(sl) { return sl.changes.filter(function (c) { return /מילוי מקום/.test(c.type || ""); })[0]; }
   function slotState(sl) {
-    var ev = slotEvent(sl), off = !sl.lessons.length && sl.removed.length && !ev;
+    var ev = slotEvent(sl), off = !sl.lessons.length && sl.removed.length && !ev && !slotSub(sl);
     return { off: off, ev: ev, chg: !off && (sl.changes.length || sl.removed.length) };
   }
   function clsDay(f, date) {
@@ -1812,7 +1814,8 @@ function startApp(DATA, TEAM) {
       var gone = x.lessons.length ? x.removed.filter(function (r) { return !x.changes.some(function (c) { return String(c.text || "").indexOf(r.teacher) >= 0 && /מילוי מקום/.test(c.type || ""); }); }) : [];
       var evOnly = st.ev && !x.lessons.length;  // the whole class sits an exam or has an event: that is the period
       if (evOnly) title = (st.ev.type === "מבחן" ? "📝 " : "📅 ") + st.ev.type + ": " + fill(st.ev.text);
-      var flag = st.off ? "לא מתקיים" : evOnly ? "במקום " + subs.join(" / ") : gone.length ? "בוטל: " + gone[0].subject + " · " + gone[0].teacher + (gone.length > 1 ? " ועוד " + (gone.length - 1) : "") + " · השאר כרגיל"
+      var sub = !x.lessons.length && slotSub(x);
+      var flag = st.off ? "לא מתקיים" : sub ? "מילוי מקום: " + fill(sub.text) : evOnly ? "במקום " + subs.join(" / ") : gone.length ? "בוטל: " + gone[0].subject + " · " + gone[0].teacher + (gone.length > 1 ? " ועוד " + (gone.length - 1) : "") + " · השאר כרגיל"
         : x.changes.length ? x.changes[0].type + ": " + fill(x.changes[0].text) : x.removed.length ? "חלק מהשיעורים בוטלו" : "";
       var more = shown.map(function (l) { return '<div class="ln"><b>' + esc(l.subject) + '</b><span>' + esc(l.teacher) + (l.room ? " · חדר " + esc(l.room) : "") + '</span></div>'; }).join("") +
         x.changes.slice(st.off ? 0 : 1).map(function (c) { return '<div class="ln"><b style="color:var(--warn)">' + esc(c.type) + '</b><span>' + esc(fill(c.text)) + '</span></div>'; }).join("") +

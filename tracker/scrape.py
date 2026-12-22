@@ -261,7 +261,9 @@ def homeroom_info(raw, class_name):
     # The last period with an actual lesson: an all-day event otherwise reads as a full school day.
     for _, cell in current:
         info = days.get(cell["date"])
-        if info is not None and cell["lessons"] and cell["hour"] is not None:
+        # a period a substitute covers still has a lesson, even when the school site lists no lesson in it
+        held = cell["lessons"] or any("מילוי מקום" in (ch.get("type") or "") for ch in cell["changes"])
+        if info is not None and held and cell["hour"] is not None:
             if not info.get("last_lesson") or cell["hour"] > info["last_lesson"]["hour"]:
                 info["last_lesson"] = {"hour": cell["hour"], "end": cell["end"]}
     for info in days.values():
