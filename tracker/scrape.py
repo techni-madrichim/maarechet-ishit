@@ -258,11 +258,16 @@ def homeroom_info(raw, class_name):
         for ch in cell["changes"]:
             days.setdefault(cell["date"], {"end": None, "regular_end": None, "removed": [], "changes": []})["changes"].append(
                 {"hour": cell["hour"], "type": ch["type"], "text": ch["text"]})
-    # The last period with an actual lesson: an all-day event otherwise reads as a full school day.
+    # The last period the class is in school: a lesson, a substitute, or an exam or event in place of a regular
+    # lesson (events are part of the day, Adam, Dec 23). An event past the regular end (an all-day trip) does not
+    # stretch the day.
     for _, cell in current:
         info = days.get(cell["date"])
-        # a period a substitute covers still has a lesson, even when the school site lists no lesson in it
-        held = cell["lessons"] or any("מילוי מקום" in (ch.get("type") or "") for ch in cell["changes"])
+        reg = (info or {}).get("regular_end") or {}
+        types = " ".join(ch.get("type") or "" for ch in cell["changes"])
+        held = (cell["lessons"] or "מילוי מקום" in types
+                or (any(k in types for k in ("מבחן", "אירוע", "טיול", "פעילות"))
+                    and reg.get("hour") is not None and cell["hour"] is not None and cell["hour"] <= reg["hour"]))
         if info is not None and held and cell["hour"] is not None:
             if not info.get("last_lesson") or cell["hour"] > info["last_lesson"]["hour"]:
                 info["last_lesson"] = {"hour": cell["hour"], "end": cell["end"]}
