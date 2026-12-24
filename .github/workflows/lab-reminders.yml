@@ -1,0 +1,33 @@
+name: Lab close reminders
+
+# The lab-control app (docs/LABcontrolRoom): reminds whoever opened a lab that is still open.
+# Separate from "Update timetables"; it only reads and changes nothing in the repository.
+on:
+  schedule:
+    # Sunday-Friday, about every 10 minutes from 06:00 to 20:00 Israel time (UTC+2/UTC+3).
+    - cron: "*/10 3-17 * * 0-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-reminders
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send close reminders
+        continue-on-error: true
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: |
+          if [ -n "$PUSH_TOKEN" ] && [ -n "$VAPID_PRIVATE_KEY" ]; then pip install -q pywebpush==2.5.0 && python3 tracker/lab_push.py; else echo "notifications not set up"; fi
