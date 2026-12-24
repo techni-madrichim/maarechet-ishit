@@ -38,6 +38,7 @@ function handle(req) {
   if (a === 'duty_get') return dutyGet(req);
   if (a === 'duty_set' || a === 'duty_clear') return dutySet(req);
   if (String(a || '').indexOf('dl_') === 0) return duchlan(req);
+  if (String(a || '').indexOf('lab_') === 0) return labs_(req);  // בקרת מעבדות, separate tabs
   var name = clean(req.name);
   var staff = staffList();
   var me = staff.filter(function (p) { return p.name === name; })[0];
@@ -608,4 +609,143 @@ function dlPushFeed_() {
 function setup() {
   var ss = store();
   Logger.log('הגיליון הפרטי מוכן: ' + ss.getUrl());
+}
+
+// ---- בקרת מעבדות (the lab-control app in docs/LABcontrolRoom)
+//
+// A separate app for the labs building. Its actions all start with "lab_", it keeps its own tabs
+// ("מעבדות - ..."), and it reads nothing of the staff data. Names are typed by the instructors.
+// Reminders go out from tracker/lab_push.py, which asks "lab_feed" with the notification key.
+
+var LAB_IDS = ['219', '218', '221', '220', '217', '206', '209', '207', '201', '202', '203', '204', '311', '310', '312', '205', '208', '210'];
+var LAB_S_TAB = 'מעבדות - שיעורים', LAB_F_TAB = 'מעבדות - תקלות', LAB_D_TAB = 'מעבדות - מכשירים';
+var LAB_S_HEAD = ['מזהה', 'חדר', 'נפתחה', 'נפתחה ע"י', 'כיתה', 'מלווים', 'תזכורת ב', 'תקינה בכניסה', 'תקלה בכניסה', 'נסגרה', 'נסגרה ע"י', 'תקינה ביציאה', 'סעיפי בדיקה', 'תקלה ביציאה', 'תזכורת 1', 'תזכורת 2'];
+var LAB_F_HEAD = ['מזהה', 'חדר', 'שיעור', 'דווח', 'ע"י', 'שלב', 'סוג', 'חומרה', 'תיאור', 'סטטוס', 'טופל', 'טופל ע"י', 'מה נעשה'];
+var LAB_D_HEAD = ['שם', 'כתובת', 'מנוי', 'עודכן'];
+var LAB_REMIND_MIN = 120, LAB_SECOND_MIN = 45;
+
+function labs_(req) {
+  try {
+    var a = String(req.action), p = req.p || {};
+    if (a === 'lab_getState') return labState_();
+    if (a === 'lab_openLab') return labOpen_(p);
+    if (a === 'lab_closeLab') return labClose_(p);
+    if (a === 'lab_reportFault') return labFaultNew_(p);
+    if (a === 'lab_resolveFault') return labFaultFix_(p);
+    if (a === 'lab_saveSub') return labSaveSub_(p);
+    if (a === 'lab_feed' || a === 'lab_mark' || a === 'lab_dropSub') return labFeed_(req);
+    return { ok: false, error: 'unknown action' };
+  } catch (err) {
+    return { ok: false, error: String(err && err.message || err) };
+  }
+}
+
+function labTxt_(s, n) { s = clean(s).slice(0, n || MAX_TEXT); return /^[=+\-@]/.test(s) ? "'" + s : s; }
+function labName_(s) { var n = labTxt_(s, 60); if (n.split(' ').length < 2) throw new Error('נא למלא שם מלא'); return n; }
+function labMs_(v) { return v instanceof Date ? v.getTime() : (Number(v) || 0); }
+function labYes_(v) { return v === true || String(v) === 'כן'; }
+function labRows_(name, head) {
+  var tab = ensureSheet(name, head), n = tab.getLastRow();
+  return { tab: tab, rows: n < 2 ? [] : tab.getRange(2, 1, n - 1, head.length).getValues() };
+}
+function labSession_(r, i) {
+  return { _row: i + 2, id: String(r[0]), labId: String(r[1]), openedAt: labMs_(r[2]), openedBy: String(r[3]), cls: String(r[4]),
+           companions: r[5] ? String(r[5]).split(/\s*,\s*/) : [], plannedEnd: labMs_(r[6]), openOk: labYes_(r[7]),
+           closedAt: labMs_(r[9]) || null, closedBy: String(r[10] || ''), closeOk: labYes_(r[11]), checklist: Number(r[12]) || 0,
+           remind1: labMs_(r[14]), remind2: labMs_(r[15]) };
+}
+function labFault_(r, i) {
+  return { _row: i + 2, id: String(r[0]), labId: String(r[1]), sessionId: String(r[2]), at: labMs_(r[3]), by: String(r[4]), phase: String(r[5]),
+           category: String(r[6]), severity: String(r[7]), text: String(r[8]), status: String(r[9]) === 'טופל' ? 'fixed' : 'open',
+           fixedAt: labMs_(r[10]) || null, fixedBy: String(r[11] || '') };
+}
+function labStrip_(o) { var c = {}; for (var k in o) if (k.charAt(0) !== '_' && k !== 'remind1' && k !== 'remind2') c[k] = o[k]; return c; }
+
+function labState_() {
+  var ses = labRows_(LAB_S_TAB, LAB_S_HEAD).rows.map(labSession_);
+  var fl = labRows_(LAB_F_TAB, LAB_F_HEAD).rows.map(labFault_);
+  var open = ses.filter(function (s) { return !s.closedAt; }), done = ses.filter(function (s) { return s.closedAt; }).slice(-400);
+  var fo = fl.filter(function (f) { return f.status !== 'fixed'; }), ff = fl.filter(function (f) { return f.status === 'fixed'; }).slice(-200);
+  var names = {};
+  ses.slice(-300).forEach(function (s) { names[s.openedBy] = 1; (s.companions || []).forEach(function (c) { if (c) names[c] = 1; }); });
+  return { ok: true, sessions: open.concat(done).map(labStrip_), faults: fo.concat(ff).map(labStrip_), instructors: Object.keys(names), now: Date.now() };
+}
+
+function labOpen_(p) {
+  var lab = String(p.labId || '');
+  if (LAB_IDS.indexOf(lab) < 0) throw new Error('מעבדה לא מוכרת');
+  var name = labName_(p.name), d = labRows_(LAB_S_TAB, LAB_S_HEAD);
+  var cur = d.rows.map(labSession_).filter(function (s) { return s.labId === lab && !s.closedAt; })[0];
+  if (cur) throw new Error('המעבדה כבר פתוחה על שם ' + cur.openedBy);
+  var now = Date.now(), id = Utilities.getUuid().slice(0, 12), comps = (p.companions || []).slice(0, 8).map(function (c) { return labTxt_(c, 60); });
+  var fault = p.ok ? '' : labTxt_(p.fault && p.fault.text, 300), end = now + LAB_REMIND_MIN * 60000;
+  d.tab.appendRow([id, lab, new Date(now), name, labTxt_(p.cls, 20), comps.join(', '), new Date(end), p.ok ? 'כן' : 'לא', fault, '', '', '', '', '', '', '']);
+  if (!p.ok) labFaultAdd_(lab, id, name, 'open', p.fault);
+  return { ok: true, id: id, labId: lab, openedAt: now, openedBy: name, cls: labTxt_(p.cls, 20), companions: comps, plannedEnd: end, openOk: !!p.ok };
+}
+
+function labClose_(p) {
+  var d = labRows_(LAB_S_TAB, LAB_S_HEAD), sid = String(p.sessionId || '');
+  var s = d.rows.map(labSession_).filter(function (x) { return x.id === sid; })[0];
+  if (!s || s.closedAt) throw new Error('המעבדה כבר נסגרה');
+  var name = labName_(p.name), fault = p.ok ? '' : labTxt_(p.fault && p.fault.text, 300);
+  d.tab.getRange(s._row, 10, 1, 5).setValues([[new Date(), name, p.ok ? 'כן' : 'לא', Number(p.checklist) || 0, fault]]);
+  if (!p.ok) labFaultAdd_(s.labId, s.id, name, 'close', p.fault);
+  return { ok: true, id: s.id, closedAt: Date.now() };
+}
+
+function labFaultAdd_(lab, sid, by, phase, f) {
+  f = f || {};
+  var id = Utilities.getUuid().slice(0, 12);
+  ensureSheet(LAB_F_TAB, LAB_F_HEAD).appendRow([id, lab, sid, new Date(), by, phase, labTxt_(f.category, 40), labTxt_(f.severity, 40), labTxt_(f.text, 300), 'פתוחה', '', '', '']);
+  return { ok: true, id: id };
+}
+function labFaultNew_(p) {
+  var lab = String(p.labId || '');
+  if (LAB_IDS.indexOf(lab) < 0) throw new Error('מעבדה לא מוכרת');
+  var f = p.fault || {};
+  if (clean(f.text).length < 3) throw new Error('נא לתאר את התקלה');
+  return labFaultAdd_(lab, '', labName_(p.name), 'adhoc', f);
+}
+function labFaultFix_(p) {
+  var d = labRows_(LAB_F_TAB, LAB_F_HEAD), fid = String(p.id || '');
+  var f = d.rows.map(labFault_).filter(function (x) { return x.id === fid; })[0];
+  if (!f) throw new Error('התקלה לא נמצאה');
+  d.tab.getRange(f._row, 10, 1, 4).setValues([['טופל', new Date(), labTxt_(p.name, 60), labTxt_(p.note, 200)]]);
+  return { ok: true, id: f.id };
+}
+
+function labSaveSub_(p) {
+  var sub = p.sub || {}, name = labName_(p.name);
+  if (!sub.endpoint || !/^https:\/\//.test(sub.endpoint)) return { ok: false, error: 'bad subscription' };
+  var tab = ensureSheet(LAB_D_TAB, LAB_D_HEAD), at = findRow(tab, 2, sub.endpoint);
+  if (at > 0) tab.deleteRow(at);
+  tab.appendRow([name, sub.endpoint, JSON.stringify(sub), new Date()]);
+  return { ok: true };
+}
+
+/** For tracker/lab_push.py only: reminders that are due, and marking them sent. Needs the notification key. */
+function labFeed_(req) {
+  var key = String(setting('מפתח התראות') || '');
+  if (!key || String(req.token || '') !== key) { Utilities.sleep(800); return { ok: false, error: 'wrong token' }; }
+  if (req.action === 'lab_dropSub') {
+    var dt = ensureSheet(LAB_D_TAB, LAB_D_HEAD), at = findRow(dt, 2, String(req.endpoint || ''));
+    if (at > 0) dt.deleteRow(at);
+    return { ok: true };
+  }
+  var d = labRows_(LAB_S_TAB, LAB_S_HEAD);
+  if (req.action === 'lab_mark') {
+    var s = d.rows.map(labSession_).filter(function (x) { return x.id === String(req.id || ''); })[0];
+    if (s) d.tab.getRange(s._row, req.kind === 2 ? 16 : 15).setValue(new Date());
+    return { ok: true };
+  }
+  var now = Date.now(), subs = labRows_(LAB_D_TAB, LAB_D_HEAD).rows, due = [];
+  d.rows.map(labSession_).forEach(function (s) {
+    if (s.closedAt || !s.plannedEnd || now < s.plannedEnd) return;
+    var kind = !s.remind1 ? 1 : (!s.remind2 && now >= s.plannedEnd + LAB_SECOND_MIN * 60000 ? 2 : 0);
+    if (!kind) return;
+    var mine = subs.filter(function (r) { return clean(r[0]) === clean(s.openedBy) && r[2]; }).map(function (r) { return JSON.parse(r[2]); });
+    due.push({ id: s.id, labId: s.labId, openedBy: s.openedBy, cls: s.cls, openedAt: s.openedAt, kind: kind, subs: mine });
+  });
+  return { ok: true, due: due };
 }

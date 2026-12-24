@@ -1,5 +1,5 @@
 // בקרת מעבדות: שומר את האפליקציה במכשיר ומציג הודעות פוש
-const CACHE = 'labctl-v6';
+const CACHE = 'labctl-v7';
 const CORE = ['./', './index.html', './app.js', './data.js', './config.js', './push.js', './manifest.webmanifest',
   './vendor/three.min.js', './vendor/OrbitControls.js', './vendor/qrcode.js', './icon-192.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let p = {};
   try { p = e.data ? e.data.json() : {}; } catch (_) { p = { data: { body: e.data && e.data.text() } }; }
-  const d = p.data || {}, n = p.notification || {};
+  const d = p.data || p, n = p.notification || {};
   const title = d.title || n.title || 'בקרת מעבדות';
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || n.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined,

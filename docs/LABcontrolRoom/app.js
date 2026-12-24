@@ -103,8 +103,8 @@ const demo = {
 const api = (fn, payload = {}) => {
   if (MODE === 'demo') return new Promise((res, rej) => { try { res(demo[fn](payload)); } catch (e) { rej(e); } });
   if (MODE === 'gas') return new Promise((res, rej) => google.script.run.withSuccessHandler(r => r && r.error ? rej(new Error(r.error)) : res(r)).withFailureHandler(rej).api(fn, payload));
-  return fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, payload }) })
-    .then(r => r.json()).then(r => { if (r.error) throw new Error(r.error); return r; });
+  return fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lab_' + fn, p: payload }) })
+    .then(r => r.json()).then(r => { if (r.ok === false || r.error) throw new Error(r.error || 'שגיאה בשרת'); return r; });
 };
 
 /* ---------- state ---------- */
