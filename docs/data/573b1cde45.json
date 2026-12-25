@@ -10,45 +10,11 @@
  "summary_sent": "",
  "latest": {
   "homeroom": null,
-  "scraped_at": "2026-12-24T20:30+02:00",
+  "scraped_at": "2026-12-25T20:30+02:00",
   "class_end": {},
   "site_update": "מעודכן ל: 24.12.2026, שעה: 14:58",
   "class_count": 30,
   "days": [
-   {
-    "date": "2026-12-20",
-    "weekday": "יום ראשון",
-    "holidays": [
-     "עשרה בטבת"
-    ]
-   },
-   {
-    "date": "2026-12-21",
-    "weekday": "יום שני",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-22",
-    "weekday": "יום שלישי",
-    "holidays": [
-     "ציון יום זאב ז'בוטינסקי"
-    ]
-   },
-   {
-    "date": "2026-12-23",
-    "weekday": "יום רביעי",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-24",
-    "weekday": "יום חמישי",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-25",
-    "weekday": "יום שישי",
-    "holidays": []
-   },
    {
     "date": "2026-12-27",
     "weekday": "יום ראשון",
@@ -78,137 +44,39 @@
     "date": "2027-01-01",
     "weekday": "יום שישי",
     "holidays": []
+   },
+   {
+    "date": "2027-01-03",
+    "weekday": "יום ראשון",
+    "holidays": []
+   },
+   {
+    "date": "2027-01-04",
+    "weekday": "יום שני",
+    "holidays": []
+   },
+   {
+    "date": "2027-01-05",
+    "weekday": "יום שלישי",
+    "holidays": []
+   },
+   {
+    "date": "2027-01-06",
+    "weekday": "יום רביעי",
+    "holidays": []
+   },
+   {
+    "date": "2027-01-07",
+    "weekday": "יום חמישי",
+    "holidays": []
+   },
+   {
+    "date": "2027-01-08",
+    "weekday": "יום שישי",
+    "holidays": []
    }
   ],
   "lessons": [
-   {
-    "date": "2026-12-20",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "צוות תיכון שבועי",
-    "status": "regular",
-    "manual": true,
-    "classes": [
-     "חדר דיונים - מנהל התיכון"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-20",
-    "hour": 4,
-    "start": "10:40",
-    "end": "11:25",
-    "subject": "צוות תיכון שבועי",
-    "status": "regular",
-    "manual": true,
-    "classes": [
-     "חדר דיונים - מנהל התיכון"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-20",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "שיחת צוות ט'",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-21",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "מעבדת תקשורת מחשבים ובקרה",
-    "status": "regular",
-    "classes": [
-     "יד'- 3"
-    ],
-    "rooms": [
-     "89 יד-3"
-    ],
-    "co_teachers": [
-     {
-      "name": "אסולין אושרת",
-      "room": ""
-     },
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-22",
-    "hour": 2,
-    "start": "08:55",
-    "end": "09:40",
-    "subject": "קפ\"ק מורחב",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-22",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "קפ\"ק מורחב",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-24",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "צוות רכזים פדגוגי",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-24",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "צוות אילוצי מערכת",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
    {
     "date": "2026-12-27",
     "hour": 3,
@@ -325,6 +193,134 @@
    },
    {
     "date": "2026-12-31",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "צוות אילוצי מערכת",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-03",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "צוות תיכון שבועי",
+    "status": "regular",
+    "manual": true,
+    "classes": [
+     "חדר דיונים - מנהל התיכון"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-03",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "צוות תיכון שבועי",
+    "status": "regular",
+    "manual": true,
+    "classes": [
+     "חדר דיונים - מנהל התיכון"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-03",
+    "hour": 9,
+    "start": "15:15",
+    "end": "16:00",
+    "subject": "שיחת צוות ט'",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-04",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "מעבדת תקשורת מחשבים ובקרה",
+    "status": "regular",
+    "classes": [
+     "יד'- 3"
+    ],
+    "rooms": [
+     "89 יד-3"
+    ],
+    "co_teachers": [
+     {
+      "name": "אסולין אושרת",
+      "room": ""
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-05",
+    "hour": 2,
+    "start": "08:55",
+    "end": "09:40",
+    "subject": "קפ\"ק מורחב",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-05",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "קפ\"ק מורחב",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-07",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "צוות רכזים פדגוגי",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-07",
     "hour": 6,
     "start": "12:15",
     "end": "13:00",
@@ -1549,7 +1545,7 @@
    "date": "2026-12-27",
    "weekday": "יום ראשון",
    "holidays": [],
-   "recorded_at": "2026-12-24T20:30+02:00",
+   "recorded_at": "2026-12-25T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-27",
@@ -1603,7 +1599,7 @@
    "date": "2026-12-28",
    "weekday": "יום שני",
    "holidays": [],
-   "recorded_at": "2026-12-24T20:30+02:00",
+   "recorded_at": "2026-12-25T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-28",
@@ -1637,7 +1633,7 @@
    "date": "2026-12-29",
    "weekday": "יום שלישי",
    "holidays": [],
-   "recorded_at": "2026-12-24T20:30+02:00",
+   "recorded_at": "2026-12-25T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-29",
@@ -1673,14 +1669,14 @@
    "date": "2026-12-30",
    "weekday": "יום רביעי",
    "holidays": [],
-   "recorded_at": "2026-12-24T20:30+02:00",
+   "recorded_at": "2026-12-25T20:30+02:00",
    "lessons": []
   },
   {
    "date": "2026-12-31",
    "weekday": "יום חמישי",
    "holidays": [],
-   "recorded_at": "2026-12-24T20:30+02:00",
+   "recorded_at": "2026-12-25T20:30+02:00",
    "lessons": [
     {
      "date": "2026-12-31",
@@ -1716,79 +1712,185 @@
    "date": "2027-01-01",
    "weekday": "יום שישי",
    "holidays": [],
-   "recorded_at": "2026-12-24T20:30+02:00",
+   "recorded_at": "2026-12-25T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2027-01-03",
+   "weekday": "יום ראשון",
+   "holidays": [],
+   "recorded_at": "2026-12-25T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2027-01-03",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "צוות תיכון שבועי",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "חדר דיונים - מנהל התיכון"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-03",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "צוות תיכון שבועי",
+     "status": "regular",
+     "manual": true,
+     "classes": [
+      "חדר דיונים - מנהל התיכון"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-03",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "שיחת צוות ט'",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "weekday": "יום שני",
+   "holidays": [],
+   "recorded_at": "2026-12-25T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2027-01-04",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "מעבדת תקשורת מחשבים ובקרה",
+     "status": "regular",
+     "classes": [
+      "יד'- 3"
+     ],
+     "rooms": [
+      "89 יד-3"
+     ],
+     "co_teachers": [
+      {
+       "name": "אסולין אושרת",
+       "room": ""
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "weekday": "יום שלישי",
+   "holidays": [],
+   "recorded_at": "2026-12-25T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2027-01-05",
+     "hour": 2,
+     "start": "08:55",
+     "end": "09:40",
+     "subject": "קפ\"ק מורחב",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-05",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "קפ\"ק מורחב",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "weekday": "יום רביעי",
+   "holidays": [],
+   "recorded_at": "2026-12-25T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2027-01-07",
+   "weekday": "יום חמישי",
+   "holidays": [],
+   "recorded_at": "2026-12-25T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2027-01-07",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "צוות רכזים פדגוגי",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-07",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "צוות אילוצי מערכת",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "weekday": "יום שישי",
+   "holidays": [],
+   "recorded_at": "2026-12-25T20:30+02:00",
    "lessons": []
   }
  ],
  "grade_agenda": [
-  {
-   "kind": "אירוע",
-   "date": "2026-12-24",
-   "title": "תגבור מתמטיקה",
-   "hours": [
-    2,
-    2
-   ],
-   "text": "24.12.2026, תגבור מתמטיקה שיעור 2 לכיתות: ט'-2, חדר: 76 ט-2",
-   "my_classes": [
-    "ט' - 2"
-   ],
-   "my_lessons": []
-  },
-  {
-   "kind": "אירוע",
-   "date": "2026-12-24",
-   "title": "תדריך לשכבה ט' בחדת",
-   "hours": [
-    3,
-    3
-   ],
-   "text": "24.12.2026, תדריך לשכבה ט' בחדת שיעור 3 לכיתות: ט'-1...ט'-5",
-   "my_classes": [
-    "ט' - 1",
-    "ט' - 2",
-    "ט' - 3",
-    "ט' - 4",
-    "ט' - 5"
-   ],
-   "my_lessons": []
-  },
-  {
-   "kind": "אירוע",
-   "date": "2026-12-24",
-   "title": "חניכים ירוקים - אלכוהול, שכבה ט'",
-   "hours": [
-    4,
-    4
-   ],
-   "text": "24.12.2026, חניכים ירוקים - אלכוהול, שכבה ט' שיעור 4 לכיתות: ט'-1...ט'-5",
-   "my_classes": [
-    "ט' - 1",
-    "ט' - 2",
-    "ט' - 3",
-    "ט' - 4",
-    "ט' - 5"
-   ],
-   "my_lessons": []
-  },
-  {
-   "kind": "מבחן",
-   "date": "2026-12-24",
-   "title": "מבחן בהסטוריה שכבה ט'",
-   "hours": [
-    5,
-    6
-   ],
-   "text": "24.12.2026, מבחן בהסטוריה שכבה ט' משיעור 5 עד שיעור 6 לכיתות: ט'-1 בקבוצה של לאוקומוביץ דיאנה, חדר: 84 הקבצה ט1",
-   "my_classes": [
-    "ט' - 1",
-    "ט' - 2",
-    "ט' - 3",
-    "ט' - 4",
-    "ט' - 5"
-   ],
-   "my_lessons": []
-  },
   {
    "kind": "אירוע",
    "date": "2026-12-27",
@@ -1893,7 +1995,7 @@
     3,
     4
    ],
-   "text": "04.01.2027, מבחן בתנך לשכבה ט משיעור 3 עד שיעור 4 לכיתות: ט'-1 בקבוצה של עובדיה לירון, חדר: 79 ט-1",
+   "text": "04.01.2027, מבחן בתנך לשכבה ט משיעור 3 עד שיעור 4 לכיתות: ט'-1 בקבוצה של רביבו ליזה",
    "my_classes": [
     "ט' - 1",
     "ט' - 2",
@@ -2073,7 +2175,7 @@
     3,
     4
    ],
-   "text": "08.02.2027, מבחן בתנ\"ך שכבה ט' משיעור 3 עד שיעור 4 לכיתות: ט'-1 בקבוצה של רביבו ליזה",
+   "text": "08.02.2027, מבחן בתנ\"ך שכבה ט' משיעור 3 עד שיעור 4 לכיתות: ט'-1 בקבוצה של עובדיה לירון, חדר: 79 ט-1",
    "my_classes": [
     "ט' - 1",
     "ט' - 2",
@@ -2177,7 +2279,7 @@
     3,
     4
    ],
-   "text": "22.02.2027, מבחן בלשון שכבה ט משיעור 3 עד שיעור 4 לכיתות: ט'-1 בקבוצה של חתן בכר הילה, חדר: 79 ט-1",
+   "text": "22.02.2027, מבחן בלשון שכבה ט משיעור 3 עד שיעור 4 לכיתות: ט'-1...ט'-5 בקבוצה של מורד סימה",
    "my_classes": [
     "ט' - 1",
     "ט' - 2",
