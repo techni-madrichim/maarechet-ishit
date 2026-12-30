@@ -19,7 +19,7 @@ import re
 import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import date as date_cls, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -380,8 +380,11 @@ def build_duty(raw, now, people, team_defs):
                 if "מילוי מקום" in (c.get("type") or "") and m and m.group(1).strip() == person["name"]:
                     absent.setdefault(l["date"], set()).add(person["name"])
     known = {p["name"] for p in people}
-    # Only today's list: it is made on the first run of the morning and kept up to date through the day.
-    dates = [today] if today in raw["days"] and now.weekday() in (6, 0, 1, 2, 3) else []
+    # Today's list and the next school day's (Adam, Dec 30): made on the morning run and kept up to date
+    # through the day. Tomorrow's is a forecast that the next updates refine; only days that have come
+    # go into the history and the fairness table.
+    school = sorted(d for d in raw["days"] if d >= today and date_cls.fromisoformat(d).weekday() in (6, 0, 1, 2, 3))
+    dates = school[:2]
     grade_hours = {}
     for (date, hour), entries in raw["slots"].items():
         if hour is None:
@@ -446,7 +449,6 @@ def build_duty(raw, now, people, team_defs):
     catch_up(count, lambda g: sum(len(s["people"]) for s in g.get("slots", [])))
     catch_up(rel_count, lambda g: sum(len(r["people"]) for r in g.get("releases", []) if r.get("why") == "פנוי"))
     days = {}
-    edits = duty_edits(today, prev.get(today, {}))
 
     duty_at = {}  # person -> the periods they already have duty in today (6.5 is the lunch break)
 
@@ -461,6 +463,7 @@ def build_duty(raw, now, people, team_defs):
         return free[0] if free else None
 
     for date in dates:
+        edits = duty_edits(date, prev.get(date, {}))
         day_out, taken_at = {}, {}
         duty_at.clear()
         for (grade, h, role), e in edits.items():  # hand-made choices come first
@@ -531,7 +534,7 @@ def build_duty(raw, now, people, team_defs):
                       "days": {d: {g: {"team": v["team"], "slots": v["slots"], "members": v["members"], "free_at": v["free_at"], "releases": v["releases"], "away": v["away"]}
                                    for g, v in day.items()} for d, day in days.items()}})
     # Keep about two months of days; the monthly reports below are kept for good.
-    hist.update(days)
+    hist.update({d: v for d, v in days.items() if d <= today})
     keep_from = (now.date().replace(day=1) - timedelta(days=1)).replace(day=1).isoformat()
     hist = {d: v for d, v in sorted(hist.items()) if d >= keep_from}
     write_json(hist_path, {"updated": now.isoformat(timespec="minutes"), "days": hist})

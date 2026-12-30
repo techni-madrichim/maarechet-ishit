@@ -896,15 +896,33 @@ function dutyEdits(api, date) {
 // the engine's answer, which can take a few seconds, updates it when it comes.
 function dutyLoad(api, date, fetchJSON, show) {
   return fetchJSON("data/duty.json").then(function (d) {
-    var base = JSON.stringify(d), key = "duty-edits-" + date, cached = [];
-    try { cached = JSON.parse(dGet(key) || "[]"); } catch (e) {}
-    var first = JSON.parse(base); dutyApply(first, date, cached); show(first);
-    return dutyEdits(api, date).then(function (edits) {
-      if (JSON.stringify(edits) === JSON.stringify(cached)) return;
-      dSet(key, JSON.stringify(edits));
-      var fresh = JSON.parse(base); dutyApply(fresh, date, edits); show(fresh);
-    });
+    var base = JSON.stringify(d), dates = dutyDates(d, date), got = {};
+    dates.forEach(function (x) { try { got[x] = JSON.parse(dGet("duty-edits-" + x) || "[]"); } catch (e) { got[x] = []; } });
+    var draw = function () { var c = JSON.parse(base); dates.forEach(function (x) { dutyApply(c, x, got[x]); }); show(c); };
+    draw();
+    return Promise.all(dates.map(function (x) {
+      return dutyEdits(api, x).then(function (edits) {
+        if (JSON.stringify(edits) === JSON.stringify(got[x])) return false;
+        dSet("duty-edits-" + x, JSON.stringify(edits)); got[x] = edits; return true;
+      });
+    })).then(function (ch) { if (ch.some(Boolean)) draw(); });
   });
+}
+// The days the list has, from today on: today and the next school day.
+function dutyDates(duty, today) {
+  return Object.keys((duty && duty.days) || {}).filter(function (x) { return x >= today && Object.keys(duty.days[x]).length; }).sort().slice(0, 2);
+}
+function dutyDayName(d, today) {
+  if (d === today) return "היום";
+  var t = new Date(today + "T12:00:00"); t.setDate(t.getDate() + 1);
+  if (t.toISOString().slice(0, 10) === d) return "מחר";
+  return "יום " + ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"][new Date(d + "T12:00:00").getDay()];
+}
+// Today / tomorrow buttons, in the look of the day strips.
+function dutyDayStrip(dates, cur, today, attr) {
+  return dates.map(function (d) {
+    return '<button type="button" ' + attr + '="' + d + '" aria-pressed="' + (d === cur) + '"><span class="wd">' + dutyDayName(d, today) + '</span><span class="dm">' + d.slice(8, 10) + "." + d.slice(5, 7) + '</span></button>';
+  }).join("");
 }
 // Puts hand-made changes on top of the hourly list, so they show at once and not only after the next update.
 function dutyApply(duty, date, edits) {
@@ -1869,8 +1887,13 @@ function startApp(DATA, TEAM) {
   // ---- duty tab: one grade's list per day
   var DT = { grade: null, day: null };
   function renderDuty() {
-    var day = DUTY && DUTY.days[todayISO];
-    document.getElementById("duty-strip").hidden = true;
+    var ddates = dutyDates(DUTY, todayISO);
+    if (!DT.day || ddates.indexOf(DT.day) < 0) DT.day = ddates[0] || todayISO;
+    var D = DT.day, DN2 = dutyDayName(D, todayISO);
+    var day = DUTY && DUTY.days[D];
+    var strip = document.getElementById("duty-strip");
+    strip.hidden = ddates.length < 2;
+    strip.innerHTML = dutyDayStrip(ddates, D, todayISO, "data-date");
     if (!DUTY) { document.getElementById("duty-body").innerHTML = '<div class="empty">טוען…</div>'; return; }
     if (!day || !Object.keys(day).length) {
       document.getElementById("duty-grades").innerHTML = "";
@@ -1881,28 +1904,30 @@ function startApp(DATA, TEAM) {
     }
     // Each team sees its own grades; administration staff see every grade.
     var grades = DUTY_GROUPS.filter(function (g) { return day[g] && mineTeam(day[g].team); });
-    var mine = dutyOn(todayISO);
+    var mine = dutyOn(D);
     if (!grades.length) {
       document.getElementById("duty-grades").innerHTML = "";
-      document.getElementById("duty-title").textContent = "תורני חצר · היום";
+      document.getElementById("duty-title").textContent = "תורני חצר · " + DN2;
       document.getElementById("duty-mine").textContent = "";
       document.getElementById("duty-body").innerHTML = '<div class="empty">רשימת תורני החצר מוצגת לצוות של כל שכבה.</div>' + leadReport();
       return;
     }
     if (!DT.grade || !day[DT.grade]) DT.grade = mine.length ? mine[0].grade : grades[0];
     document.getElementById("duty-grades").innerHTML = grades.map(function (g) { return '<button type="button" data-grade="' + g + '" aria-pressed="' + (g === DT.grade) + '">' + dTab(g) + "</button>"; }).join("");
-    document.getElementById("duty-title").textContent = "תורני חצר · " + dLabel(DT.grade) + " · היום " + dm(todayISO);
-    document.getElementById("duty-mine").textContent = mine.length ? "לך יש " + mine.length + " תורנויות היום" : "";
+    document.getElementById("duty-title").textContent = "תורני חצר · " + dLabel(DT.grade) + " · " + DN2 + " " + dm(D);
+    document.getElementById("duty-mine").textContent = (mine.length ? "לך יש " + mine.length + " תורנויות " + (D === todayISO ? "היום" : DN2) : "") +
+      (D !== todayISO ? (mine.length ? " · " : "") + "רשימה מתוכננת: היא מתעדכנת עד הבוקר לפי שינויים במערכת" : "");
     var body = document.getElementById("duty-body");
     var canEdit = !!API && !(CMD && CMD.coord);
     document.querySelector('button[data-copyday="duty"]').hidden = false;
-    body.innerHTML = dutySlots(DT.grade, day[DT.grade], ME, canEdit) + '<p class="muted" style="margin:0;font-size:.8rem">הרשימה נבנית כל בוקר מהמערכת של כל הצוות: רק מי שפנוי באותה שעה, ובחלוקה שווה לפי טבלת צדק חודשית. אם מישהו מקבל שיעור, הוא מוחלף לבד בעדכון הבא.' + (canEdit ? ' כל אחד מהצוות יכול ללחוץ על שורה ולשנות אותה ידנית, למשל כשמישהו בשמירות.' : "") + '</p>' + leadReport();
+    body.innerHTML = dutySlots(DT.grade, day[DT.grade], ME, canEdit, D) + '<p class="muted" style="margin:0;font-size:.8rem">הרשימה נבנית כל בוקר מהמערכת של כל הצוות: רק מי שפנוי באותה שעה, ובחלוקה שווה לפי טבלת צדק חודשית. אם מישהו מקבל שיעור, הוא מוחלף לבד בעדכון הבא.' + (canEdit ? ' כל אחד מהצוות יכול ללחוץ על שורה ולשנות אותה ידנית, למשל כשמישהו בשמירות.' : "") + '</p>' + leadReport();
     if (canEdit) dutyBind(body, dutyCtx(renderDuty));
   }
   // ---- the day's summary of a grade, to paste in WhatsApp: yard duty and class releases
-  function dayText(g) {
-    var day = DUTY && DUTY.days[todayISO], v = day && day[g]; if (!v) return "";
-    var date = new Intl.DateTimeFormat("he-IL", { weekday: "long", day: "numeric", month: "numeric" }).format(new Date(todayISO + "T12:00:00")).replace("יום ", "");
+  function dayText(g, iso) {
+    iso = iso || todayISO;
+    var day = DUTY && DUTY.days[iso], v = day && day[g]; if (!v) return "";
+    var date = new Intl.DateTimeFormat("he-IL", { weekday: "long", day: "numeric", month: "numeric" }).format(new Date(iso + "T12:00:00")).replace("יום ", "");
     // first names, unless two people of the grade share one
     var everyone = (v.members || []).slice();
     v.slots.concat(v.releases || []).forEach(function (x) { (x.people || []).forEach(function (n) { if (everyone.indexOf(n) < 0) everyone.push(n); }); });
@@ -1925,11 +1950,11 @@ function startApp(DATA, TEAM) {
       lines.push("", "🏫 *שחרורי כיתות*");
       rel.forEach(function (r) { lines.push(r["class"].replace(/[\s'\-]+/g, "") + " · " + r.end + " · " + who(r)); });
     }
-    if (small) lines.push("", "📝 *הערות להיום*", small["class"].split(" · ")[0] + " נשארים עד " + small.end + ", משחרר/ת: " + who(small));
+    if (small) lines.push("", "📝 *הערות " + (iso === todayISO ? "להיום" : "ליום") + "*", small["class"].split(" · ")[0] + " נשארים עד " + small.end + ", משחרר/ת: " + who(small));
     return lines.join("\n");
   }
-  function copyDay(btn, g) {
-    var t = dayText(g); if (!t) return;
+  function copyDay(btn, g, iso) {
+    var t = dayText(g, iso); if (!t) return;
     var done = function () { var o = btn.textContent; btn.textContent = "✓ הועתק, אפשר להדביק בוואטסאפ"; setTimeout(function () { btn.textContent = o; }, 2500); };
     var fallback = function () {
       var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
@@ -1938,10 +1963,11 @@ function startApp(DATA, TEAM) {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
   }
   document.querySelectorAll("button[data-copyday]").forEach(function (b) {
-    b.addEventListener("click", function () { copyDay(b, b.getAttribute("data-copyday") === "rel" ? (RG || DUTY_GROUPS.filter(function (x) { var d = DUTY && DUTY.days[todayISO]; return d && d[x] && mineTeam(d[x].team); })[0]) : DT.grade); });
+    b.addEventListener("click", function () { copyDay(b, b.getAttribute("data-copyday") === "rel" ? (RG || DUTY_GROUPS.filter(function (x) { var d = DUTY && DUTY.days[todayISO]; return d && d[x] && mineTeam(d[x].team); })[0]) : DT.grade,
+      b.getAttribute("data-copyday") === "rel" ? todayISO : DT.day); });
   });
-  function dutyCtx(redraw) {
-    return { api: API, date: todayISO, duty: DUTY, redraw: redraw, askCode: !!(LEAD || DATA.hq),
+  function dutyCtx(redraw, iso) {
+    return { api: API, date: iso || DT.day || todayISO, duty: DUTY, redraw: redraw, askCode: !!(LEAD || DATA.hq),
       by: DATA.hq ? "אנשי מנהלה" : (owner() || DATA.teacher || ""),
       code: function () { return (DATA.hq && DATA.hq.code) || (CMD && CMD.code) || (LEAD ? dGet("duty-code") : "") || ""; }, saveCode: function (c) { dSet("duty-code", c); },
       device: function () { var o = owner(); var t = o && dGet("dev-" + o); return t ? { name: o, token: t } : null; } };
@@ -2108,7 +2134,7 @@ function startApp(DATA, TEAM) {
           : '<div class="r">' + inner + '</div>';
       }).join("") + '</section>';
     }).join("") + '<p class="muted" style="margin:0;font-size:.8rem">קודם מדריך/ת הכיתה. אם הוא/היא בשיעור או נעדר/ת היום, משחרר מדריך פנוי מהצוות של השכבה לפי טבלת צדק (מי שהכי מעט שחרר החודש). מי שמישהו ממלא את מקומו היום נחשב נעדר.' + (relEdit ? ' לחיצה על שורה מאפשרת לשנות מי משחרר.' : "") + '</p>';
-    if (relEdit) dutyBind(body, dutyCtx(renderRel));
+    if (relEdit) dutyBind(body, dutyCtx(renderRel, todayISO));
     renderSpan();
   }
   // ---- a team commander's own app: their timetable, and the team's timetables one by one
@@ -2293,9 +2319,10 @@ function startApp(DATA, TEAM) {
     var box = document.getElementById("hq"), list = document.getElementById("plist");
     list.hidden = true; document.getElementById("psearch").hidden = true; document.getElementById("hq-bar").hidden = true; box.hidden = false;
     var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
-    var state = { tab: null, duty: null, rem: null };
+    var state = { tab: null, duty: null, rem: null, day: null };
     function draw() {
-      var day = state.duty && state.duty.days[today];
+      var dd = dutyDates(state.duty, today); if (!state.day || dd.indexOf(state.day) < 0) state.day = dd[0] || today;
+      var day = state.duty && state.duty.days[state.day];
       var grades = day ? DUTY_GROUPS.filter(function (g) { return day[g]; }) : [];
       var tabs = grades.map(function (g) { return [g, dTab(g)]; });
       if (!state.tab || !tabs.some(function (t) { return t[0] === state.tab; })) state.tab = tabs.length ? tabs[0][0] : null;
@@ -2303,11 +2330,13 @@ function startApp(DATA, TEAM) {
         return '<button type="button" data-hq="' + t[0] + '" aria-pressed="' + (t[0] === state.tab) + '">' + esc(t[1]) + '</button>';
       }).join("") + '</div></div>';
       if (state.tab) {
-        h += '<div class="dayhead"><h2>תורני חצר · ' + esc(dLabel(state.tab)) + ' · היום</h2></div>' + dutySlots(state.tab, day[state.tab], "", !!api);
+        h += (dd.length > 1 ? '<div class="strip" id="hq-days">' + dutyDayStrip(dd, state.day, today, "data-d") + '</div>' : "") +
+          '<div class="dayhead"><h2>תורני חצר · ' + esc(dLabel(state.tab)) + ' · ' + dutyDayName(state.day, today) + '</h2></div>' + dutySlots(state.tab, day[state.tab], "", !!api);
       } else h += '<div class="empty">אין רשימת תורני חצר להיום.</div>';
       box.innerHTML = h + '<button type="button" class="hqbtn" id="hq-back2">חזרה לרשימת האנשים</button>';
       box.querySelector(".gr").onclick = function (e) { var b = e.target.closest("button[data-hq]"); if (b) { state.tab = b.getAttribute("data-hq"); draw(); } };
-      if (state.tab && api) dutyBind(box, { api: api, date: today, duty: state.duty, by: "אנשי מנהלה", redraw: draw,
+      var hd = document.getElementById("hq-days"); if (hd) hd.onclick = function (e) { var b = e.target.closest("button[data-d]"); if (b) { state.day = b.getAttribute("data-d"); draw(); } };
+      if (state.tab && api) dutyBind(box, { api: api, date: state.day, duty: state.duty, by: "אנשי מנהלה", redraw: draw,
         code: function () { return (hq && hq.code) || ""; }, saveCode: function () {} });
       document.getElementById("hq-back2").onclick = function () { location.reload(); };
     }
@@ -2384,10 +2413,12 @@ function startApp(DATA, TEAM) {
       if (state.tab === "week") {
         h += state.me ? cmdWeek(state.me, today, state.wk) : '<p class="muted">טוען…</p>';
       } else if (state.tab === "duty") {
-        var day = state.duty && state.duty.days[today];
+        var dd = dutyDates(state.duty, today); if (!state.day || dd.indexOf(state.day) < 0) state.day = dd[0] || today;
+        var day = state.duty && state.duty.days[state.day];
+        if (dd.length > 1) h += '<div class="strip" id="cmd-days">' + dutyDayStrip(dd, state.day, today, "data-d") + '</div>';
         var grades = day ? (team.grades || []).map(dGroup).filter(function (g, i, all) { return day[g] && all.indexOf(g) === i; }) : [];
         h += grades.length ? grades.map(function (g) {
-          return '<div class="dayhead"><h2>' + esc(dLabel(g)) + '</h2></div>' + dutySlots(g, day[g], "", !!api);
+          return '<div class="dayhead"><h2>' + esc(dLabel(g)) + ' · ' + dutyDayName(state.day, today) + '</h2></div>' + dutySlots(g, day[g], "", !!api);
         }).join("") : '<div class="empty">אין רשימת תורני חצר להיום.</div>';
       } else if (state.tab === "rep") {
         if (!state.rep) h += '<p class="muted">טוען…</p>';
@@ -2411,7 +2442,8 @@ function startApp(DATA, TEAM) {
       }
       box.innerHTML = h + '<button type="button" class="hqbtn" id="cmd-out">יציאה</button>';
       box.querySelector(".gr").onclick = function (e) { var b = e.target.closest("button[data-t]"); if (b) { state.tab = b.getAttribute("data-t"); draw(); } };
-      if (state.tab === "duty" && api && state.duty) dutyBind(box, { api: api, date: today, duty: state.duty, by: team.commander || "", redraw: draw,
+      var cd = document.getElementById("cmd-days"); if (cd) cd.onclick = function (e) { var b = e.target.closest("button[data-d]"); if (b) { state.day = b.getAttribute("data-d"); draw(); } };
+      if (state.tab === "duty" && api && state.duty) dutyBind(box, { api: api, date: state.day || today, duty: state.duty, by: team.commander || "", redraw: draw,
         code: function () { return code || ""; }, saveCode: function () {} });
       var wn = box.querySelector(".wknav"); if (wn) wn.onclick = function (e) { var b = e.target.closest("button[data-wk]"); if (b) { state.wk = +b.getAttribute("data-wk"); draw(); } };
       var rp = document.getElementById("duty-report"); if (rp) rp.onclick = function (e) { var b = e.target.closest("button[data-rm]"); if (b) { state.rm = b.getAttribute("data-rm"); draw(); } };
