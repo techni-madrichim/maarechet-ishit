@@ -412,6 +412,39 @@ def build_duty(raw, now, people, team_defs):
                     for c in s["people"]:
                         count[c] = count.get(c, 0) + 1
                         last[c] = max(last.get(c, ""), d)
+    # Someone who joined the team this month starts level with the team, not at zero: for every day of the
+    # month they were not on it, count the team's average per person per day. Otherwise a newcomer gets
+    # nearly every slot until they "catch up" (Adam, Dec 30).
+    def catch_up(counts, of_day):
+        days_in, team_days, total = {}, {}, {}
+        for d, day in hist.items():
+            if d[:7] != month or d >= today:
+                continue
+            for g in day.values():
+                team = g.get("team")
+                if not team:
+                    continue
+                team_days.setdefault(team, set()).add(d)
+                total[team] = total.get(team, 0) + of_day(g)
+                for m in g.get("members", []):
+                    days_in.setdefault((team, m), set()).add(d)
+        extra = {}
+        for (team, m), ds in days_in.items():
+            member_days = sum(len(v) for (t, _), v in days_in.items() if t == team)
+            missed = len(team_days[team]) - len(ds)
+            if missed > 0 and member_days:
+                extra[m] = extra.get(m, 0) + total[team] / member_days * missed
+        for team, t in team_defs.items():  # a member not in the history at all yet (joined today)
+            if team in team_days and team_days[team]:
+                member_days = sum(len(v) for (tt, _), v in days_in.items() if tt == team)
+                for m in t.get("members", []):
+                    if (team, m) not in days_in and member_days:
+                        extra[m] = extra.get(m, 0) + total[team] / member_days * len(team_days[team])
+        for m, x in extra.items():
+            counts[m] = counts.get(m, 0) + round(x)
+
+    catch_up(count, lambda g: sum(len(s["people"]) for s in g.get("slots", [])))
+    catch_up(rel_count, lambda g: sum(len(r["people"]) for r in g.get("releases", []) if r.get("why") == "פנוי"))
     days = {}
     edits = duty_edits(today, prev.get(today, {}))
 
