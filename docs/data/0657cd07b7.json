@@ -10,140 +10,6 @@
   "homeroom": {
    "class": "יד'- 3",
    "days": {
-    "2026-12-27": {
-     "end": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular_end": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "removed": [
-      {
-       "hour": 1,
-       "subject": "שעת מק\"ס",
-       "teacher": "שיראזי עידו"
-      }
-     ],
-     "changes": [
-      {
-       "hour": 1,
-       "type": "ביטול / שעה חופשית",
-       "text": "ביטול שעת מק\"ס, שיראזי עידו"
-      }
-     ],
-     "last_lesson": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    },
-    "2026-12-28": {
-     "end": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "regular_end": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "removed": [
-      {
-       "hour": 1,
-       "subject": "מעבדת עיבוד אות סיפרתי",
-       "teacher": "לוי אייל"
-      },
-      {
-       "hour": 2,
-       "subject": "מעבדת עיבוד אות סיפרתי",
-       "teacher": "לוי אייל"
-      },
-      {
-       "hour": 4,
-       "subject": "מעבדת תקשורת מחשבים ובקרה",
-       "teacher": "נגרין משה"
-      },
-      {
-       "hour": 5,
-       "subject": "מעבדת תקשורת מחשבים ובקרה",
-       "teacher": "אסולין אושרת"
-      }
-     ],
-     "changes": [
-      {
-       "hour": 1,
-       "type": "ביטול / שעה חופשית",
-       "text": "ביטול מעבדת עיבוד אות סיפרתי, לוי אייל"
-      },
-      {
-       "hour": 2,
-       "type": "ביטול / שעה חופשית",
-       "text": "ביטול מעבדת עיבוד אות סיפרתי, לוי אייל"
-      },
-      {
-       "hour": 4,
-       "type": "מילוי מקום",
-       "text": "נגרין משה <- בהנסי עדי 90 מולטימדיה מכללה"
-      },
-      {
-       "hour": 5,
-       "type": "מילוי מקום",
-       "text": "אסולין אושרת <- בהנסי עדי"
-      }
-     ],
-     "last_lesson": {
-      "hour": 6,
-      "end": "13:00"
-     }
-    },
-    "2026-12-29": {
-     "end": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular_end": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    },
-    "2026-12-30": {
-     "end": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "regular_end": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 6,
-      "end": "13:00"
-     }
-    },
-    "2026-12-31": {
-     "end": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "regular_end": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "removed": [],
-     "changes": [],
-     "last_lesson": {
-      "hour": 6,
-      "end": "13:00"
-     }
-    },
     "2027-01-03": {
      "end": {
       "hour": 9,
@@ -223,76 +89,91 @@
       "hour": 6,
       "end": "13:00"
      }
+    },
+    "2027-01-10": {
+     "end": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular_end": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    },
+    "2027-01-11": {
+     "end": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "regular_end": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 6,
+      "end": "13:00"
+     }
+    },
+    "2027-01-12": {
+     "end": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular_end": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    },
+    "2027-01-13": {
+     "end": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "regular_end": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 6,
+      "end": "13:00"
+     }
+    },
+    "2027-01-14": {
+     "end": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "regular_end": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "removed": [],
+     "changes": [],
+     "last_lesson": {
+      "hour": 6,
+      "end": "13:00"
+     }
     }
    }
   },
-  "scraped_at": "2026-12-31T20:30+02:00",
+  "scraped_at": "2027-01-01T20:30+02:00",
   "class_end": {
-   "2026-12-27": [
-    {
-     "class": "יד'- 3",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    }
-   ],
-   "2026-12-28": [
-    {
-     "class": "יד'- 3",
-     "now": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "regular": {
-      "hour": 6,
-      "end": "13:00"
-     }
-    }
-   ],
-   "2026-12-29": [
-    {
-     "class": "יד'- 3",
-     "now": {
-      "hour": 9,
-      "end": "16:00"
-     },
-     "regular": {
-      "hour": 9,
-      "end": "16:00"
-     }
-    }
-   ],
-   "2026-12-30": [
-    {
-     "class": "יד'- 3",
-     "now": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "regular": {
-      "hour": 6,
-      "end": "13:00"
-     }
-    }
-   ],
-   "2026-12-31": [
-    {
-     "class": "יד'- 3",
-     "now": {
-      "hour": 6,
-      "end": "13:00"
-     },
-     "regular": {
-      "hour": 6,
-      "end": "13:00"
-     }
-    }
-   ],
    "2027-01-03": [
     {
      "class": "יד'- 3",
@@ -357,41 +238,76 @@
       "end": "13:00"
      }
     }
+   ],
+   "2027-01-10": [
+    {
+     "class": "יד'- 3",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    }
+   ],
+   "2027-01-11": [
+    {
+     "class": "יד'- 3",
+     "now": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "regular": {
+      "hour": 6,
+      "end": "13:00"
+     }
+    }
+   ],
+   "2027-01-12": [
+    {
+     "class": "יד'- 3",
+     "now": {
+      "hour": 9,
+      "end": "16:00"
+     },
+     "regular": {
+      "hour": 9,
+      "end": "16:00"
+     }
+    }
+   ],
+   "2027-01-13": [
+    {
+     "class": "יד'- 3",
+     "now": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "regular": {
+      "hour": 6,
+      "end": "13:00"
+     }
+    }
+   ],
+   "2027-01-14": [
+    {
+     "class": "יד'- 3",
+     "now": {
+      "hour": 6,
+      "end": "13:00"
+     },
+     "regular": {
+      "hour": 6,
+      "end": "13:00"
+     }
+    }
    ]
   },
   "site_update": "מעודכן ל: 31.12.2026, שעה: 13:29",
   "class_count": 30,
   "days": [
-   {
-    "date": "2026-12-27",
-    "weekday": "יום ראשון",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-28",
-    "weekday": "יום שני",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-29",
-    "weekday": "יום שלישי",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-30",
-    "weekday": "יום רביעי",
-    "holidays": []
-   },
-   {
-    "date": "2026-12-31",
-    "weekday": "יום חמישי",
-    "holidays": []
-   },
-   {
-    "date": "2027-01-01",
-    "weekday": "יום שישי",
-    "holidays": []
-   },
    {
     "date": "2027-01-03",
     "weekday": "יום ראשון",
@@ -421,1031 +337,39 @@
     "date": "2027-01-08",
     "weekday": "יום שישי",
     "holidays": []
+   },
+   {
+    "date": "2027-01-10",
+    "weekday": "יום ראשון",
+    "holidays": []
+   },
+   {
+    "date": "2027-01-11",
+    "weekday": "יום שני",
+    "holidays": []
+   },
+   {
+    "date": "2027-01-12",
+    "weekday": "יום שלישי",
+    "holidays": []
+   },
+   {
+    "date": "2027-01-13",
+    "weekday": "יום רביעי",
+    "holidays": []
+   },
+   {
+    "date": "2027-01-14",
+    "weekday": "יום חמישי",
+    "holidays": []
+   },
+   {
+    "date": "2027-01-15",
+    "weekday": "יום שישי",
+    "holidays": []
    }
   ],
   "lessons": [
-   {
-    "date": "2026-12-27",
-    "hour": 1,
-    "start": "08:10",
-    "end": "08:55",
-    "subject": "ביטול שעת מק\"ס, שיראזי עידו",
-    "status": "regular",
-    "classes": [
-     "יד'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יד'- 3",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול שעת מק\"ס, שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-27",
-    "hour": 1,
-    "start": "08:10",
-    "end": "08:55",
-    "subject": "שעת מק\"ס",
-    "status": "cancelled",
-    "classes": [
-     "יד'- 3"
-    ],
-    "rooms": [
-     "89 יד-3"
-    ],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יד'- 3",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול שעת מק\"ס, שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-27",
-    "hour": 2,
-    "start": "08:55",
-    "end": "09:40",
-    "subject": "חשמל+אלק'",
-    "status": "cancelled",
-    "classes": [
-     "ט' - 5"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "יעקובי עוזיאל",
-      "room": "83 ט 5 לא שמישה"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 5",
-      "type": "מילוי מקום",
-      "text": "שיראזי עידו <- יעקובי עוזיאל 83 ט 5 לא שמישה",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-27",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "מעבדת אלק' ספרתית ותקבילית",
-    "status": "regular",
-    "classes": [
-     "יג'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "גלדון לובוב",
-      "room": "21 מע' אלקט'"
-     },
-     {
-      "name": "מילץ אליאור",
-      "room": "90 מולטימדיה מכללה"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 3",
-      "type": "מילוי מקום",
-      "text": "לכטמן ולריה <- שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-27",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "מעבדה בהנדסת חשמל",
-    "status": "regular",
-    "classes": [
-     "יג'- 3"
-    ],
-    "rooms": [
-     "25 מעבדת מחשבים"
-    ],
-    "co_teachers": [
-     {
-      "name": "גלדון לובוב",
-      "room": "21 מע' אלקט'"
-     },
-     {
-      "name": "מילץ אליאור",
-      "room": "25 מעבדת מחשבים"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 3",
-      "type": "מילוי מקום",
-      "text": "לכטמן ולריה <- שיראזי עידו 25 מעבדת מחשבים",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-27",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "מעבדה בהנדסת חשמל",
-    "status": "regular",
-    "classes": [
-     "יג'- 3"
-    ],
-    "rooms": [
-     "25 מעבדת מחשבים"
-    ],
-    "co_teachers": [
-     {
-      "name": "גלדון לובוב",
-      "room": "21 מע' אלקט'"
-     },
-     {
-      "name": "מילץ אליאור",
-      "room": "25 מעבדת מחשבים"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 3",
-      "type": "מילוי מקום",
-      "text": "לכטמן ולריה <- שיראזי עידו 25 מעבדת מחשבים",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-27",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "נגרין משה <- שיראזי עידו 66 י-3",
-    "status": "regular",
-    "classes": [
-     "י' - 3"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "י' - 3",
-      "type": "מילוי מקום",
-      "text": "נגרין משה <- שיראזי עידו 66 י-3",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-27",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "נגרין משה <- שיראזי עידו 65 י-4",
-    "status": "regular",
-    "classes": [
-     "י' - 4"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "י' - 4",
-      "type": "מילוי מקום",
-      "text": "נגרין משה <- שיראזי עידו 65 י-4",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 1,
-    "start": "08:10",
-    "end": "08:55",
-    "subject": "חשמל+אלק'",
-    "status": "cancelled",
-    "classes": [
-     "ט' - 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "יעקובי עוזיאל",
-      "room": "77 ט-3"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 3",
-      "type": "אירוע",
-      "text": "שכבה ט' בסיור לכנף 1",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 2,
-    "start": "08:55",
-    "end": "09:40",
-    "subject": "חשמל+אלק'",
-    "status": "cancelled",
-    "classes": [
-     "ט' - 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "יעקובי עוזיאל",
-      "room": "77 ט-3"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 3",
-      "type": "אירוע",
-      "text": "שכבה ט' בסיור לכנף 1",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "חשמל+אלק'",
-    "status": "cancelled",
-    "classes": [
-     "ט' - 1"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "יעקובי עוזיאל",
-      "room": "79 ט-1"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 1",
-      "type": "אירוע",
-      "text": "שכבה ט' בסיור לכנף 1",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "לוי אייל <- שיראזי עידו",
-    "status": "regular",
-    "classes": [
-     "יג'- 4"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 4",
-      "type": "מילוי מקום",
-      "text": "לוי אייל <- שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 4,
-    "start": "10:40",
-    "end": "11:25",
-    "subject": "חשמל+אלק'",
-    "status": "cancelled",
-    "classes": [
-     "ט' - 1"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "יעקובי עוזיאל",
-      "room": "79 ט-1"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "ט' - 1",
-      "type": "אירוע",
-      "text": "שכבה ט' בסיור לכנף 1",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 4,
-    "start": "10:40",
-    "end": "11:25",
-    "subject": "לוי אייל <- שיראזי עידו",
-    "status": "regular",
-    "classes": [
-     "יג'- 4"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 4",
-      "type": "מילוי מקום",
-      "text": "לוי אייל <- שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "מעבדה בשפה עילית",
-    "status": "regular",
-    "classes": [
-     "יג'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "טמנוגרדסקי שון",
-      "room": ""
-     },
-     {
-      "name": "פנחס שחר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "מעבדה בשפה עילית",
-    "status": "regular",
-    "classes": [
-     "יג'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "טמנוגרדסקי שון",
-      "room": ""
-     },
-     {
-      "name": "פנחס שחר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "מעבדת אלק' ספרתית ותקבילית",
-    "status": "regular",
-    "classes": [
-     "יג'- 4"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "איבלייב דניאל",
-      "room": ""
-     },
-     {
-      "name": "גלדון לובוב",
-      "room": "25 מעבדת מחשבים"
-     },
-     {
-      "name": "פלדשטיין מישל",
-      "room": "21 מע' אלקט'"
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "מעבדת אלק' ספרתית ותקבילית",
-    "status": "regular",
-    "classes": [
-     "יג'- 4"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "איבלייב דניאל",
-      "room": ""
-     },
-     {
-      "name": "גלדון לובוב",
-      "room": "25 מעבדת מחשבים"
-     },
-     {
-      "name": "פלדשטיין מישל",
-      "room": "21 מע' אלקט'"
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "ביטול מעבדה בשפה עילית, שיראזי עידו",
-    "status": "regular",
-    "classes": [
-     "יג'- 4"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [
-     {
-      "class": "יג'- 4",
-      "subject": "מעבדה בשפה עילית",
-      "room": "",
-      "teacher": "פנחס שחר"
-     }
-    ],
-    "changes": [
-     {
-      "class": "יג'- 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה בשפה עילית, טמנוגרדסקי שון",
-      "mentions_me": false
-     },
-     {
-      "class": "יג'- 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה בשפה עילית, שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "מעבדה בשפה עילית",
-    "status": "cancelled",
-    "classes": [
-     "יג'- 4"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "טמנוגרדסקי שון",
-      "room": "95 יג- 4"
-     },
-     {
-      "name": "פנחס שחר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה בשפה עילית, טמנוגרדסקי שון",
-      "mentions_me": false
-     },
-     {
-      "class": "יג'- 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה בשפה עילית, שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 10,
-    "start": "16:00",
-    "end": "16:45",
-    "subject": "ביטול מעבדה בשפה עילית, שיראזי עידו",
-    "status": "regular",
-    "classes": [
-     "יג'- 4"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [
-     {
-      "class": "יג'- 4",
-      "subject": "מעבדה בשפה עילית",
-      "room": "",
-      "teacher": "פנחס שחר"
-     }
-    ],
-    "changes": [
-     {
-      "class": "יג'- 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה בשפה עילית, טמנוגרדסקי שון",
-      "mentions_me": false
-     },
-     {
-      "class": "יג'- 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה בשפה עילית, שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-28",
-    "hour": 10,
-    "start": "16:00",
-    "end": "16:45",
-    "subject": "מעבדה בשפה עילית",
-    "status": "cancelled",
-    "classes": [
-     "יג'- 4"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "טמנוגרדסקי שון",
-      "room": "95 יג- 4"
-     },
-     {
-      "name": "פנחס שחר",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה בשפה עילית, טמנוגרדסקי שון",
-      "mentions_me": false
-     },
-     {
-      "class": "יג'- 4",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה בשפה עילית, שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-29",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "מעבדה במיקרו בקרים",
-    "status": "regular",
-    "classes": [
-     "יד'- 2"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "טמנוגרדסקי שון",
-      "room": ""
-     },
-     {
-      "name": "ירובוי רינה",
-      "room": ""
-     },
-     {
-      "name": "ספירין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-29",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "שיחת צוות אלקטרוניקה",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-29",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "מעבדה בהנדסת חשמל",
-    "status": "regular",
-    "classes": [
-     "יג'- 4"
-    ],
-    "rooms": [
-     "25 מעבדת מחשבים"
-    ],
-    "co_teachers": [
-     {
-      "name": "איבלייב דניאל",
-      "room": "25 מעבדת מחשבים"
-     },
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     },
-     {
-      "name": "גלדון לובוב",
-      "room": "21 מע' אלקט'"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 4",
-      "type": "מילוי מקום",
-      "text": "פלדשטיין מישל <- איבלייב דניאל 25 מעבדת מחשבים",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-29",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "מעבדה בהנדסת חשמל",
-    "status": "regular",
-    "classes": [
-     "יג'- 4"
-    ],
-    "rooms": [
-     "25 מעבדת מחשבים"
-    ],
-    "co_teachers": [
-     {
-      "name": "איבלייב דניאל",
-      "room": "25 מעבדת מחשבים"
-     },
-     {
-      "name": "בהנסי עדי",
-      "room": ""
-     },
-     {
-      "name": "גלדון לובוב",
-      "room": "21 מע' אלקט'"
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 4",
-      "type": "מילוי מקום",
-      "text": "פלדשטיין מישל <- איבלייב דניאל 25 מעבדת מחשבים",
-      "mentions_me": false
-     }
-    ]
-   },
-   {
-    "date": "2026-12-29",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "שיחת צוות הנדסאים",
-    "status": "regular",
-    "manual": true,
-    "classes": [],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-30",
-    "hour": 3,
-    "start": "09:55",
-    "end": "10:40",
-    "subject": "מעבדת אלק' ספרתית ותקבילית",
-    "status": "regular",
-    "classes": [
-     "יג'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "גלדון לובוב",
-      "room": "21 מע' אלקט'"
-     },
-     {
-      "name": "לכטמן ולריה",
-      "room": ""
-     },
-     {
-      "name": "מילץ אליאור",
-      "room": "90 מולטימדיה מכללה"
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-30",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "ביטול תיגבור, שיראזי עידו",
-    "status": "regular",
-    "classes": [
-     "יג'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 3",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול תיגבור, שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-30",
-    "hour": 9,
-    "start": "15:15",
-    "end": "16:00",
-    "subject": "תיגבור",
-    "status": "cancelled",
-    "classes": [
-     "יג'- 3"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יג'- 3",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול תיגבור, שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-31",
-    "hour": 4,
-    "start": "10:40",
-    "end": "11:25",
-    "subject": "שפר מור <- שיראזי עידו",
-    "status": "regular",
-    "classes": [
-     "יד'- 2"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יד'- 2",
-      "type": "מילוי מקום",
-      "text": "שפר מור <- שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-31",
-    "hour": 5,
-    "start": "11:30",
-    "end": "12:15",
-    "subject": "חשמל+אלק'",
-    "status": "regular",
-    "classes": [
-     "ט' - 4"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "יעקובי עוזיאל",
-      "room": "78 ט-4"
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-31",
-    "hour": 6,
-    "start": "12:15",
-    "end": "13:00",
-    "subject": "חשמל+אלק'",
-    "status": "regular",
-    "classes": [
-     "ט' - 4"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "אוחיון איתי",
-      "room": ""
-     },
-     {
-      "name": "יעקובי עוזיאל",
-      "room": "78 ט-4"
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-31",
-    "hour": 7,
-    "start": "13:40",
-    "end": "14:25",
-    "subject": "מעבדה במיקרו בקרים",
-    "status": "regular",
-    "classes": [
-     "יד'- 2"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "טמנוגרדסקי שון",
-      "room": ""
-     },
-     {
-      "name": "ירובוי רינה",
-      "room": ""
-     },
-     {
-      "name": "ספירין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": []
-   },
-   {
-    "date": "2026-12-31",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "ביטול מעבדה במיקרו בקרים , שיראזי עידו",
-    "status": "regular",
-    "classes": [
-     "יד'- 2"
-    ],
-    "rooms": [],
-    "co_teachers": [],
-    "other_lessons": [
-     {
-      "class": "יד'- 2",
-      "subject": "מעבדה במיקרו בקרים",
-      "room": "",
-      "teacher": "ספירין מישל"
-     }
-    ],
-    "changes": [
-     {
-      "class": "יד'- 2",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה במיקרו בקרים , ירובוי רינה",
-      "mentions_me": false
-     },
-     {
-      "class": "יד'- 2",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה במיקרו בקרים , טמנוגרדסקי שון",
-      "mentions_me": false
-     },
-     {
-      "class": "יד'- 2",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה במיקרו בקרים , שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-31",
-    "hour": 8,
-    "start": "14:25",
-    "end": "15:10",
-    "subject": "מעבדה במיקרו בקרים",
-    "status": "cancelled",
-    "classes": [
-     "יד'- 2"
-    ],
-    "rooms": [],
-    "co_teachers": [
-     {
-      "name": "טמנוגרדסקי שון",
-      "room": ""
-     },
-     {
-      "name": "ירובוי רינה",
-      "room": ""
-     },
-     {
-      "name": "ספירין מישל",
-      "room": ""
-     }
-    ],
-    "other_lessons": [],
-    "changes": [
-     {
-      "class": "יד'- 2",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה במיקרו בקרים , ירובוי רינה",
-      "mentions_me": false
-     },
-     {
-      "class": "יד'- 2",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה במיקרו בקרים , טמנוגרדסקי שון",
-      "mentions_me": false
-     },
-     {
-      "class": "יד'- 2",
-      "type": "ביטול / שעה חופשית",
-      "text": "ביטול מעבדה במיקרו בקרים , שיראזי עידו",
-      "mentions_me": true
-     }
-    ]
-   },
    {
     "date": "2027-01-03",
     "hour": 1,
@@ -2120,64 +1044,658 @@
     ],
     "other_lessons": [],
     "changes": []
+   },
+   {
+    "date": "2027-01-10",
+    "hour": 1,
+    "start": "08:10",
+    "end": "08:55",
+    "subject": "שעת מק\"ס",
+    "status": "regular",
+    "classes": [
+     "יד'- 3"
+    ],
+    "rooms": [
+     "89 יד-3"
+    ],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-10",
+    "hour": 2,
+    "start": "08:55",
+    "end": "09:40",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 5"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "יעקובי עוזיאל",
+      "room": "83 ט 5 לא שמישה"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-10",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מעבדת אלק' ספרתית ותקבילית",
+    "status": "regular",
+    "classes": [
+     "יג'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "גלדון לובוב",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "לכטמן ולריה",
+      "room": ""
+     },
+     {
+      "name": "מילץ אליאור",
+      "room": "90 מולטימדיה מכללה"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-10",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "מעבדה בהנדסת חשמל",
+    "status": "regular",
+    "classes": [
+     "יג'- 3"
+    ],
+    "rooms": [
+     "25 מעבדת מחשבים"
+    ],
+    "co_teachers": [
+     {
+      "name": "גלדון לובוב",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "לכטמן ולריה",
+      "room": ""
+     },
+     {
+      "name": "מילץ אליאור",
+      "room": "25 מעבדת מחשבים"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-10",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "מעבדה בהנדסת חשמל",
+    "status": "regular",
+    "classes": [
+     "יג'- 3"
+    ],
+    "rooms": [
+     "25 מעבדת מחשבים"
+    ],
+    "co_teachers": [
+     {
+      "name": "גלדון לובוב",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "לכטמן ולריה",
+      "room": ""
+     },
+     {
+      "name": "מילץ אליאור",
+      "room": "25 מעבדת מחשבים"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-11",
+    "hour": 1,
+    "start": "08:10",
+    "end": "08:55",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "יעקובי עוזיאל",
+      "room": "77 ט-3"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-11",
+    "hour": 2,
+    "start": "08:55",
+    "end": "09:40",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "יעקובי עוזיאל",
+      "room": "77 ט-3"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-11",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 1"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "יעקובי עוזיאל",
+      "room": "79 ט-1"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-11",
+    "hour": 4,
+    "start": "10:40",
+    "end": "11:25",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 1"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "יעקובי עוזיאל",
+      "room": "79 ט-1"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-11",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "מעבדה בשפה עילית",
+    "status": "regular",
+    "classes": [
+     "יג'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "טמנוגרדסקי שון",
+      "room": ""
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-11",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "מעבדה בשפה עילית",
+    "status": "regular",
+    "classes": [
+     "יג'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "טמנוגרדסקי שון",
+      "room": ""
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-11",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "מעבדת אלק' ספרתית ותקבילית",
+    "status": "regular",
+    "classes": [
+     "יג'- 4"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "איבלייב דניאל",
+      "room": ""
+     },
+     {
+      "name": "גלדון לובוב",
+      "room": "25 מעבדת מחשבים"
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": "21 מע' אלקט'"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-11",
+    "hour": 8,
+    "start": "14:25",
+    "end": "15:10",
+    "subject": "מעבדת אלק' ספרתית ותקבילית",
+    "status": "regular",
+    "classes": [
+     "יג'- 4"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "איבלייב דניאל",
+      "room": ""
+     },
+     {
+      "name": "גלדון לובוב",
+      "room": "25 מעבדת מחשבים"
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": "21 מע' אלקט'"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-11",
+    "hour": 9,
+    "start": "15:15",
+    "end": "16:00",
+    "subject": "מעבדה בשפה עילית",
+    "status": "regular",
+    "classes": [
+     "יג'- 4"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "טמנוגרדסקי שון",
+      "room": "95 יג- 4"
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-11",
+    "hour": 10,
+    "start": "16:00",
+    "end": "16:45",
+    "subject": "מעבדה בשפה עילית",
+    "status": "regular",
+    "classes": [
+     "יג'- 4"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "טמנוגרדסקי שון",
+      "room": "95 יג- 4"
+     },
+     {
+      "name": "פנחס שחר",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-12",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "מעבדה במיקרו בקרים",
+    "status": "regular",
+    "classes": [
+     "יד'- 2"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "טמנוגרדסקי שון",
+      "room": ""
+     },
+     {
+      "name": "ירובוי רינה",
+      "room": ""
+     },
+     {
+      "name": "ספירין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-12",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "שיחת צוות אלקטרוניקה",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-12",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "מעבדה בהנדסת חשמל",
+    "status": "regular",
+    "classes": [
+     "יג'- 4"
+    ],
+    "rooms": [
+     "25 מעבדת מחשבים"
+    ],
+    "co_teachers": [
+     {
+      "name": "איבלייב דניאל",
+      "room": "25 מעבדת מחשבים"
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "גלדון לובוב",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-12",
+    "hour": 8,
+    "start": "14:25",
+    "end": "15:10",
+    "subject": "מעבדה בהנדסת חשמל",
+    "status": "regular",
+    "classes": [
+     "יג'- 4"
+    ],
+    "rooms": [
+     "25 מעבדת מחשבים"
+    ],
+    "co_teachers": [
+     {
+      "name": "איבלייב דניאל",
+      "room": "25 מעבדת מחשבים"
+     },
+     {
+      "name": "בהנסי עדי",
+      "room": ""
+     },
+     {
+      "name": "גלדון לובוב",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "פלדשטיין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-12",
+    "hour": 9,
+    "start": "15:15",
+    "end": "16:00",
+    "subject": "שיחת צוות הנדסאים",
+    "status": "regular",
+    "manual": true,
+    "classes": [],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-13",
+    "hour": 3,
+    "start": "09:55",
+    "end": "10:40",
+    "subject": "מעבדת אלק' ספרתית ותקבילית",
+    "status": "regular",
+    "classes": [
+     "יג'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "גלדון לובוב",
+      "room": "21 מע' אלקט'"
+     },
+     {
+      "name": "לכטמן ולריה",
+      "room": ""
+     },
+     {
+      "name": "מילץ אליאור",
+      "room": "90 מולטימדיה מכללה"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-13",
+    "hour": 9,
+    "start": "15:15",
+    "end": "16:00",
+    "subject": "תיגבור",
+    "status": "regular",
+    "classes": [
+     "יג'- 3"
+    ],
+    "rooms": [],
+    "co_teachers": [],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-14",
+    "hour": 5,
+    "start": "11:30",
+    "end": "12:15",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 4"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "יעקובי עוזיאל",
+      "room": "78 ט-4"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-14",
+    "hour": 6,
+    "start": "12:15",
+    "end": "13:00",
+    "subject": "חשמל+אלק'",
+    "status": "regular",
+    "classes": [
+     "ט' - 4"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "אוחיון איתי",
+      "room": ""
+     },
+     {
+      "name": "יעקובי עוזיאל",
+      "room": "78 ט-4"
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-14",
+    "hour": 7,
+    "start": "13:40",
+    "end": "14:25",
+    "subject": "מעבדה במיקרו בקרים",
+    "status": "regular",
+    "classes": [
+     "יד'- 2"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "טמנוגרדסקי שון",
+      "room": ""
+     },
+     {
+      "name": "ירובוי רינה",
+      "room": ""
+     },
+     {
+      "name": "ספירין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
+   },
+   {
+    "date": "2027-01-14",
+    "hour": 8,
+    "start": "14:25",
+    "end": "15:10",
+    "subject": "מעבדה במיקרו בקרים",
+    "status": "regular",
+    "classes": [
+     "יד'- 2"
+    ],
+    "rooms": [],
+    "co_teachers": [
+     {
+      "name": "טמנוגרדסקי שון",
+      "room": ""
+     },
+     {
+      "name": "ירובוי רינה",
+      "room": ""
+     },
+     {
+      "name": "ספירין מישל",
+      "room": ""
+     }
+    ],
+    "other_lessons": [],
+    "changes": []
    }
   ],
-  "class_changes": [
-   {
-    "class": "יד'- 2",
-    "date_label": "",
-    "text": "31.12.2026, שיעור 4, שפר מור, מילוי מקום שיראזי עידו",
-    "mentions_me": true
-   },
-   {
-    "class": "יד'- 2",
-    "date_label": "",
-    "text": "31.12.2026, שיעור 8, טמנוגרדסקי שון, ביטול שעור",
-    "mentions_me": false
-   },
-   {
-    "class": "יד'- 2",
-    "date_label": "",
-    "text": "31.12.2026, שיעור 8, ירובוי רינה, ביטול שעור",
-    "mentions_me": false
-   },
-   {
-    "class": "יד'- 2",
-    "date_label": "",
-    "text": "31.12.2026, שיעור 8, שיראזי עידו, ביטול שעור",
-    "mentions_me": true
-   }
-  ],
+  "class_changes": [],
   "agenda": [
-   {
-    "kind": "מבחן",
-    "date": "2027-01-03",
-    "title": "מבחן במבוא להנדסת אלק י3+ י4",
-    "hours": [
-     3,
-     4
-    ],
-    "text": "03.01.2027, מבחן במבוא להנדסת אלק י3+ י4 משיעור 3 עד שיעור 4 לכיתות: י'-3 בקבוצה של נגרין משה, חדר: 66 י-3",
-    "my_classes": [
-     "י' - 3",
-     "י' - 4"
-    ],
-    "my_lessons": []
-   },
-   {
-    "kind": "מבחן",
-    "date": "2027-01-03",
-    "title": "מבחן במבוא להנדסת אלק י3+ י4 ת.זמן",
-    "hours": [
-     5,
-     5
-    ],
-    "text": "03.01.2027, מבחן במבוא להנדסת אלק י3+ י4 ת.זמן שיעור 5 לכיתות: י'-3 בקבוצה של נגרין משה, חדר: 81 הקבצה ט",
-    "my_classes": [
-     "י' - 3"
-    ],
-    "my_lessons": []
-   },
    {
     "kind": "מבחן",
     "date": "2027-01-04",
@@ -2196,36 +1714,6 @@
     "my_lessons": [
      4
     ]
-   },
-   {
-    "kind": "מבחן",
-    "date": "2027-01-05",
-    "title": "מבחן במערכות ספרתיות י3+י4",
-    "hours": [
-     3,
-     4
-    ],
-    "text": "05.01.2027, מבחן במערכות ספרתיות י3+י4 משיעור 3 עד שיעור 4 לכיתות: י'-3 בקבוצה של נחמן חיים, חדר: 66 י-3",
-    "my_classes": [
-     "י' - 3",
-     "י' - 4"
-    ],
-    "my_lessons": []
-   },
-   {
-    "kind": "מבחן",
-    "date": "2027-01-07",
-    "title": "מבחן במערכות משובצות מחשב י3+י4",
-    "hours": [
-     1,
-     2
-    ],
-    "text": "07.01.2027, מבחן במערכות משובצות מחשב י3+י4 משיעור 1 עד שיעור 2 לכיתות: י'-3 בקבוצה של עשור אביתר",
-    "my_classes": [
-     "י' - 3",
-     "י' - 4"
-    ],
-    "my_lessons": []
    },
    {
     "kind": "מבחן",
@@ -2290,21 +1778,6 @@
     "my_lessons": []
    },
    {
-    "kind": "אירוע",
-    "date": "2027-01-13",
-    "title": "יום סיור מקצועי - שכבת יוד",
-    "hours": [
-     0,
-     10
-    ],
-    "text": "13.01.2027, יום סיור מקצועי - שכבת יוד משיעור 0 עד שיעור 10 לכיתות: י-6, י'-1...י'-5",
-    "my_classes": [
-     "י' - 3",
-     "י' - 4"
-    ],
-    "my_lessons": []
-   },
-   {
     "kind": "מבחן",
     "date": "2027-01-13",
     "title": "מבחן בחיל האויר שכבה ט'",
@@ -2318,21 +1791,6 @@
      "ט' - 3",
      "ט' - 4",
      "ט' - 5"
-    ],
-    "my_lessons": []
-   },
-   {
-    "kind": "אירוע",
-    "date": "2027-01-17",
-    "title": "סדנת מיניות י3 +י4",
-    "hours": [
-     3,
-     4
-    ],
-    "text": "17.01.2027, סדנת מיניות י3 +י4 משיעור 3 עד שיעור 4 לכיתות: י'-3, י'-4",
-    "my_classes": [
-     "י' - 3",
-     "י' - 4"
     ],
     "my_lessons": []
    },
@@ -2556,9 +2014,7 @@
      "ט' - 1",
      "ט' - 3",
      "ט' - 4",
-     "ט' - 5",
-     "י' - 3",
-     "י' - 4"
+     "ט' - 5"
     ],
     "my_lessons": []
    },
@@ -2726,21 +2182,6 @@
     "my_lessons": []
    },
    {
-    "kind": "מבחן",
-    "date": "2027-02-11",
-    "title": "מבחן מתמטיקה שכבה י",
-    "hours": [
-     1,
-     2
-    ],
-    "text": "11.02.2027, מבחן מתמטיקה שכבה י משיעור 1 עד שיעור 2 לכיתות: י-6, י'-2...י'-5 בקבוצה של גולדברג רויטל, חדר: 82 הקבצה ט",
-    "my_classes": [
-     "י' - 3",
-     "י' - 4"
-    ],
-    "my_lessons": []
-   },
-   {
     "kind": "אירוע",
     "date": "2027-02-14",
     "title": "תדריך ליום התרמה שכבה ט'",
@@ -2754,21 +2195,6 @@
      "ט' - 3",
      "ט' - 4",
      "ט' - 5"
-    ],
-    "my_lessons": []
-   },
-   {
-    "kind": "מבחן",
-    "date": "2027-02-14",
-    "title": "מבחן באנגלית שכבה י",
-    "hours": [
-     3,
-     4
-    ],
-    "text": "14.02.2027, מבחן באנגלית שכבה י משיעור 3 עד שיעור 4 לכיתות: י'-3 בקבוצה של לופו עידן, חדר: 66 י-3",
-    "my_classes": [
-     "י' - 3",
-     "י' - 4"
     ],
     "my_lessons": []
    },
@@ -2911,36 +2337,6 @@
    },
    {
     "kind": "מבחן",
-    "date": "2027-02-21",
-    "title": "מבחן בתנך שכבה י",
-    "hours": [
-     5,
-     6
-    ],
-    "text": "21.02.2027, מבחן בתנך שכבה י משיעור 5 עד שיעור 6 לכיתות: י'-3 בקבוצה של רביבו ליזה, חדר: 66 י-3",
-    "my_classes": [
-     "י' - 3",
-     "י' - 4"
-    ],
-    "my_lessons": []
-   },
-   {
-    "kind": "מבחן",
-    "date": "2027-02-25",
-    "title": "מבחן בלשון שכבה י'",
-    "hours": [
-     2,
-     3
-    ],
-    "text": "25.02.2027, מבחן בלשון שכבה י' משיעור 2 עד שיעור 3 לכיתות: י'-3 בקבוצה של שאבו ענבל, חדר: 66 י-3",
-    "my_classes": [
-     "י' - 3",
-     "י' - 4"
-    ],
-    "my_lessons": []
-   },
-   {
-    "kind": "מבחן",
     "date": "2027-03-01",
     "title": "מתכונת יג3 +יג4",
     "hours": [
@@ -2958,140 +2354,6 @@
    {
     "class": "יד'- 3",
     "days": {
-     "2026-12-27": {
-      "end": {
-       "hour": 9,
-       "end": "16:00"
-      },
-      "regular_end": {
-       "hour": 9,
-       "end": "16:00"
-      },
-      "removed": [
-       {
-        "hour": 1,
-        "subject": "שעת מק\"ס",
-        "teacher": "שיראזי עידו"
-       }
-      ],
-      "changes": [
-       {
-        "hour": 1,
-        "type": "ביטול / שעה חופשית",
-        "text": "ביטול שעת מק\"ס, שיראזי עידו"
-       }
-      ],
-      "last_lesson": {
-       "hour": 9,
-       "end": "16:00"
-      }
-     },
-     "2026-12-28": {
-      "end": {
-       "hour": 6,
-       "end": "13:00"
-      },
-      "regular_end": {
-       "hour": 6,
-       "end": "13:00"
-      },
-      "removed": [
-       {
-        "hour": 1,
-        "subject": "מעבדת עיבוד אות סיפרתי",
-        "teacher": "לוי אייל"
-       },
-       {
-        "hour": 2,
-        "subject": "מעבדת עיבוד אות סיפרתי",
-        "teacher": "לוי אייל"
-       },
-       {
-        "hour": 4,
-        "subject": "מעבדת תקשורת מחשבים ובקרה",
-        "teacher": "נגרין משה"
-       },
-       {
-        "hour": 5,
-        "subject": "מעבדת תקשורת מחשבים ובקרה",
-        "teacher": "אסולין אושרת"
-       }
-      ],
-      "changes": [
-       {
-        "hour": 1,
-        "type": "ביטול / שעה חופשית",
-        "text": "ביטול מעבדת עיבוד אות סיפרתי, לוי אייל"
-       },
-       {
-        "hour": 2,
-        "type": "ביטול / שעה חופשית",
-        "text": "ביטול מעבדת עיבוד אות סיפרתי, לוי אייל"
-       },
-       {
-        "hour": 4,
-        "type": "מילוי מקום",
-        "text": "נגרין משה <- בהנסי עדי 90 מולטימדיה מכללה"
-       },
-       {
-        "hour": 5,
-        "type": "מילוי מקום",
-        "text": "אסולין אושרת <- בהנסי עדי"
-       }
-      ],
-      "last_lesson": {
-       "hour": 6,
-       "end": "13:00"
-      }
-     },
-     "2026-12-29": {
-      "end": {
-       "hour": 9,
-       "end": "16:00"
-      },
-      "regular_end": {
-       "hour": 9,
-       "end": "16:00"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 9,
-       "end": "16:00"
-      }
-     },
-     "2026-12-30": {
-      "end": {
-       "hour": 6,
-       "end": "13:00"
-      },
-      "regular_end": {
-       "hour": 6,
-       "end": "13:00"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 6,
-       "end": "13:00"
-      }
-     },
-     "2026-12-31": {
-      "end": {
-       "hour": 6,
-       "end": "13:00"
-      },
-      "regular_end": {
-       "hour": 6,
-       "end": "13:00"
-      },
-      "removed": [],
-      "changes": [],
-      "last_lesson": {
-       "hour": 6,
-       "end": "13:00"
-      }
-     },
      "2027-01-03": {
       "end": {
        "hour": 9,
@@ -3157,6 +2419,86 @@
       }
      },
      "2027-01-07": {
+      "end": {
+       "hour": 6,
+       "end": "13:00"
+      },
+      "regular_end": {
+       "hour": 6,
+       "end": "13:00"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 6,
+       "end": "13:00"
+      }
+     },
+     "2027-01-10": {
+      "end": {
+       "hour": 9,
+       "end": "16:00"
+      },
+      "regular_end": {
+       "hour": 9,
+       "end": "16:00"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 9,
+       "end": "16:00"
+      }
+     },
+     "2027-01-11": {
+      "end": {
+       "hour": 6,
+       "end": "13:00"
+      },
+      "regular_end": {
+       "hour": 6,
+       "end": "13:00"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 6,
+       "end": "13:00"
+      }
+     },
+     "2027-01-12": {
+      "end": {
+       "hour": 9,
+       "end": "16:00"
+      },
+      "regular_end": {
+       "hour": 9,
+       "end": "16:00"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 9,
+       "end": "16:00"
+      }
+     },
+     "2027-01-13": {
+      "end": {
+       "hour": 6,
+       "end": "13:00"
+      },
+      "regular_end": {
+       "hour": 6,
+       "end": "13:00"
+      },
+      "removed": [],
+      "changes": [],
+      "last_lesson": {
+       "hour": 6,
+       "end": "13:00"
+      }
+     },
+     "2027-01-14": {
       "end": {
        "hour": 6,
        "end": "13:00"
@@ -10247,7 +9589,7 @@
    "date": "2027-01-03",
    "weekday": "יום ראשון",
    "holidays": [],
-   "recorded_at": "2026-12-31T20:30+02:00",
+   "recorded_at": "2027-01-01T20:30+02:00",
    "lessons": [
     {
      "date": "2027-01-03",
@@ -10384,7 +9726,7 @@
    "date": "2027-01-04",
    "weekday": "יום שני",
    "holidays": [],
-   "recorded_at": "2026-12-31T20:30+02:00",
+   "recorded_at": "2027-01-01T20:30+02:00",
    "lessons": [
     {
      "date": "2027-01-04",
@@ -10653,7 +9995,7 @@
    "date": "2027-01-05",
    "weekday": "יום שלישי",
    "holidays": [],
-   "recorded_at": "2026-12-31T20:30+02:00",
+   "recorded_at": "2027-01-01T20:30+02:00",
    "lessons": [
     {
      "date": "2027-01-05",
@@ -10785,7 +10127,7 @@
    "date": "2027-01-06",
    "weekday": "יום רביעי",
    "holidays": [],
-   "recorded_at": "2026-12-31T20:30+02:00",
+   "recorded_at": "2027-01-01T20:30+02:00",
    "lessons": [
     {
      "date": "2027-01-06",
@@ -10836,7 +10178,7 @@
    "date": "2027-01-07",
    "weekday": "יום חמישי",
    "holidays": [],
-   "recorded_at": "2026-12-31T20:30+02:00",
+   "recorded_at": "2027-01-01T20:30+02:00",
    "lessons": [
     {
      "date": "2027-01-07",
@@ -10962,7 +10304,702 @@
    "date": "2027-01-08",
    "weekday": "יום שישי",
    "holidays": [],
-   "recorded_at": "2026-12-31T20:30+02:00",
+   "recorded_at": "2027-01-01T20:30+02:00",
+   "lessons": []
+  },
+  {
+   "date": "2027-01-10",
+   "weekday": "יום ראשון",
+   "holidays": [],
+   "recorded_at": "2027-01-01T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2027-01-10",
+     "hour": 1,
+     "start": "08:10",
+     "end": "08:55",
+     "subject": "שעת מק\"ס",
+     "status": "regular",
+     "classes": [
+      "יד'- 3"
+     ],
+     "rooms": [
+      "89 יד-3"
+     ],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-10",
+     "hour": 2,
+     "start": "08:55",
+     "end": "09:40",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 5"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "יעקובי עוזיאל",
+       "room": "83 ט 5 לא שמישה"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-10",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מעבדת אלק' ספרתית ותקבילית",
+     "status": "regular",
+     "classes": [
+      "יג'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "גלדון לובוב",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "לכטמן ולריה",
+       "room": ""
+      },
+      {
+       "name": "מילץ אליאור",
+       "room": "90 מולטימדיה מכללה"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-10",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "מעבדה בהנדסת חשמל",
+     "status": "regular",
+     "classes": [
+      "יג'- 3"
+     ],
+     "rooms": [
+      "25 מעבדת מחשבים"
+     ],
+     "co_teachers": [
+      {
+       "name": "גלדון לובוב",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "לכטמן ולריה",
+       "room": ""
+      },
+      {
+       "name": "מילץ אליאור",
+       "room": "25 מעבדת מחשבים"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-10",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "מעבדה בהנדסת חשמל",
+     "status": "regular",
+     "classes": [
+      "יג'- 3"
+     ],
+     "rooms": [
+      "25 מעבדת מחשבים"
+     ],
+     "co_teachers": [
+      {
+       "name": "גלדון לובוב",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "לכטמן ולריה",
+       "room": ""
+      },
+      {
+       "name": "מילץ אליאור",
+       "room": "25 מעבדת מחשבים"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "weekday": "יום שני",
+   "holidays": [],
+   "recorded_at": "2027-01-01T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2027-01-11",
+     "hour": 1,
+     "start": "08:10",
+     "end": "08:55",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "יעקובי עוזיאל",
+       "room": "77 ט-3"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-11",
+     "hour": 2,
+     "start": "08:55",
+     "end": "09:40",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "יעקובי עוזיאל",
+       "room": "77 ט-3"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-11",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "יעקובי עוזיאל",
+       "room": "79 ט-1"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-11",
+     "hour": 4,
+     "start": "10:40",
+     "end": "11:25",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 1"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "יעקובי עוזיאל",
+       "room": "79 ט-1"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-11",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "מעבדה בשפה עילית",
+     "status": "regular",
+     "classes": [
+      "יג'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "טמנוגרדסקי שון",
+       "room": ""
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-11",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "מעבדה בשפה עילית",
+     "status": "regular",
+     "classes": [
+      "יג'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "טמנוגרדסקי שון",
+       "room": ""
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-11",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "מעבדת אלק' ספרתית ותקבילית",
+     "status": "regular",
+     "classes": [
+      "יג'- 4"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "איבלייב דניאל",
+       "room": ""
+      },
+      {
+       "name": "גלדון לובוב",
+       "room": "25 מעבדת מחשבים"
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": "21 מע' אלקט'"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-11",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "מעבדת אלק' ספרתית ותקבילית",
+     "status": "regular",
+     "classes": [
+      "יג'- 4"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "איבלייב דניאל",
+       "room": ""
+      },
+      {
+       "name": "גלדון לובוב",
+       "room": "25 מעבדת מחשבים"
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": "21 מע' אלקט'"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-11",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "מעבדה בשפה עילית",
+     "status": "regular",
+     "classes": [
+      "יג'- 4"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "טמנוגרדסקי שון",
+       "room": "95 יג- 4"
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-11",
+     "hour": 10,
+     "start": "16:00",
+     "end": "16:45",
+     "subject": "מעבדה בשפה עילית",
+     "status": "regular",
+     "classes": [
+      "יג'- 4"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "טמנוגרדסקי שון",
+       "room": "95 יג- 4"
+      },
+      {
+       "name": "פנחס שחר",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "weekday": "יום שלישי",
+   "holidays": [],
+   "recorded_at": "2027-01-01T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2027-01-12",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "מעבדה במיקרו בקרים",
+     "status": "regular",
+     "classes": [
+      "יד'- 2"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "טמנוגרדסקי שון",
+       "room": ""
+      },
+      {
+       "name": "ירובוי רינה",
+       "room": ""
+      },
+      {
+       "name": "ספירין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-12",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "שיחת צוות אלקטרוניקה",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-12",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "מעבדה בהנדסת חשמל",
+     "status": "regular",
+     "classes": [
+      "יג'- 4"
+     ],
+     "rooms": [
+      "25 מעבדת מחשבים"
+     ],
+     "co_teachers": [
+      {
+       "name": "איבלייב דניאל",
+       "room": "25 מעבדת מחשבים"
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "גלדון לובוב",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-12",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "מעבדה בהנדסת חשמל",
+     "status": "regular",
+     "classes": [
+      "יג'- 4"
+     ],
+     "rooms": [
+      "25 מעבדת מחשבים"
+     ],
+     "co_teachers": [
+      {
+       "name": "איבלייב דניאל",
+       "room": "25 מעבדת מחשבים"
+      },
+      {
+       "name": "בהנסי עדי",
+       "room": ""
+      },
+      {
+       "name": "גלדון לובוב",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "פלדשטיין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-12",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "שיחת צוות הנדסאים",
+     "status": "regular",
+     "manual": true,
+     "classes": [],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "weekday": "יום רביעי",
+   "holidays": [],
+   "recorded_at": "2027-01-01T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2027-01-13",
+     "hour": 3,
+     "start": "09:55",
+     "end": "10:40",
+     "subject": "מעבדת אלק' ספרתית ותקבילית",
+     "status": "regular",
+     "classes": [
+      "יג'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "גלדון לובוב",
+       "room": "21 מע' אלקט'"
+      },
+      {
+       "name": "לכטמן ולריה",
+       "room": ""
+      },
+      {
+       "name": "מילץ אליאור",
+       "room": "90 מולטימדיה מכללה"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-13",
+     "hour": 9,
+     "start": "15:15",
+     "end": "16:00",
+     "subject": "תיגבור",
+     "status": "regular",
+     "classes": [
+      "יג'- 3"
+     ],
+     "rooms": [],
+     "co_teachers": [],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "weekday": "יום חמישי",
+   "holidays": [],
+   "recorded_at": "2027-01-01T20:30+02:00",
+   "lessons": [
+    {
+     "date": "2027-01-14",
+     "hour": 5,
+     "start": "11:30",
+     "end": "12:15",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "יעקובי עוזיאל",
+       "room": "78 ט-4"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-14",
+     "hour": 6,
+     "start": "12:15",
+     "end": "13:00",
+     "subject": "חשמל+אלק'",
+     "status": "regular",
+     "classes": [
+      "ט' - 4"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "אוחיון איתי",
+       "room": ""
+      },
+      {
+       "name": "יעקובי עוזיאל",
+       "room": "78 ט-4"
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-14",
+     "hour": 7,
+     "start": "13:40",
+     "end": "14:25",
+     "subject": "מעבדה במיקרו בקרים",
+     "status": "regular",
+     "classes": [
+      "יד'- 2"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "טמנוגרדסקי שון",
+       "room": ""
+      },
+      {
+       "name": "ירובוי רינה",
+       "room": ""
+      },
+      {
+       "name": "ספירין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    },
+    {
+     "date": "2027-01-14",
+     "hour": 8,
+     "start": "14:25",
+     "end": "15:10",
+     "subject": "מעבדה במיקרו בקרים",
+     "status": "regular",
+     "classes": [
+      "יד'- 2"
+     ],
+     "rooms": [],
+     "co_teachers": [
+      {
+       "name": "טמנוגרדסקי שון",
+       "room": ""
+      },
+      {
+       "name": "ירובוי רינה",
+       "room": ""
+      },
+      {
+       "name": "ספירין מישל",
+       "room": ""
+      }
+     ],
+     "other_lessons": [],
+     "changes": []
+    }
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "weekday": "יום שישי",
+   "holidays": [],
+   "recorded_at": "2027-01-01T20:30+02:00",
    "lessons": []
   }
  ]
